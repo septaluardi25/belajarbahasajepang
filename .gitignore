@@ -1,0 +1,33 @@
+# ---- Secrets & credentials (JANGAN di-commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+secrets/
+.vercel/
+.railway/
+
+# ---- Dependencies & build ----
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# ---- Database dumps & logs ----
+*.sql.gz
+dump*.sql
+backup*.sql
+*.log
+logs/
+
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

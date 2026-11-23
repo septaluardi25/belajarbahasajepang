@@ -1,0 +1,26 @@
+:root {
+  --background: #F5F0E6;
+  --surface: #FBF8F2;
+  --foreground: #1F1B16;
+  --muted: #6B635A;
+  --border: #D9D0C1;
+  --accent: #B5432A;
+  --success: #5E6E3A;
+  --highlight: #B07A1E;
+  --destructive: #8E2F25;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
