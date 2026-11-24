@@ -2,7 +2,7 @@
 
 | Item | Nilai |
 |---|---|
-| RDBMS | MySQL 8.x (Template Railway, Region Singapore) |
+| RDBMS | MySQL 8.x (`localhost:3306` untuk pengembangan lokal `F2`–`F12`; Railway MySQL pada tahap deployment akhir `F13`) |
 | Driver | `mysql2/promise` (tanpa ORM, wajib *prepared statements* `pool.execute(sql, params)`) |
 | Charset & Collation Default | `CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci` |
 | Collation Kolom Kana/Kanji | `utf8mb4_bin` (agar perbandingan karakter peka aksara: `あ` ≠ `ア`, `っ` ≠ `つ`) |
@@ -17,10 +17,10 @@ Sebelum mengimplementasikan migrasi SQL, perhatikan 4 aturan berikut agar tidak 
 1. **Penamaan `meaning_id`**: Akhiran `_id` pada kolom `meaning_id` berarti **Bahasa Indonesia** (tipe data `VARCHAR` / `TEXT`), **bukan** *Foreign Key* integer.
 2. **Perhitungan Kuota Kartu Baru SRS (`first_reviewed_at`)**: Tabel `srs_cards` memiliki kolom `first_reviewed_at DATETIME NULL`. Saat kartu baru (`repetitions = 0` dan `first_reviewed_at IS NULL`) direview pertama kali, `first_reviewed_at` diisi waktu saat itu. Kuota kartu baru harian dihitung dari jumlah kartu user dengan `DATE(CONVERT_TZ(first_reviewed_at, '+00:00', '+07:00')) = CURDATE()` (zona waktu WIB).
 3. **Detail Kana & Huruf Mirip**: Tabel `kana` menyimpan `col_key`, `examples_json`, dan `confusion_note` agar endpoint detail huruf (`GET /api/v1/kana/:script/:char`) tidak perlu menebak data pasangan huruf mirip (seperti シ vs ツ, ソ vs ン, ぬ vs め).
-4. **Koneksi Serverless (Vercel → Railway)**:
-   - Gunakan `MYSQL_PUBLIC_URL` dari Railway sebagai `DATABASE_URL` di Vercel Production.
-   - Buat pool koneksi sebagai **singleton** di level modul dengan `connectionLimit: Number(process.env.DB_POOL_LIMIT ?? 3)`, `waitForConnections: true`, `enableKeepAlive: true`.
-   - **Jangan** menjalankan migrasi otomatis saat aplikasi serverless menyala. Migrasi dijalankan lewat CLI (`npm run db:migrate -w apps/api`).
+4. **Pengembangan di `localhost` & Kesiapan Serverless (Tahap Akhir `F13`)**:
+   - Selama tahap `F2` s.d. `F12`, gunakan database MySQL 8 lokal (`mysql://user:password@localhost:3306/samido`) di `apps/api/.env`.
+   - Buat pool koneksi sebagai **singleton** di level modul dengan `connectionLimit: Number(process.env.DB_POOL_LIMIT ?? 3)`, `waitForConnections: true`, `enableKeepAlive: true` sehingga saat di-deploy ke Vercel + Railway pada tahap terakhir (`F13`), kode tidak perlu diubah.
+   - **Jangan** menjalankan migrasi otomatis saat aplikasi menyala. Migrasi selalu dijalankan lewat CLI (`npm run db:migrate -w apps/api`).
 
 ---
 
@@ -52,13 +52,13 @@ Seluruh file migrasi disimpan di `apps/api/migrations/` dan dieksekusi berurutan
 
 | File Migrasi | Tabel yang Dibuat | Tahap di Development Plan |
 |---|---|---|
-| `001_init.sql` | `schema_migrations` | F3 (Backend Inti) |
-| `002_auth.sql` | `users`, `refresh_tokens`, `rate_limits` | F4 (Autentikasi Backend) |
-| `003_kana.sql` | `kana`, `lesson_progress` | F6 (Fitur 1: Belajar Kana) |
-| `004_quiz_kana.sql` | `kana_words`, `quiz_sessions`, `quiz_answers` | F7 (Fitur 2: Tes Kana) |
-| `005_grammar.sql` | `grammar_lessons`, `grammar_points` | F8 (Fitur 3: Tata Bahasa) |
-| `006_grammar_questions.sql` | `grammar_questions` | F9 (Fitur 4: Tes Tata Bahasa) |
-| `007_vocab_kanji_srs.sql` | `vocabulary`, `kanji`, `kanji_examples`, `srs_cards` | F11 (Fitur 5: Kosakata, Kanji & SRS) |
+| `001_init.sql` | `schema_migrations` | F2 (Database Lokal & Backend Inti) |
+| `002_auth.sql` | `users`, `refresh_tokens`, `rate_limits` | F3 (Autentikasi Backend) |
+| `003_kana.sql` | `kana`, `lesson_progress` | F5 (Fitur 1: Belajar Kana) |
+| `004_quiz_kana.sql` | `kana_words`, `quiz_sessions`, `quiz_answers` | F6 (Fitur 2: Tes Kana) |
+| `005_grammar.sql` | `grammar_lessons`, `grammar_points` | F7 (Fitur 3: Tata Bahasa) |
+| `006_grammar_questions.sql` | `grammar_questions` | F8 (Fitur 4: Tes Tata Bahasa) |
+| `007_vocab_kanji_srs.sql` | `vocabulary`, `kanji`, `kanji_examples`, `srs_cards` | F10 (Fitur 5: Kosakata, Kanji & SRS) |
 
 ---
 
@@ -79,16 +79,17 @@ CREATE TABLE IF NOT EXISTS schema_migrations (
 ```sql
 CREATE TABLE users (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  email VARCHAR(255) NOT NULL,
+  username VARCHAR(30) NOT NULL COMMENT 'Format ^[a-z0-9_]{3,30}$ (diubah dari email pada migrasi 008_username_auth.sql)',
   password_hash VARCHAR(255) NOT NULL,
   display_name VARCHAR(100) NOT NULL,
+  role ENUM('student', 'admin') NOT NULL DEFAULT 'student',
   daily_new_cards TINYINT UNSIGNED NOT NULL DEFAULT 10,
   show_furigana TINYINT(1) NOT NULL DEFAULT 1,
   show_romaji TINYINT(1) NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uq_users_email (email)
+  UNIQUE KEY uq_users_username (username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE refresh_tokens (
@@ -108,7 +109,7 @@ CREATE TABLE refresh_tokens (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE rate_limits (
-  `key` VARCHAR(255) NOT NULL COMMENT 'Format: login:<ip>:<email>',
+  `key` VARCHAR(255) NOT NULL COMMENT 'Format: login:<ip>:<username>',
   hits INT UNSIGNED NOT NULL DEFAULT 1,
   reset_at DATETIME NOT NULL,
   PRIMARY KEY (`key`),
@@ -367,7 +368,8 @@ apps/api/
 │  ├─ 004_quiz_kana.sql
 │  ├─ 005_grammar.sql
 │  ├─ 006_grammar_questions.sql
-│  └─ 007_vocab_kanji_srs.sql
+│  ├─ 007_vocab_kanji_srs.sql
+│  └─ 008_username_auth.sql
 ├─ seed/                        # Sumber data materi JSON
 │  ├─ kana.json
 │  ├─ kana_words.json
@@ -387,6 +389,19 @@ apps/api/
 ```
 
 **Aturan Eksekusi Seeding (`apps/api/scripts/seed.ts`):**
-1. Semua data materi disimpan dalam file JSON di `apps/api/seed/`.
-2. Sebelum memasukkan data ke MySQL, script `seed.ts` **wajib memvalidasi** seluruh isi JSON menggunakan skema Zod dari `packages/shared/src/schemas/`. Jika ada satu baris tidak valid, script berhenti dan mencetak lokasi error.
-3. Gunakan `INSERT INTO ... ON DUPLICATE KEY UPDATE ...` berdasarkan *unique key* masing-masing tabel agar `npm run db:seed -w apps/api` aman dijalankan berulang kali tanpa menduplikasi data atau merusak `id` yang sudah dirujuk oleh `srs_cards`.
+1. **Seeding 1 Akun Admin (`users` dengan `role = 'admin'`)**:
+   - Script `seed.ts` membaca `ADMIN_USERNAME`, `ADMIN_PASSWORD`, dan `ADMIN_DISPLAY_NAME` dari `process.env` (file `apps/api/.env`).
+   - Akun admin lama dengan `username` berbeda dihapus terlebih dahulu dalam transaksi agar database selalu memiliki tepat **1 akun admin**, kemudian password di-hash menggunakan `bcrypt` (`BCRYPT_ROUNDS`) dan di-upsert ke tabel `users`:
+     ```sql
+     DELETE FROM users WHERE role = 'admin' AND username <> ?;
+     INSERT INTO users (username, password_hash, display_name, role)
+     VALUES (?, ?, ?, 'admin')
+     ON DUPLICATE KEY UPDATE
+       password_hash = VALUES(password_hash),
+       display_name = VALUES(display_name),
+       role = 'admin';
+     ```
+   - **Dilarang keras** menuliskan password admin asli di file `.sql`, `seed/*.json`, atau `.env.example`.
+2. Semua data materi disimpan dalam file JSON di `apps/api/seed/`.
+3. Sebelum memasukkan data ke MySQL, script `seed.ts` **wajib memvalidasi** seluruh isi JSON menggunakan skema Zod dari `packages/shared/src/schemas/`. Jika ada satu baris tidak valid, script berhenti dan mencetak lokasi error.
+4. Gunakan `INSERT INTO ... ON DUPLICATE KEY UPDATE ...` berdasarkan *unique key* masing-masing tabel agar `npm run db:seed -w apps/api` aman dijalankan berulang kali tanpa menduplikasi data atau merusak `id` yang sudah dirujuk oleh `srs_cards`.

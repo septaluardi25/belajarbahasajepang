@@ -1,13 +1,68 @@
+@import "tailwindcss";
+@import "@fontsource/noto-sans-jp/latin-400.css";
+@import "@fontsource/noto-sans-jp/latin-700.css";
+@import "@fontsource/noto-serif-jp/latin-600.css";
+
+@theme {
+  --color-washi: #F5F0E6;
+  --color-kinari: #FBF8F2;
+  --color-sumi: #1F1B16;
+  --color-nezumi: #6B635A;
+  --color-hai: #D9D0C1;
+  --color-shu: #B5432A;
+  --color-matcha: #5E6E3A;
+  --color-kincha: #B07A1E;
+  --color-beni-cha: #8E2F25;
+  --color-benicha: #8E2F25;
+  --color-surface-container-low: #F8F3E9;
+  --color-surface-container: #F2EDE3;
+  --color-surface-container-high: #EDE8DE;
+
+  --color-background: #F5F0E6;
+  --color-surface: #FBF8F2;
+  --color-foreground: #1F1B16;
+  --color-muted: #6B635A;
+  --color-border: #D9D0C1;
+  --color-accent: #B5432A;
+  --color-success: #5E6E3A;
+  --color-highlight: #B07A1E;
+  --color-destructive: #8E2F25;
+
+  --font-serif: "Noto Serif JP", Georgia, serif;
+  --font-sans: "Noto Sans JP", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --shadow-paper: 2px 2px 0px #1F1B16;
+}
+
 :root {
-  --background: #F5F0E6;
-  --surface: #FBF8F2;
-  --foreground: #1F1B16;
-  --muted: #6B635A;
-  --border: #D9D0C1;
-  --accent: #B5432A;
-  --success: #5E6E3A;
-  --highlight: #B07A1E;
-  --destructive: #8E2F25;
+  --washi: #F5F0E6;
+  --kinari: #FBF8F2;
+  --sumi: #1F1B16;
+  --nezumi: #6B635A;
+  --hai: #D9D0C1;
+  --shu: #B5432A;
+  --matcha: #5E6E3A;
+  --kincha: #B07A1E;
+  --beni-cha: #8E2F25;
+  --surface-container-low: #F8F3E9;
+  --surface-container: #F2EDE3;
+  --surface-container-high: #EDE8DE;
+
+  --background: var(--washi);
+  --surface: var(--kinari);
+  --foreground: var(--sumi);
+  --muted: var(--nezumi);
+  --border: var(--hai);
+  --accent: var(--shu);
+  --success: var(--matcha);
+  --highlight: var(--kincha);
+  --destructive: var(--beni-cha);
+
+  --font-serif: "Noto Serif JP", Georgia, serif;
+  --font-sans: "Noto Sans JP", system-ui, -apple-system, sans-serif;
 }
 
 *,
@@ -16,11 +71,110 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: "Noto Sans JP", system-ui, -apple-system, sans-serif;
-  line-height: 1.7;
+  padding: 0;
+  background-color: var(--washi);
+  color: var(--sumi);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--shu);
+  outline-offset: 2px;
+}
+
+.font-serif-jp {
+  font-family: var(--font-serif);
+}
+
+.font-sans-jp {
+  font-family: var(--font-sans);
+}
+
+.paper-shadow {
+  box-shadow: 2px 2px 0px #1F1B16;
+}
+
+/* Genko Yoshi Practice Box */
+.genko-card {
+  width: 100%;
+  max-width: 340px;
+  background-color: var(--kinari);
+  border: 1px solid var(--hai);
+  border-radius: 6px;
+  padding: 16px;
+  box-shadow: 2px 2px 0px var(--sumi);
+}
+
+.genko-cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--washi);
+  border: 1px solid var(--hai);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.genko-crosshair {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: var(--hai);
+  stroke-width: 1px;
+}
+
+.genko-guide-num {
+  position: absolute;
+  font-size: 12px;
+  color: var(--nezumi);
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.genko-char {
+  font-family: var(--font-serif);
+  font-size: 164px;
+  line-height: 1;
+  color: var(--sumi);
+  user-select: none;
+  z-index: 2;
+}
+
+.genko-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--nezumi);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hanko Stamp */
+.hanko-stamp {
+  width: 40px;
+  height: 40px;
+  background-color: var(--shu);
+  color: var(--washi);
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  box-shadow: 1px 1px 0px var(--sumi);
 }

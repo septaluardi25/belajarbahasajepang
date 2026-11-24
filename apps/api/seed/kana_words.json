@@ -1,0 +1,3586 @@
+[
+  {
+    "script": "hiragana",
+    "word": "あさ",
+    "romaji": "asa",
+    "meaning_id": "pagi",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "あめ",
+    "romaji": "ame",
+    "meaning_id": "hujan",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "あき",
+    "romaji": "aki",
+    "meaning_id": "musim gugur",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "あし",
+    "romaji": "ashi",
+    "meaning_id": "kaki",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "あかい",
+    "romaji": "akai",
+    "meaning_id": "merah",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "あおい",
+    "romaji": "aoi",
+    "meaning_id": "biru",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "あまい",
+    "romaji": "amai",
+    "meaning_id": "manis",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "あつい",
+    "romaji": "atsui",
+    "meaning_id": "panas",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "いぬ",
+    "romaji": "inu",
+    "meaning_id": "anjing",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "いえ",
+    "romaji": "ie",
+    "meaning_id": "rumah",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "いま",
+    "romaji": "ima",
+    "meaning_id": "sekarang",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "いけ",
+    "romaji": "ike",
+    "meaning_id": "kolam",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "いし",
+    "romaji": "ishi",
+    "meaning_id": "batu",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "いす",
+    "romaji": "isu",
+    "meaning_id": "kursi",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "いと",
+    "romaji": "ito",
+    "meaning_id": "benang",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "うみ",
+    "romaji": "umi",
+    "meaning_id": "laut",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "うた",
+    "romaji": "uta",
+    "meaning_id": "lagu",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "うえ",
+    "romaji": "ue",
+    "meaning_id": "atas",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "うし",
+    "romaji": "ushi",
+    "meaning_id": "sapi",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "うま",
+    "romaji": "uma",
+    "meaning_id": "kuda",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "うそ",
+    "romaji": "uso",
+    "meaning_id": "bohong",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "えき",
+    "romaji": "eki",
+    "meaning_id": "stasiun",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "えさ",
+    "romaji": "esa",
+    "meaning_id": "pakan hewan",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "おと",
+    "romaji": "oto",
+    "meaning_id": "suara",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "おかし",
+    "romaji": "okashi",
+    "meaning_id": "kue / camilan",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "おかね",
+    "romaji": "okane",
+    "meaning_id": "uang",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "かさ",
+    "romaji": "kasa",
+    "meaning_id": "payung",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "かわ",
+    "romaji": "kawa",
+    "meaning_id": "sungai",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "かお",
+    "romaji": "kao",
+    "meaning_id": "wajah",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "かみ",
+    "romaji": "kami",
+    "meaning_id": "kertas / rambut",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "きた",
+    "romaji": "kita",
+    "meaning_id": "utara",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "くつ",
+    "romaji": "kutsu",
+    "meaning_id": "sepatu",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "くち",
+    "romaji": "kuchi",
+    "meaning_id": "mulut",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "くさ",
+    "romaji": "kusa",
+    "meaning_id": "rumput",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "くも",
+    "romaji": "kumo",
+    "meaning_id": "awan",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "くに",
+    "romaji": "kuni",
+    "meaning_id": "negara",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "けさ",
+    "romaji": "kesa",
+    "meaning_id": "tadi pagi",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "こえ",
+    "romaji": "koe",
+    "meaning_id": "suara",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "こめ",
+    "romaji": "kome",
+    "meaning_id": "beras",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "さかな",
+    "romaji": "sakana",
+    "meaning_id": "ikan",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "さくら",
+    "romaji": "sakura",
+    "meaning_id": "bunga sakura",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "さる",
+    "romaji": "saru",
+    "meaning_id": "monyet",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "しお",
+    "romaji": "shio",
+    "meaning_id": "garam",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "しろ",
+    "romaji": "shiro",
+    "meaning_id": "putih",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "した",
+    "romaji": "shita",
+    "meaning_id": "bawah / lidah",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "すし",
+    "romaji": "sushi",
+    "meaning_id": "sushi",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "すき",
+    "romaji": "suki",
+    "meaning_id": "suka",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "すな",
+    "romaji": "suna",
+    "meaning_id": "pasir",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "せかい",
+    "romaji": "sekai",
+    "meaning_id": "dunia",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "そら",
+    "romaji": "sora",
+    "meaning_id": "langit",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "そと",
+    "romaji": "soto",
+    "meaning_id": "luar",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "たかい",
+    "romaji": "takai",
+    "meaning_id": "tinggi / mahal",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "たま",
+    "romaji": "tama",
+    "meaning_id": "bola",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "ちかい",
+    "romaji": "chikai",
+    "meaning_id": "dekat",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "つき",
+    "romaji": "tsuki",
+    "meaning_id": "bulan",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "つくえ",
+    "romaji": "tsukue",
+    "meaning_id": "meja",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "て",
+    "romaji": "te",
+    "meaning_id": "tangan",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "とり",
+    "romaji": "tori",
+    "meaning_id": "burung",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "とけい",
+    "romaji": "tokei",
+    "meaning_id": "jam",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "なつ",
+    "romaji": "natsu",
+    "meaning_id": "musim panas",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "なまえ",
+    "romaji": "namae",
+    "meaning_id": "nama",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "にく",
+    "romaji": "niku",
+    "meaning_id": "daging",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "ねこ",
+    "romaji": "neko",
+    "meaning_id": "kucing",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "はな",
+    "romaji": "hana",
+    "meaning_id": "bunga",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "ふゆ",
+    "romaji": "fuyu",
+    "meaning_id": "musim dingin",
+    "level": 1
+  },
+  {
+    "script": "hiragana",
+    "word": "かぎ",
+    "romaji": "kagi",
+    "meaning_id": "kunci",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "かぐ",
+    "romaji": "kagu",
+    "meaning_id": "perabot",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "かげ",
+    "romaji": "kage",
+    "meaning_id": "bayangan",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "かご",
+    "romaji": "kago",
+    "meaning_id": "keranjang",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "かぜ",
+    "romaji": "kaze",
+    "meaning_id": "angin / flu",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "かぞく",
+    "romaji": "kazoku",
+    "meaning_id": "keluarga",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "かばん",
+    "romaji": "kaban",
+    "meaning_id": "tas",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "かべ",
+    "romaji": "kabe",
+    "meaning_id": "dinding",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "がみ",
+    "romaji": "gami",
+    "meaning_id": "kertas tebal",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ぎん",
+    "romaji": "gin",
+    "meaning_id": "perak",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ぐあい",
+    "romaji": "guai",
+    "meaning_id": "kondisi",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "げんき",
+    "romaji": "genki",
+    "meaning_id": "sehat / semangat",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ごはん",
+    "romaji": "gohan",
+    "meaning_id": "nasi / makan",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ごぜん",
+    "romaji": "gozen",
+    "meaning_id": "pagi (AM)",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ごご",
+    "romaji": "gogo",
+    "meaning_id": "sore (PM)",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ざぶとん",
+    "romaji": "zabuton",
+    "meaning_id": "bantal duduk",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "じかん",
+    "romaji": "jikan",
+    "meaning_id": "waktu",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "じぶん",
+    "romaji": "jibun",
+    "meaning_id": "diri sendiri",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "みず",
+    "romaji": "mizu",
+    "meaning_id": "air",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ちず",
+    "romaji": "chizu",
+    "meaning_id": "peta",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ぜんぶ",
+    "romaji": "zenbu",
+    "meaning_id": "semua",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ぞう",
+    "romaji": "zou",
+    "meaning_id": "gajah",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "だいがく",
+    "romaji": "daigaku",
+    "meaning_id": "universitas",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "だいじ",
+    "romaji": "daiji",
+    "meaning_id": "penting",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "だれ",
+    "romaji": "dare",
+    "meaning_id": "siapa",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "でんわ",
+    "romaji": "denwa",
+    "meaning_id": "telepon",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "でんき",
+    "romaji": "denki",
+    "meaning_id": "listrik",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "でぐち",
+    "romaji": "deguchi",
+    "meaning_id": "pintu keluar",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "どこ",
+    "romaji": "doko",
+    "meaning_id": "di mana",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "まど",
+    "romaji": "mado",
+    "meaning_id": "jendela",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "こども",
+    "romaji": "kodomo",
+    "meaning_id": "anak-anak",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "くだもの",
+    "romaji": "kudamono",
+    "meaning_id": "buah-buahan",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ばしょ",
+    "romaji": "basho",
+    "meaning_id": "tempat",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ばん",
+    "romaji": "ban",
+    "meaning_id": "malam",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ゆび",
+    "romaji": "yubi",
+    "meaning_id": "jari",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "えび",
+    "romaji": "ebi",
+    "meaning_id": "udang",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ぶた",
+    "romaji": "buta",
+    "meaning_id": "babi",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ぶんか",
+    "romaji": "bunka",
+    "meaning_id": "budaya",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "たべる",
+    "romaji": "taberu",
+    "meaning_id": "makan",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "なべ",
+    "romaji": "nabe",
+    "meaning_id": "panci",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ぼく",
+    "romaji": "boku",
+    "meaning_id": "saya (pria)",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "あそぶ",
+    "romaji": "asobu",
+    "meaning_id": "bermain",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "さんぽ",
+    "romaji": "sanpo",
+    "meaning_id": "jalan-jalan",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "えんぴつ",
+    "romaji": "enpitsu",
+    "meaning_id": "pensil",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "しんぱい",
+    "romaji": "shinpai",
+    "meaning_id": "khawatir",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "てんぷら",
+    "romaji": "tenpura",
+    "meaning_id": "tempura",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "かんぱい",
+    "romaji": "kanpai",
+    "meaning_id": "bersulang",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "たんぽぽ",
+    "romaji": "tanpopo",
+    "meaning_id": "dandelion",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ぴかぴか",
+    "romaji": "pikapika",
+    "meaning_id": "berkilau",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ぺこぺこ",
+    "romaji": "pekopeko",
+    "meaning_id": "sangat lapar",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "てがみ",
+    "romaji": "tegami",
+    "meaning_id": "surat",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "めがね",
+    "romaji": "megane",
+    "meaning_id": "kacamata",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "りんご",
+    "romaji": "ringo",
+    "meaning_id": "apel",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "いちご",
+    "romaji": "ichigo",
+    "meaning_id": "stroberi",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "たまご",
+    "romaji": "tamago",
+    "meaning_id": "telur",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ひざ",
+    "romaji": "hiza",
+    "meaning_id": "lutut",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "あじ",
+    "romaji": "aji",
+    "meaning_id": "rasa",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "すずしい",
+    "romaji": "suzushii",
+    "meaning_id": "sejuk",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "みどり",
+    "romaji": "midori",
+    "meaning_id": "hijau",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "のど",
+    "romaji": "nodo",
+    "meaning_id": "tenggorokan",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "ことば",
+    "romaji": "kotoba",
+    "meaning_id": "kata / bahasa",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "しんぶん",
+    "romaji": "shinbun",
+    "meaning_id": "koran",
+    "level": 2
+  },
+  {
+    "script": "hiragana",
+    "word": "きゃく",
+    "romaji": "kyaku",
+    "meaning_id": "tamu",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "きっぷ",
+    "romaji": "kippu",
+    "meaning_id": "tiket",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "きって",
+    "romaji": "kitte",
+    "meaning_id": "perangko",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "きっさてん",
+    "romaji": "kissaten",
+    "meaning_id": "kedai kopi",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "しゃしん",
+    "romaji": "shashin",
+    "meaning_id": "foto",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "しゃかい",
+    "romaji": "shakai",
+    "meaning_id": "masyarakat",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "でんしゃ",
+    "romaji": "densha",
+    "meaning_id": "kereta listrik",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "かいしゃ",
+    "romaji": "kaisha",
+    "meaning_id": "perusahaan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "いしゃ",
+    "romaji": "isha",
+    "meaning_id": "dokter",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "じてんしゃ",
+    "romaji": "jitensha",
+    "meaning_id": "sepeda",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "しゅみ",
+    "romaji": "shumi",
+    "meaning_id": "hobi",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "しゅくだい",
+    "romaji": "shukudai",
+    "meaning_id": "pekerjaan rumah",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "じしょ",
+    "romaji": "jisho",
+    "meaning_id": "kamus",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "としょかん",
+    "romaji": "toshokan",
+    "meaning_id": "perpustakaan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "しょくじ",
+    "romaji": "shokuji",
+    "meaning_id": "makan bersama",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "おちゃ",
+    "romaji": "ocha",
+    "meaning_id": "teh hijau",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ちゃわん",
+    "romaji": "chawan",
+    "meaning_id": "mangkuk nasi",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ちゃいろ",
+    "romaji": "chairo",
+    "meaning_id": "warna cokelat",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ちょっと",
+    "romaji": "chotto",
+    "meaning_id": "sebentar / sedikit",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ちょきん",
+    "romaji": "chokin",
+    "meaning_id": "tabungan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "にゃんこ",
+    "romaji": "nyanko",
+    "meaning_id": "anak kucing",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "こんにゃく",
+    "romaji": "konnyaku",
+    "meaning_id": "jeli konjak",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ひゃく",
+    "romaji": "hyaku",
+    "meaning_id": "seratus",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "さんびゃく",
+    "romaji": "sanbyaku",
+    "meaning_id": "tiga ratus",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ろっぴゃく",
+    "romaji": "roppyaku",
+    "meaning_id": "enam ratus",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "はっぴゃく",
+    "romaji": "happyaku",
+    "meaning_id": "delapan ratus",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "みゃく",
+    "romaji": "myaku",
+    "meaning_id": "denyut nadi",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "りゃくご",
+    "romaji": "ryakugo",
+    "meaning_id": "singkatan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "りょこう",
+    "romaji": "ryokou",
+    "meaning_id": "perjalanan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "りょうり",
+    "romaji": "ryouri",
+    "meaning_id": "masakan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "りょかん",
+    "romaji": "ryokan",
+    "meaning_id": "penginapan Jepang",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ぎゃく",
+    "romaji": "gyaku",
+    "meaning_id": "kebalikan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "きんぎょ",
+    "romaji": "kingyo",
+    "meaning_id": "ikan mas",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "じゃがいも",
+    "romaji": "jagaimo",
+    "meaning_id": "kentang",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "じんじゃ",
+    "romaji": "jinja",
+    "meaning_id": "kuil Shinto",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "じゅんび",
+    "romaji": "junbi",
+    "meaning_id": "persiapan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "かのじょ",
+    "romaji": "kanojo",
+    "meaning_id": "dia (perempuan)",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "がっこう",
+    "romaji": "gakkou",
+    "meaning_id": "sekolah",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "がっき",
+    "romaji": "gakki",
+    "meaning_id": "alat musik",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ざっし",
+    "romaji": "zasshi",
+    "meaning_id": "majalah",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "まっちゃ",
+    "romaji": "matcha",
+    "meaning_id": "teh bubuk matcha",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "にっき",
+    "romaji": "nikki",
+    "meaning_id": "buku harian",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "せっけん",
+    "romaji": "sekken",
+    "meaning_id": "sabun",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "けっこん",
+    "romaji": "kekkon",
+    "meaning_id": "pernikahan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "けっか",
+    "romaji": "kekka",
+    "meaning_id": "hasil",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "さっか",
+    "romaji": "sakka",
+    "meaning_id": "penulis",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "がっか",
+    "romaji": "gakka",
+    "meaning_id": "jurusan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "こっか",
+    "romaji": "kokka",
+    "meaning_id": "negara",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ぶっか",
+    "romaji": "bukka",
+    "meaning_id": "harga barang",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "いっしょ",
+    "romaji": "issho",
+    "meaning_id": "bersama-sama",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "いっぷん",
+    "romaji": "ippun",
+    "meaning_id": "satu menit",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ろっぷん",
+    "romaji": "roppun",
+    "meaning_id": "enam menit",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "じゅっぷん",
+    "romaji": "juppun",
+    "meaning_id": "sepuluh menit",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "みっか",
+    "romaji": "mikka",
+    "meaning_id": "tanggal tiga",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "よっか",
+    "romaji": "yokka",
+    "meaning_id": "tanggal empat",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "むいか",
+    "romaji": "muika",
+    "meaning_id": "tanggal enam",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ようか",
+    "romaji": "youka",
+    "meaning_id": "tanggal delapan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "りっぱ",
+    "romaji": "rippa",
+    "meaning_id": "megah / hebat",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "いっぱい",
+    "romaji": "ippai",
+    "meaning_id": "penuh / banyak",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "しっぱい",
+    "romaji": "shippai",
+    "meaning_id": "kegagalan",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "ほっぺ",
+    "romaji": "hoppe",
+    "meaning_id": "pipi",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "きっぷうりば",
+    "romaji": "kippuuriba",
+    "meaning_id": "loket tiket",
+    "level": 3
+  },
+  {
+    "script": "hiragana",
+    "word": "おかあさん",
+    "romaji": "okaasan",
+    "meaning_id": "ibu",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "おとうさん",
+    "romaji": "otousan",
+    "meaning_id": "ayah",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "おにいさん",
+    "romaji": "oniisan",
+    "meaning_id": "kakak laki-laki",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "おねえさん",
+    "romaji": "oneesan",
+    "meaning_id": "kakak perempuan",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "おばあさん",
+    "romaji": "obaasan",
+    "meaning_id": "nenek",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "おじいさん",
+    "romaji": "ojiisan",
+    "meaning_id": "kakek",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "せんせい",
+    "romaji": "sensei",
+    "meaning_id": "guru",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "がくせい",
+    "romaji": "gakusei",
+    "meaning_id": "mahasiswa / pelajar",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "だいがくせい",
+    "romaji": "daigakusei",
+    "meaning_id": "mahasiswa",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "こうこうせい",
+    "romaji": "koukousei",
+    "meaning_id": "siswa SMA",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "りゅうがくせい",
+    "romaji": "ryuugakusei",
+    "meaning_id": "pelajar asing",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "とうきょう",
+    "romaji": "toukyou",
+    "meaning_id": "Tokyo",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "きょうと",
+    "romaji": "kyouto",
+    "meaning_id": "Kyoto",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "おおさか",
+    "romaji": "oosaka",
+    "meaning_id": "Osaka",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ほっかいどう",
+    "romaji": "hokkaidou",
+    "meaning_id": "Hokkaido",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "きゅうしゅう",
+    "romaji": "kyuushuu",
+    "meaning_id": "Kyushu",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ひこうき",
+    "romaji": "hikouki",
+    "meaning_id": "pesawat terbang",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "しんかんせん",
+    "romaji": "shinkansen",
+    "meaning_id": "kereta cepat Shinkansen",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ちかてつ",
+    "romaji": "chikatetsu",
+    "meaning_id": "kereta bawah tanah",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "じどうしゃ",
+    "romaji": "jidousha",
+    "meaning_id": "mobil",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "こうさてん",
+    "romaji": "kousaten",
+    "meaning_id": "persimpangan jalan",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "しんごう",
+    "romaji": "shingou",
+    "meaning_id": "lampu lalu lintas",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "びょういん",
+    "romaji": "byouin",
+    "meaning_id": "rumah sakit",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "びよういん",
+    "romaji": "biyouin",
+    "meaning_id": "salon kecantikan",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ゆうびんきょく",
+    "romaji": "yuubinkyoku",
+    "meaning_id": "kantor pos",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ぎんこう",
+    "romaji": "ginkou",
+    "meaning_id": "bank",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "たいしかん",
+    "romaji": "taishikan",
+    "meaning_id": "kedutaan besar",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "びじゅつかん",
+    "romaji": "bijutsukan",
+    "meaning_id": "museum seni",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "はくぶつかん",
+    "romaji": "hakubutsukan",
+    "meaning_id": "museum",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "どうぶつえん",
+    "romaji": "doubutsuen",
+    "meaning_id": "kebun binatang",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "しょくどう",
+    "romaji": "shokudou",
+    "meaning_id": "kantin / ruang makan",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "きょうしつ",
+    "romaji": "kyoushitsu",
+    "meaning_id": "ruang kelas",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "かいぎしつ",
+    "romaji": "kaigishitsu",
+    "meaning_id": "ruang rapat",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "じむしょ",
+    "romaji": "jimusho",
+    "meaning_id": "kantor",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "うけつけ",
+    "romaji": "uketsuke",
+    "meaning_id": "resepsionis",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "おてあらい",
+    "romaji": "otearai",
+    "meaning_id": "kamar kecil",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "れいぞうこ",
+    "romaji": "reizouko",
+    "meaning_id": "kulkas",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "せんたくき",
+    "romaji": "sentakuki",
+    "meaning_id": "mesin cuci",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "そうじき",
+    "romaji": "soujiki",
+    "meaning_id": "penyedot debu",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "でんしれんじ",
+    "romaji": "denshirenji",
+    "meaning_id": "oven microwave",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ぎゅうにゅう",
+    "romaji": "gyuunyuu",
+    "meaning_id": "susu sapi",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ぎゅうにく",
+    "romaji": "gyuuniku",
+    "meaning_id": "daging sapi",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "とりにく",
+    "romaji": "toriniku",
+    "meaning_id": "daging ayam",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ぶたにく",
+    "romaji": "butaniku",
+    "meaning_id": "daging babi",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "あさごはん",
+    "romaji": "asagohan",
+    "meaning_id": "sarapan",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ひるごはん",
+    "romaji": "hirugohan",
+    "meaning_id": "makan siang",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ばんごはん",
+    "romaji": "bangohan",
+    "meaning_id": "makan malam",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "べんきょう",
+    "romaji": "benkyou",
+    "meaning_id": "belajar",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "うんどう",
+    "romaji": "undou",
+    "meaning_id": "olahraga",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "れんしゅう",
+    "romaji": "renshuu",
+    "meaning_id": "latihan",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ふくしゅう",
+    "romaji": "fukushuu",
+    "meaning_id": "mengulang pelajaran",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "よしゅう",
+    "romaji": "yoshuu",
+    "meaning_id": "persiapan belajar",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "はっぴょう",
+    "romaji": "happyou",
+    "meaning_id": "presentasi",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "しゅうまつ",
+    "romaji": "shuumatsu",
+    "meaning_id": "akhir pekan",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "らいしゅう",
+    "romaji": "raishuu",
+    "meaning_id": "minggu depan",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "せんしゅう",
+    "romaji": "senshuu",
+    "meaning_id": "minggu lalu",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "こんしゅう",
+    "romaji": "konshuu",
+    "meaning_id": "minggu ini",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "まいしゅう",
+    "romaji": "maishuu",
+    "meaning_id": "setiap minggu",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "たんじょうび",
+    "romaji": "tanjoubi",
+    "meaning_id": "hari ulang tahun",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "いっしょうけんめい",
+    "romaji": "isshoukenmei",
+    "meaning_id": "sungguh-sungguh",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "おはようございます",
+    "romaji": "ohayougozaimasu",
+    "meaning_id": "selamat pagi (sopan)",
+    "level": 4
+  },
+  {
+    "script": "hiragana",
+    "word": "ありがとうございます",
+    "romaji": "arigatougozaimasu",
+    "meaning_id": "terima kasih (sopan)",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "アイス",
+    "romaji": "aisu",
+    "meaning_id": "es krim",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "アニメ",
+    "romaji": "anime",
+    "meaning_id": "animasi",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "インク",
+    "romaji": "inku",
+    "meaning_id": "tinta",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "イス",
+    "romaji": "isu",
+    "meaning_id": "kursi",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "イカ",
+    "romaji": "ika",
+    "meaning_id": "cumi-cumi",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "イヌ",
+    "romaji": "inu",
+    "meaning_id": "anjing",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ウソ",
+    "romaji": "uso",
+    "meaning_id": "bohong",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ウシ",
+    "romaji": "ushi",
+    "meaning_id": "sapi",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ウマ",
+    "romaji": "uma",
+    "meaning_id": "kuda",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "エキ",
+    "romaji": "eki",
+    "meaning_id": "stasiun",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "エコ",
+    "romaji": "eko",
+    "meaning_id": "ramah lingkungan",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "オト",
+    "romaji": "oto",
+    "meaning_id": "suara",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "カメラ",
+    "romaji": "kamera",
+    "meaning_id": "kamera",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "カサ",
+    "romaji": "kasa",
+    "meaning_id": "payung",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "カメ",
+    "romaji": "kame",
+    "meaning_id": "kura-kura",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "カニ",
+    "romaji": "kani",
+    "meaning_id": "kepiting",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "カモ",
+    "romaji": "kamo",
+    "meaning_id": "bebek liar",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "キウイ",
+    "romaji": "kiui",
+    "meaning_id": "buah kiwi",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "キス",
+    "romaji": "kisu",
+    "meaning_id": "ciuman",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "クラス",
+    "romaji": "kurasu",
+    "meaning_id": "kelas",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "クマ",
+    "romaji": "kuma",
+    "meaning_id": "beruang",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "クリ",
+    "romaji": "kuri",
+    "meaning_id": "kastanye",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ケア",
+    "romaji": "kea",
+    "meaning_id": "perawatan",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "コア",
+    "romaji": "koa",
+    "meaning_id": "inti",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "コイン",
+    "romaji": "koin",
+    "meaning_id": "koin",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ココ",
+    "romaji": "koko",
+    "meaning_id": "di sini",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "コネ",
+    "romaji": "kone",
+    "meaning_id": "koneksi",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "サイ",
+    "romaji": "sai",
+    "meaning_id": "badak",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "サメ",
+    "romaji": "same",
+    "meaning_id": "hiu",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "サル",
+    "romaji": "saru",
+    "meaning_id": "monyet",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "シカ",
+    "romaji": "shika",
+    "meaning_id": "rusa",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "シマ",
+    "romaji": "shima",
+    "meaning_id": "pulau",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "シオ",
+    "romaji": "shio",
+    "meaning_id": "garam",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "スキ",
+    "romaji": "suki",
+    "meaning_id": "ski",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "スナ",
+    "romaji": "suna",
+    "meaning_id": "pasir",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "スシ",
+    "romaji": "sushi",
+    "meaning_id": "sushi",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "セミ",
+    "romaji": "semi",
+    "meaning_id": "serangga tonggeret",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ソラ",
+    "romaji": "sora",
+    "meaning_id": "langit",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ソト",
+    "romaji": "soto",
+    "meaning_id": "luar",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "タオル",
+    "romaji": "taoru",
+    "meaning_id": "handuk",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "タコ",
+    "romaji": "tako",
+    "meaning_id": "gurita",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "タネ",
+    "romaji": "tane",
+    "meaning_id": "biji / benih",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "タイヤ",
+    "romaji": "taiya",
+    "meaning_id": "ban",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "タイル",
+    "romaji": "tairu",
+    "meaning_id": "ubin",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "テスト",
+    "romaji": "tesuto",
+    "meaning_id": "ujian / tes",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "テニス",
+    "romaji": "tenisu",
+    "meaning_id": "tenis",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "テント",
+    "romaji": "tento",
+    "meaning_id": "tenda",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "トイレ",
+    "romaji": "toire",
+    "meaning_id": "toilet",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "トマト",
+    "romaji": "tomato",
+    "meaning_id": "tomat",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "トリ",
+    "romaji": "tori",
+    "meaning_id": "burung",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ナイフ",
+    "romaji": "naifu",
+    "meaning_id": "pisau",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ナス",
+    "romaji": "nasu",
+    "meaning_id": "terong",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ナシ",
+    "romaji": "nashi",
+    "meaning_id": "buah pir Jepang",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ネコ",
+    "romaji": "neko",
+    "meaning_id": "kucing",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ノリ",
+    "romaji": "nori",
+    "meaning_id": "rumput laut",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ハナ",
+    "romaji": "hana",
+    "meaning_id": "bunga",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ハム",
+    "romaji": "hamu",
+    "meaning_id": "daging ham",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ハワイ",
+    "romaji": "hawai",
+    "meaning_id": "Hawaii",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ヒント",
+    "romaji": "hinto",
+    "meaning_id": "petunjuk",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "フネ",
+    "romaji": "fune",
+    "meaning_id": "kapal",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ヘア",
+    "romaji": "hea",
+    "meaning_id": "rambut",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ホテル",
+    "romaji": "hoteru",
+    "meaning_id": "hotel",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "マイク",
+    "romaji": "maiku",
+    "meaning_id": "mikrofon",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "マスク",
+    "romaji": "masuku",
+    "meaning_id": "masker",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ミルク",
+    "romaji": "miruku",
+    "meaning_id": "susu",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "メモ",
+    "romaji": "memo",
+    "meaning_id": "catatan",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "モノ",
+    "romaji": "mono",
+    "meaning_id": "barang",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ラジオ",
+    "romaji": "rajio",
+    "meaning_id": "radio",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "リスト",
+    "romaji": "risuto",
+    "meaning_id": "daftar",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "レモン",
+    "romaji": "remon",
+    "meaning_id": "lemon",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "ワイン",
+    "romaji": "wain",
+    "meaning_id": "anggur",
+    "level": 1
+  },
+  {
+    "script": "katakana",
+    "word": "アジア",
+    "romaji": "ajia",
+    "meaning_id": "Asia",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "インド",
+    "romaji": "indo",
+    "meaning_id": "India",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ガイド",
+    "romaji": "gaido",
+    "meaning_id": "pemandu",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ガス",
+    "romaji": "gasu",
+    "meaning_id": "gas",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ガラス",
+    "romaji": "garasu",
+    "meaning_id": "kaca",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ガム",
+    "romaji": "gamu",
+    "meaning_id": "permen karet",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ギフト",
+    "romaji": "gifuto",
+    "meaning_id": "hadiah",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "グラス",
+    "romaji": "gurasu",
+    "meaning_id": "gelas kaca",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "グラム",
+    "romaji": "guramu",
+    "meaning_id": "gram",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ゲスト",
+    "romaji": "gesuto",
+    "meaning_id": "tamu",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ゴミ",
+    "romaji": "gomi",
+    "meaning_id": "sampah",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ゴム",
+    "romaji": "gomu",
+    "meaning_id": "karet",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ゴルフ",
+    "romaji": "gorufu",
+    "meaning_id": "golf",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "サイズ",
+    "romaji": "saizu",
+    "meaning_id": "ukuran",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "サラダ",
+    "romaji": "sarada",
+    "meaning_id": "salad",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "サンダル",
+    "romaji": "sandaru",
+    "meaning_id": "sandal",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ジグザグ",
+    "romaji": "jiguzagu",
+    "meaning_id": "zig-zag",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ジム",
+    "romaji": "jimu",
+    "meaning_id": "pusat kebugaran",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ズボン",
+    "romaji": "zubon",
+    "meaning_id": "celana panjang",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ゼロ",
+    "romaji": "zero",
+    "meaning_id": "nol",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ゼミ",
+    "romaji": "zemi",
+    "meaning_id": "seminar",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ダイヤ",
+    "romaji": "daiya",
+    "meaning_id": "berlian",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ダンス",
+    "romaji": "dansu",
+    "meaning_id": "tarian",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ダム",
+    "romaji": "damu",
+    "meaning_id": "bendungan",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "デザイン",
+    "romaji": "dezain",
+    "meaning_id": "desain",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "デスク",
+    "romaji": "desuku",
+    "meaning_id": "meja kerja",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ドア",
+    "romaji": "doa",
+    "meaning_id": "pintu",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ドラマ",
+    "romaji": "dorama",
+    "meaning_id": "drama",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ドレス",
+    "romaji": "doresu",
+    "meaning_id": "gaun",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ドライブ",
+    "romaji": "doraibu",
+    "meaning_id": "berkendara",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "バス",
+    "romaji": "basu",
+    "meaning_id": "bus",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "バナナ",
+    "romaji": "banana",
+    "meaning_id": "pisang",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "バラ",
+    "romaji": "bara",
+    "meaning_id": "bunga mawar",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "バンド",
+    "romaji": "bando",
+    "meaning_id": "grup musik",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ビル",
+    "romaji": "biru",
+    "meaning_id": "gedung",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "テレビ",
+    "romaji": "terebi",
+    "meaning_id": "televisi",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ビデオ",
+    "romaji": "bideo",
+    "meaning_id": "video",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ビジネス",
+    "romaji": "bijinesu",
+    "meaning_id": "bisnis",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ブログ",
+    "romaji": "burogu",
+    "meaning_id": "blog",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ブラシ",
+    "romaji": "burashi",
+    "meaning_id": "sikat",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ベル",
+    "romaji": "beru",
+    "meaning_id": "lonceng / bel",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ベルト",
+    "romaji": "beruto",
+    "meaning_id": "sabuk",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ベンチ",
+    "romaji": "benchi",
+    "meaning_id": "bangku taman",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ボタン",
+    "romaji": "botan",
+    "meaning_id": "tombol / kancing",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ボウル",
+    "romaji": "bouru",
+    "meaning_id": "mangkuk",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "パン",
+    "romaji": "pan",
+    "meaning_id": "roti",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "パンダ",
+    "romaji": "panda",
+    "meaning_id": "panda",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "パス",
+    "romaji": "pasu",
+    "meaning_id": "kartu pas",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "パズル",
+    "romaji": "pazuru",
+    "meaning_id": "teka-teki",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "パソコン",
+    "romaji": "pasokon",
+    "meaning_id": "komputer / laptop",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ピアノ",
+    "romaji": "piano",
+    "meaning_id": "piano",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ピザ",
+    "romaji": "piza",
+    "meaning_id": "piza",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ピンク",
+    "romaji": "pinku",
+    "meaning_id": "merah muda",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ピン",
+    "romaji": "pin",
+    "meaning_id": "peniti / pin",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "プロ",
+    "romaji": "puro",
+    "meaning_id": "profesional",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "プラン",
+    "romaji": "puran",
+    "meaning_id": "rencana",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "プラス",
+    "romaji": "purasu",
+    "meaning_id": "tambah / plus",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ペン",
+    "romaji": "pen",
+    "meaning_id": "pena",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ペア",
+    "romaji": "pea",
+    "meaning_id": "pasangan",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ポスト",
+    "romaji": "posuto",
+    "meaning_id": "kotak pos",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "ポンプ",
+    "romaji": "ponpu",
+    "meaning_id": "pompa",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "モデル",
+    "romaji": "moderu",
+    "meaning_id": "model",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "リボン",
+    "romaji": "ribon",
+    "meaning_id": "pita",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "レンズ",
+    "romaji": "renzu",
+    "meaning_id": "lensa",
+    "level": 2
+  },
+  {
+    "script": "katakana",
+    "word": "キャンプ",
+    "romaji": "kyanpu",
+    "meaning_id": "berkemah",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "キャベツ",
+    "romaji": "kyabetsu",
+    "meaning_id": "kubis",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "キャップ",
+    "romaji": "kyappu",
+    "meaning_id": "topi",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "キャッシュ",
+    "romaji": "kyasshu",
+    "meaning_id": "uang tunai",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "シャツ",
+    "romaji": "shatsu",
+    "meaning_id": "kemeja",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ショップ",
+    "romaji": "shoppu",
+    "meaning_id": "toko",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ショック",
+    "romaji": "shokku",
+    "meaning_id": "kejutan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ジャム",
+    "romaji": "jamu",
+    "meaning_id": "selai",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ジャケット",
+    "romaji": "jaketto",
+    "meaning_id": "jaket",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ジャンプ",
+    "romaji": "janpu",
+    "meaning_id": "lompat",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ジャズ",
+    "romaji": "jazu",
+    "meaning_id": "musik jazz",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ジュニア",
+    "romaji": "junia",
+    "meaning_id": "junior",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ジョギング",
+    "romaji": "jogingu",
+    "meaning_id": "joging",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "チャンス",
+    "romaji": "chansu",
+    "meaning_id": "kesempatan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "チャンネル",
+    "romaji": "channeru",
+    "meaning_id": "saluran",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "チケット",
+    "romaji": "chiketto",
+    "meaning_id": "tiket",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "チップ",
+    "romaji": "chippu",
+    "meaning_id": "tip / keping",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "チェック",
+    "romaji": "chekku",
+    "meaning_id": "pemeriksaan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "チョコ",
+    "romaji": "choko",
+    "meaning_id": "cokelat",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ニャンコ",
+    "romaji": "nyanko",
+    "meaning_id": "anak kucing",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ニョッキ",
+    "romaji": "nyokki",
+    "meaning_id": "gnocchi",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ヒャク",
+    "romaji": "hyaku",
+    "meaning_id": "seratus",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ミャンマー",
+    "romaji": "myanmaa",
+    "meaning_id": "Myanmar",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "リュック",
+    "romaji": "ryukku",
+    "meaning_id": "ransel",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "リャマ",
+    "romaji": "ryama",
+    "meaning_id": "llama",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ギャップ",
+    "romaji": "gyappu",
+    "meaning_id": "kesenjangan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "フィギュア",
+    "romaji": "figyua",
+    "meaning_id": "figur",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ビュッフェ",
+    "romaji": "byuffe",
+    "meaning_id": "prasmanan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ピュア",
+    "romaji": "pyua",
+    "meaning_id": "murni",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "カップ",
+    "romaji": "kappu",
+    "meaning_id": "cangkir",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "コップ",
+    "romaji": "koppu",
+    "meaning_id": "gelas",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ベッド",
+    "romaji": "beddo",
+    "meaning_id": "tempat tidur",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ペット",
+    "romaji": "petto",
+    "meaning_id": "hewan peliharaan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ネット",
+    "romaji": "netto",
+    "meaning_id": "internet / jaring",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "セット",
+    "romaji": "setto",
+    "meaning_id": "set / paket",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "カット",
+    "romaji": "katto",
+    "meaning_id": "potongan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "マット",
+    "romaji": "matto",
+    "meaning_id": "keset / matras",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ヒット",
+    "romaji": "hitto",
+    "meaning_id": "populer / pukulan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ヨット",
+    "romaji": "yotto",
+    "meaning_id": "kapal pesiar",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ロボット",
+    "romaji": "robotto",
+    "meaning_id": "robot",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ポケット",
+    "romaji": "poketto",
+    "meaning_id": "saku",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ラケット",
+    "romaji": "raketto",
+    "meaning_id": "raket",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ロケット",
+    "romaji": "roketto",
+    "meaning_id": "roket",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "バケツ",
+    "romaji": "baketsu",
+    "meaning_id": "ember",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "バッグ",
+    "romaji": "baggu",
+    "meaning_id": "tas",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ドッグ",
+    "romaji": "doggu",
+    "meaning_id": "anjing",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "エッグ",
+    "romaji": "eggu",
+    "meaning_id": "telur",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ロック",
+    "romaji": "rokku",
+    "meaning_id": "kunci / musik rock",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "バック",
+    "romaji": "bakku",
+    "meaning_id": "belakang / mundur",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "パック",
+    "romaji": "pakku",
+    "meaning_id": "kemasan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ネック",
+    "romaji": "nekku",
+    "meaning_id": "leher",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "キック",
+    "romaji": "kikku",
+    "meaning_id": "tendangan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ピック",
+    "romaji": "pikku",
+    "meaning_id": "pemetik gitar",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "トラック",
+    "romaji": "torakku",
+    "meaning_id": "truk",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "クラシック",
+    "romaji": "kurashikku",
+    "meaning_id": "klasik",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "プラスチック",
+    "romaji": "purasuchikku",
+    "meaning_id": "plastik",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "クリニック",
+    "romaji": "kurinikku",
+    "meaning_id": "klinik",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ピクニック",
+    "romaji": "pikunikku",
+    "meaning_id": "piknik",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "スイッチ",
+    "romaji": "suitchi",
+    "meaning_id": "sakelar",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "サンドイッチ",
+    "romaji": "sandoitchi",
+    "meaning_id": "roti lapis",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "マッチ",
+    "romaji": "matchi",
+    "meaning_id": "korek api",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "スケッチ",
+    "romaji": "suketchi",
+    "meaning_id": "sketsa",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "ストレッチ",
+    "romaji": "sutoretchi",
+    "meaning_id": "peregangan",
+    "level": 3
+  },
+  {
+    "script": "katakana",
+    "word": "コーヒー",
+    "romaji": "koohii",
+    "meaning_id": "kopi",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ケーキ",
+    "romaji": "keeki",
+    "meaning_id": "kue",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ラーメン",
+    "romaji": "raamen",
+    "meaning_id": "ramen",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "カレー",
+    "romaji": "karee",
+    "meaning_id": "kari",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スープ",
+    "romaji": "suupu",
+    "meaning_id": "sup",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ジュース",
+    "romaji": "juusu",
+    "meaning_id": "jus",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "チーズ",
+    "romaji": "chiizu",
+    "meaning_id": "keju",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ソース",
+    "romaji": "soosu",
+    "meaning_id": "saus",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "フォーク",
+    "romaji": "fooku",
+    "meaning_id": "garpu",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スプーン",
+    "romaji": "supuun",
+    "meaning_id": "sendok",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "テーブル",
+    "romaji": "teeburu",
+    "meaning_id": "meja makan",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ノート",
+    "romaji": "nooto",
+    "meaning_id": "buku catatan",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "カード",
+    "romaji": "kaado",
+    "meaning_id": "kartu",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "カレンダー",
+    "romaji": "karendaa",
+    "meaning_id": "kalender",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ボールペン",
+    "romaji": "boorupen",
+    "meaning_id": "pulpen",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "シャープペンシル",
+    "romaji": "shaapupenshiru",
+    "meaning_id": "pensil mekanik",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "テープレコーダー",
+    "romaji": "teepurekoodaa",
+    "meaning_id": "perekam kaset",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "コンピューター",
+    "romaji": "konpyuutaa",
+    "meaning_id": "komputer",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "インターネット",
+    "romaji": "intaanetto",
+    "meaning_id": "internet",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スマートフォン",
+    "romaji": "sumaatofon",
+    "meaning_id": "ponsel pintar",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "エレベーター",
+    "romaji": "erebeetaa",
+    "meaning_id": "lift",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "エスカレーター",
+    "romaji": "esukareetaa",
+    "meaning_id": "eskalator",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "シャワー",
+    "romaji": "shawaa",
+    "meaning_id": "pancuran",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "クーラー",
+    "romaji": "kuuraa",
+    "meaning_id": "pendingin ruangan",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ヒーター",
+    "romaji": "hiitaa",
+    "meaning_id": "pemanas ruangan",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "セーター",
+    "romaji": "seetaa",
+    "meaning_id": "sweter",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "コート",
+    "romaji": "kooto",
+    "meaning_id": "mantel",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スカート",
+    "romaji": "sukaato",
+    "meaning_id": "rok",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スーツ",
+    "romaji": "suutsu",
+    "meaning_id": "setelan jas",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ジーンズ",
+    "romaji": "jiinzu",
+    "meaning_id": "celana jins",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ブーツ",
+    "romaji": "buutsu",
+    "meaning_id": "sepatu bot",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スニーカー",
+    "romaji": "suniikaa",
+    "meaning_id": "sepatu kets",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "マフラー",
+    "romaji": "mafuraa",
+    "meaning_id": "syal musim dingin",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "タクシー",
+    "romaji": "takushii",
+    "meaning_id": "taksi",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "モーターボート",
+    "romaji": "mootaabooto",
+    "meaning_id": "perahu motor",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "オートバイ",
+    "romaji": "ootobai",
+    "meaning_id": "sepeda motor",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ヘリコプター",
+    "romaji": "herikoputaa",
+    "meaning_id": "helikopter",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スポーツ",
+    "romaji": "supootsu",
+    "meaning_id": "olahraga",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "サッカー",
+    "romaji": "sakkaa",
+    "meaning_id": "sepak bola",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "プール",
+    "romaji": "puuru",
+    "meaning_id": "kolam renang",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スキー",
+    "romaji": "sukii",
+    "meaning_id": "olahraga ski",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スケート",
+    "romaji": "sukeeto",
+    "meaning_id": "seluncur es",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ギター",
+    "romaji": "gitaa",
+    "meaning_id": "gitar",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "フルート",
+    "romaji": "furuuto",
+    "meaning_id": "seruling flute",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ニュース",
+    "romaji": "nyuusu",
+    "meaning_id": "berita",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "メニュー",
+    "romaji": "menyuu",
+    "meaning_id": "menu",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "インタビュー",
+    "romaji": "intabyuu",
+    "meaning_id": "wawancara",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "バーベキュー",
+    "romaji": "baabekyuu",
+    "meaning_id": "barbeku",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "チョコレート",
+    "romaji": "chokoreeto",
+    "meaning_id": "cokelat",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "アイスクリーム",
+    "romaji": "aisukuriimu",
+    "meaning_id": "es krim",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ハンバーガー",
+    "romaji": "hanbaagaa",
+    "meaning_id": "hamburger",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "フライドポテト",
+    "romaji": "furaidopoteto",
+    "meaning_id": "kentang goreng",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ヨーグルト",
+    "romaji": "yooguruto",
+    "meaning_id": "yogurt",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "スーパーマーケット",
+    "romaji": "suupaamaaketto",
+    "meaning_id": "pasar swalayan",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "デパート",
+    "romaji": "depaato",
+    "meaning_id": "toserba",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "アパート",
+    "romaji": "apaato",
+    "meaning_id": "apartemen",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "パーティー",
+    "romaji": "paatii",
+    "meaning_id": "pesta",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "キャンペーン",
+    "romaji": "kyanpeen",
+    "meaning_id": "kampanye",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ミュージック",
+    "romaji": "myuujikku",
+    "meaning_id": "musik",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ミュージアム",
+    "romaji": "myuujiamu",
+    "meaning_id": "museum",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "ヨーロッパ",
+    "romaji": "yooroppa",
+    "meaning_id": "Eropa",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "オーストラリア",
+    "romaji": "oosutoraria",
+    "meaning_id": "Australia",
+    "level": 4
+  },
+  {
+    "script": "katakana",
+    "word": "インドネシア",
+    "romaji": "indoneshia",
+    "meaning_id": "Indonesia",
+    "level": 4
+  }
+]

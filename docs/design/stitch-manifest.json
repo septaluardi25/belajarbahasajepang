@@ -1,0 +1,255 @@
+{
+  "projectId": "9514591660006722864",
+  "projectResourceName": "projects/9514591660006722864",
+  "title": "Design System Implementation — Samido (Kertas & Tinta, Responsive Website Only)",
+  "platform": "RESPONSIVE_WEBSITE_ONLY_NO_NATIVE_APP",
+  "updatedAt": "2026-11-23T09:50:49.846201Z",
+  "tokens": {
+    "colors": {
+      "washi": "#F5F0E6",
+      "kinari": "#FBF8F2",
+      "sumi": "#1F1B16",
+      "nezumi": "#6B635A",
+      "hai": "#D9D0C1",
+      "shu": "#B5432A",
+      "matcha": "#5E6E3A",
+      "kincha": "#B07A1E",
+      "beniCha": "#8E2F25"
+    },
+    "fonts": {
+      "display": "Noto Serif JP",
+      "body": "Noto Sans JP"
+    },
+    "radius": {
+      "tag": "2px",
+      "control": "4px",
+      "card": "6px"
+    },
+    "shadow": {
+      "paper": "2px 2px 0px #1F1B16"
+    }
+  },
+  "screens": [
+    {
+      "feature": "Beranda",
+      "route": "/",
+      "priority": "P0",
+      "desktop": {
+        "id": "68376417f0d84eefbc6349eb0f5db0e5",
+        "title": "Beranda Editorial",
+        "htmlFile": "projects/9514591660006722864/screens/68376417f0d84eefbc6349eb0f5db0e5/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/68376417f0d84eefbc6349eb0f5db0e5/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "fa33f4047ad44cf190d89c4afa8ac237",
+        "title": "Beranda Editorial (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/fa33f4047ad44cf190d89c4afa8ac237/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/fa33f4047ad44cf190d89c4afa8ac237/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Autentikasi (Masuk & Daftar)",
+      "route": "/masuk, /daftar",
+      "priority": "P0",
+      "desktop": {
+        "id": "743c14db6056460b99760e454ef0e0a8",
+        "title": "Masuk & Pendaftaran",
+        "htmlFile": "projects/9514591660006722864/screens/743c14db6056460b99760e454ef0e0a8/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/743c14db6056460b99760e454ef0e0a8/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "98746e7da25443e1b660bf60e195fcc6",
+        "title": "Masuk & Registrasi (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/98746e7da25443e1b660bf60e195fcc6/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/98746e7da25443e1b660bf60e195fcc6/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Dasbor Siswa",
+      "route": "/dasbor",
+      "priority": "P0",
+      "desktop": {
+        "id": "b5460eb248954c2693c0337c158aac27",
+        "title": "Dasbor Siswa",
+        "htmlFile": "projects/9514591660006722864/screens/b5460eb248954c2693c0337c158aac27/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/b5460eb248954c2693c0337c158aac27/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "eb23b4c9f4684af89358228f92a46bea",
+        "title": "Dasbor Siswa (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/eb23b4c9f4684af89358228f92a46bea/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/eb23b4c9f4684af89358228f92a46bea/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Belajar Hiragana & Katakana",
+      "route": "/kana/:script, /kana/:script/:char",
+      "priority": "P0",
+      "desktop": {
+        "id": "c5993157f1fb473f9d98974ad242327c",
+        "title": "Tabel Kana & Detail Goresan",
+        "htmlFile": "projects/9514591660006722864/screens/c5993157f1fb473f9d98974ad242327c/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/c5993157f1fb473f9d98974ad242327c/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "7cb7038f641448769aa46ef46da1fa97",
+        "title": "Tabel Kana (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/7cb7038f641448769aa46ef46da1fa97/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/7cb7038f641448769aa46ef46da1fa97/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Sesi Tes (Kana & Tata Bahasa)",
+      "route": "/tes/kana/:id, /tes/tata-bahasa/:id",
+      "priority": "P0",
+      "desktop": {
+        "id": "4a934cda37294c48a0bdca36f07366fd",
+        "title": "Latihan & Tes Kemampuan",
+        "htmlFile": "projects/9514591660006722864/screens/4a934cda37294c48a0bdca36f07366fd/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/4a934cda37294c48a0bdca36f07366fd/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "ff6a0d216cd747ada2a526834c4b1fa8",
+        "title": "Latihan & Tes (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/ff6a0d216cd747ada2a526834c4b1fa8/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/ff6a0d216cd747ada2a526834c4b1fa8/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Hasil Evaluasi Tes",
+      "route": "/tes/kana/:id/hasil, /tes/tata-bahasa/:id/hasil",
+      "priority": "P0",
+      "desktop": {
+        "id": "639b56e5cd5e4d689e6dcb60e8d0638b",
+        "title": "Hasil Evaluasi Tes",
+        "htmlFile": "projects/9514591660006722864/screens/639b56e5cd5e4d689e6dcb60e8d0638b/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/639b56e5cd5e4d689e6dcb60e8d0638b/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "d606a58cad1f4c93bad518727d451e8f",
+        "title": "Hasil Evaluasi Tes (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/d606a58cad1f4c93bad518727d451e8f/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/d606a58cad1f4c93bad518727d451e8f/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Tata Bahasa Dasar N5 & Diagram S-O-P",
+      "route": "/tata-bahasa, /tata-bahasa/:bab",
+      "priority": "P0",
+      "desktop": {
+        "id": "9da68e176445499d9607a2c04c83dee8",
+        "title": "Pelajaran Tata Bahasa & Diagram S-O-P",
+        "htmlFile": "projects/9514591660006722864/screens/9da68e176445499d9607a2c04c83dee8/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/9da68e176445499d9607a2c04c83dee8/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "7121da711d8a43aba58de53e9731e31e",
+        "title": "Tata Bahasa Bab 3 (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/7121da711d8a43aba58de53e9731e31e/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/7121da711d8a43aba58de53e9731e31e/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Katalog & Detail Kanji N5 (Urutan Goresan)",
+      "route": "/kanji, /kanji/:char",
+      "priority": "P0",
+      "desktop": {
+        "id": "b4e0b6a3c2964d37b36211a40e1540ab",
+        "title": "Katalog Kanji N5 & Rincian Goresan",
+        "htmlFile": "projects/9514591660006722864/screens/b4e0b6a3c2964d37b36211a40e1540ab/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/b4e0b6a3c2964d37b36211a40e1540ab/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "f95452f8029b45daa4afee272a212288",
+        "title": "Katalog Kanji N5 (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/f95452f8029b45daa4afee272a212288/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/f95452f8029b45daa4afee272a212288/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Sesi Hafalan SRS",
+      "route": "/hafalan",
+      "priority": "P0",
+      "desktop": {
+        "id": "d8145a569c3347b287f4bd450bd29d0b",
+        "title": "Sesi Hafalan SRS & Kartu Kanji",
+        "htmlFile": "projects/9514591660006722864/screens/d8145a569c3347b287f4bd450bd29d0b/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/d8145a569c3347b287f4bd450bd29d0b/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "eeb6d03177b14c91af5b0295b3c72777",
+        "title": "Sesi SRS Kanji (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/eeb6d03177b14c91af5b0295b3c72777/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/eeb6d03177b14c91af5b0295b3c72777/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Daftar Kosakata per Bab",
+      "route": "/kosakata, /kosakata/:bab",
+      "priority": "P1",
+      "desktop": {
+        "id": "43774e41069b44c7bb792668fafcf815",
+        "title": "Daftar Kosakata per Bab (Kotoba N5)",
+        "htmlFile": "projects/9514591660006722864/screens/43774e41069b44c7bb792668fafcf815/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/43774e41069b44c7bb792668fafcf815/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "ee9a3c1e18d8477bb18061bcd0d940cc",
+        "title": "Daftar Kosakata Bab 3 (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/ee9a3c1e18d8477bb18061bcd0d940cc/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/ee9a3c1e18d8477bb18061bcd0d940cc/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Riwayat Skor & Evaluasi",
+      "route": "/riwayat",
+      "priority": "P1",
+      "desktop": {
+        "id": "2668d09dd64d40a19868654be6add304",
+        "title": "Riwayat Skor & Evaluasi Siswa",
+        "htmlFile": "projects/9514591660006722864/screens/2668d09dd64d40a19868654be6add304/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/2668d09dd64d40a19868654be6add304/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "5bd0181b47aa46c8bc42c5ba5ebf8cb2",
+        "title": "Riwayat Skor & Evaluasi (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/5bd0181b47aa46c8bc42c5ba5ebf8cb2/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/5bd0181b47aa46c8bc42c5ba5ebf8cb2/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Atribusi & Lisensi Terbuka",
+      "route": "/atribusi",
+      "priority": "P2",
+      "desktop": {
+        "id": "d5ed93722d084e87a46a7f11a2483c68",
+        "title": "Atribusi & Lisensi Terbuka",
+        "htmlFile": "projects/9514591660006722864/screens/d5ed93722d084e87a46a7f11a2483c68/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/d5ed93722d084e87a46a7f11a2483c68/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "eb5d09f232eb4700a304f5f8826329cc",
+        "title": "Atribusi & Lisensi Terbuka (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/eb5d09f232eb4700a304f5f8826329cc/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/eb5d09f232eb4700a304f5f8826329cc/fileEntries/screenshot"
+      }
+    },
+    {
+      "feature": "Halaman 404",
+      "route": "*",
+      "priority": "P2",
+      "desktop": {
+        "id": "ca05209f76eb42b1888140fc18d0ff55",
+        "title": "404: Lembar Tidak Ditemukan",
+        "htmlFile": "projects/9514591660006722864/screens/ca05209f76eb42b1888140fc18d0ff55/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/ca05209f76eb42b1888140fc18d0ff55/fileEntries/screenshot"
+      },
+      "mobileWeb": {
+        "id": "461e88c9b8664329b11f73b9235735ff",
+        "title": "404: Lembar Lepas (Mobile Web)",
+        "htmlFile": "projects/9514591660006722864/screens/461e88c9b8664329b11f73b9235735ff/fileEntries/html",
+        "screenshotFile": "projects/9514591660006722864/screens/461e88c9b8664329b11f73b9235735ff/fileEntries/screenshot"
+      }
+    }
+  ]
+}

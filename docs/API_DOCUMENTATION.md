@@ -26,7 +26,7 @@
       "code": "VALIDATION_ERROR",
       "message": "Input tidak valid.",
       "details": [
-        { "path": "email", "message": "Format email tidak valid" }
+        { "path": "username", "message": "Username hanya boleh huruf kecil, angka, dan underscore (_)" }
       ]
     }
   }
@@ -38,12 +38,12 @@
 |---|---|---|
 | `400` | `VALIDATION_ERROR` | Payload body, query, atau params gagal validasi Zod |
 | `401` | `UNAUTHORIZED` | Access token tidak ada, kedaluwarsa, atau refresh token tidak valid/dicabut |
-| `401` | `INVALID_CREDENTIALS` | Email atau password salah saat login |
+| `401` | `INVALID_CREDENTIALS` | Username atau password salah saat login |
 | `403` | `FORBIDDEN` | Mengakses resource yang tidak diizinkan |
 | `404` | `NOT_FOUND` | Endpoint atau data (kana, bab, kanji, sesi tes milik user) tidak ditemukan |
-| `409` | `EMAIL_TAKEN` | Email sudah terdaftar saat registrasi |
+| `409` | `USERNAME_TAKEN` | Username sudah digunakan saat registrasi |
 | `409` | `QUIZ_ALREADY_FINISHED` | Mengirim jawaban ke sesi tes yang sudah diselesaikan |
-| `429` | `RATE_LIMITED` | Melewati batas percobaan login (5 kali / 15 menit per IP + email) |
+| `429` | `RATE_LIMITED` | Melewati batas percobaan login (5 kali / 15 menit per IP + username) |
 | `500` | `INTERNAL_ERROR` | Kesalahan tak terduga di server |
 
 ### 1.3 Pemetaan Modul Backend & Skema Shared
@@ -90,11 +90,11 @@ Mendaftarkan pengguna baru dan langsung memulai sesi login (mengirim access toke
   ```json
   {
     "displayName": "Rina",
-    "email": "rina@example.com",
+    "username": "rina_n5",
     "password": "passwordMinimal8"
   }
   ```
-  - Validasi Zod: `displayName` 2–100 karakter (`trim`), `email` format email valid (`toLowerCase`), `password` 8–72 karakter.
+  - Validasi Zod: `displayName` 2–100 karakter (`trim`), `username` 3–30 karakter `^[a-z0-9_]+$` (`trim().toLowerCase()`), `password` 8–72 karakter.
 - **Header Respons:**
   `Set-Cookie: samido_rt=<jwt>; HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth; Max-Age=604800` (`Secure` aktif saat `NODE_ENV === 'production'`).
 - **Respons `201`:**
@@ -104,8 +104,9 @@ Mendaftarkan pengguna baru dan langsung memulai sesi login (mengirim access toke
       "accessToken": "eyJhbGciOi...",
       "user": {
         "id": 1,
-        "email": "rina@example.com",
+        "username": "rina_n5",
         "displayName": "Rina",
+        "role": "student",
         "dailyNewCards": 10,
         "showFurigana": true,
         "showRomaji": true
@@ -113,21 +114,22 @@ Mendaftarkan pengguna baru dan langsung memulai sesi login (mengirim access toke
     }
   }
   ```
-- **Error:** `400 VALIDATION_ERROR`, `409 EMAIL_TAKEN`.
+  - **Catatan Keamanan Peran (`role`):** Endpoint publik `POST /api/v1/auth/register` **selalu** menetapkan `role: "student"` dan menolak/mengabaikan field `role` dari body request. Akun dengan `role: "admin"` (1 akun admin) hanya dibuat melalui script seed server (`npm run db:seed -w apps/api`) dari variabel environment `ADMIN_USERNAME` & `ADMIN_PASSWORD`.
+- **Error:** `400 VALIDATION_ERROR`, `409 USERNAME_TAKEN`.
 
 ### 3.2 `POST /api/v1/auth/login`
-Autentikasi dengan email & password. Dibatasi **5 percobaan gagal per 15 menit** per kombinasi `IP + email` (disimpan di tabel `rate_limits`).
+Autentikasi dengan username & password. Dibatasi **5 percobaan gagal per 15 menit** per kombinasi `IP + username` (disimpan di tabel `rate_limits`).
 - **Auth:** Publik
 - **Body:**
   ```json
   {
-    "email": "rina@example.com",
+    "username": "rina_n5",
     "password": "passwordMinimal8"
   }
   ```
 - **Header Respons:** `Set-Cookie: samido_rt=<jwt>; ...`
 - **Respons `200`:** Sama seperti `201` pada register.
-- **Error:** `401 INVALID_CREDENTIALS` (pesan selalu *"Email atau password salah"*), `429 RATE_LIMITED`.
+- **Error:** `401 INVALID_CREDENTIALS` (pesan selalu *"Username atau password salah"*), `429 RATE_LIMITED`.
 
 ### 3.3 `POST /api/v1/auth/refresh`
 Merotasi refresh token dari cookie `samido_rt` dan menerbitkan access token baru.
@@ -143,8 +145,9 @@ Merotasi refresh token dari cookie `samido_rt` dan menerbitkan access token baru
       "accessToken": "eyJhbGciOi...",
       "user": {
         "id": 1,
-        "email": "rina@example.com",
+        "username": "rina_n5",
         "displayName": "Rina",
+        "role": "student",
         "dailyNewCards": 10,
         "showFurigana": true,
         "showRomaji": true
@@ -164,15 +167,16 @@ Mencabut refresh token aktif dan menghapus cookie `samido_rt`.
   ```
 
 ### 3.5 `GET /api/v1/auth/me`
-Mengambil profil pengguna yang sedang login.
+Mengambil profil pengguna yang sedang login (baik `student` maupun `admin`).
 - **Auth:** Bearer Token
 - **Respons `200`:**
   ```json
   {
     "data": {
       "id": 1,
-      "email": "rina@example.com",
+      "username": "rina_n5",
       "displayName": "Rina",
+      "role": "student",
       "dailyNewCards": 10,
       "showFurigana": true,
       "showRomaji": true

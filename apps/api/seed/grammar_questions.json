@@ -1,0 +1,6893 @@
+[
+  {
+    "chapter": 1,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし} ＿ {大学生|だいがくせい}です。",
+      "translation_id": "Saya adalah mahasiswa."
+    },
+    "options_json": [
+      "は",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "Partikel は (dibaca wa) menandai topik/subjek kalimat nominal."
+  },
+  {
+    "chapter": 1,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "リナさん ＿ インドネシア{人|じん}です。サリさんもインドネシア{人|じん}です。",
+      "translation_id": "Saudari Rina adalah orang Indonesia. Saudari Sari juga orang Indonesia."
+    },
+    "options_json": [
+      "は",
+      "も",
+      "の",
+      "へ"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "Kalimat pertama memperkenalkan topik baru dengan partikel は, sedangkan kalimat kedua memakai も (juga)."
+  },
+  {
+    "chapter": 1,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "ディマスさんは{学生|がくせい}です。アリさん ＿ {学生|がくせい}です。",
+      "translation_id": "Dimas adalah siswa. Ali juga siswa."
+    },
+    "options_json": [
+      "も",
+      "は",
+      "の",
+      "か"
+    ],
+    "answer_json": [
+      "も"
+    ],
+    "explanation": "Partikel も (juga) menggantikan は ketika predikat yang dinyatakan sama dengan kalimat sebelumnya."
+  },
+  {
+    "chapter": 1,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}はサミド{大学|だいがく} ＿ {学生|がくせい}です。",
+      "translation_id": "Saya adalah mahasiswa Universitas Samido."
+    },
+    "options_json": [
+      "の",
+      "は",
+      "も",
+      "に"
+    ],
+    "answer_json": [
+      "の"
+    ],
+    "explanation": "Partikel の menghubungkan dua kata benda untuk menyatakan afiliasi/instansi (Universitas Samido → mahasiswa)."
+  },
+  {
+    "chapter": 1,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{山田|やまだ}さんは{日本語|にほんご} ＿ {先生|せんせい}です。",
+      "translation_id": "Bu Yamada adalah guru bahasa Jepang."
+    },
+    "options_json": [
+      "の",
+      "を",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "の"
+    ],
+    "explanation": "の menerangkan bidang keahlian kata benda kedua: 日本語の先生 (guru bahasa Jepang)."
+  },
+  {
+    "chapter": 1,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "あなたは{研修生|けんしゅうせい}です ＿ 。",
+      "translation_id": "Apakah Anda peserta magang?"
+    },
+    "options_json": [
+      "か",
+      "は",
+      "も",
+      "の"
+    ],
+    "answer_json": [
+      "か"
+    ],
+    "explanation": "Tambahkan partikel か di akhir kalimat sopan untuk membentuk kalimat tanya."
+  },
+  {
+    "chapter": 1,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{先生|せんせい}です",
+      "wordGroup": "Kopula Nominal",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "bukan guru"
+    },
+    "options_json": null,
+    "answer_json": [
+      "せんせいじゃありません",
+      "先生じゃありません",
+      "せんせいではありません",
+      "先生ではありません"
+    ],
+    "explanation": "Bentuk negatif sopan dari です adalah じゃありません (atau ではありません)."
+  },
+  {
+    "chapter": 1,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{医者|いしゃ}です",
+      "wordGroup": "Kopula Nominal",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "bukan dokter"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いしゃじゃありません",
+      "医者じゃありません",
+      "いしゃではありません",
+      "医者ではありません"
+    ],
+    "explanation": "Ubah です menjadi じゃありません untuk menyangkal status/profesi: いしゃじゃありません."
+  },
+  {
+    "chapter": 1,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{元気|げんき}です",
+      "wordGroup": "Kata Sifat-na (Pengenalan)",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "tidak sehat / kurang bersemangat"
+    },
+    "options_json": null,
+    "answer_json": [
+      "げんきじゃありません",
+      "元気じゃありません",
+      "げんきではありません",
+      "元気ではありません"
+    ],
+    "explanation": "Seperti kata benda, kata sifat-na seperti 元気 (sehat) menggunakan じゃありません untuk bentuk negatif."
+  },
+  {
+    "chapter": 1,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun menjadi kalimat perkenalan S-O-P yang tepat:",
+      "translation_id": "Saya adalah karyawan perusahaan."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{会社員|かいしゃいん}",
+      "です"
+    ],
+    "answer_json": [
+      "{私|わたし}は {会社員|かいしゃいん} です"
+    ],
+    "explanation": "Pola nominal: Subjek (私は) + Keterangan (会社員) + です."
+  },
+  {
+    "chapter": 1,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun menjadi kalimat sangkal yang benar:",
+      "translation_id": "Pak Tanaka bukan guru."
+    },
+    "options_json": [
+      "{田中|たなか}さんは",
+      "{先生|せんせい}",
+      "じゃありません"
+    ],
+    "answer_json": [
+      "{田中|たなか}さんは {先生|せんせい} じゃありません"
+    ],
+    "explanation": "Kalimat negatif nominal menempatkan じゃありません tepat setelah kata benda predikat."
+  },
+  {
+    "chapter": 1,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat afiliasi dengan partikel の:",
+      "translation_id": "Saudari Sari juga pelajar asing."
+    },
+    "options_json": [
+      "サリさんも",
+      "{留学生|りゅうがくせい}",
+      "です"
+    ],
+    "answer_json": [
+      "サリさんも {留学生|りゅうがくせい} です"
+    ],
+    "explanation": "Partikel も melekat langsung pada subjek (サリさんも) diikuti predikat 留学生です."
+  },
+  {
+    "chapter": 1,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah kalimat yang tepat untuk mengatakan 'Saya bukan dokter'?"
+    },
+    "options_json": [
+      "わたしは いしゃじゃありません。",
+      "わたしは いしゃです。",
+      "わたしは いしゃですか。",
+      "わたしは いしゃの です。"
+    ],
+    "answer_json": [
+      "わたしは いしゃじゃありません。"
+    ],
+    "explanation": "じゃありません menyatakan penyangkalan ('bukan') untuk kata benda."
+  },
+  {
+    "chapter": 1,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana cara sopan menanyakan nama orang yang baru dikenal?"
+    },
+    "options_json": [
+      "おなまえは なんですか。",
+      "なまえは どこですか。",
+      "おなまえは いつですか。",
+      "おなまえは いくらですか。"
+    ],
+    "answer_json": [
+      "おなまえは なんですか。"
+    ],
+    "explanation": "おなまえは なんですか (Siapakah nama Anda?) adalah ungkapan sopan standar di Bab 1."
+  },
+  {
+    "chapter": 1,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Saat menjadi partikel topik pada kalimat 'わたしは がくせいです', huruf は dibaca..."
+    },
+    "options_json": [
+      "wa",
+      "ha",
+      "ba",
+      "pa"
+    ],
+    "answer_json": [
+      "wa"
+    ],
+    "explanation": "Huruf は selalu dibaca 'wa' ketika berfungsi sebagai partikel penanda topik."
+  },
+  {
+    "chapter": 1,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah kalimat yang berarti 'Saudari Rina sehat/bersemangat'?"
+    },
+    "options_json": [
+      "リナさんは げんきです。",
+      "リナさんは げんきじゃありません。",
+      "リナさんは げんきですか。",
+      "リナさんの げんき。"
+    ],
+    "answer_json": [
+      "リナさんは げんきです。"
+    ],
+    "explanation": "げんきです (sehat/bersemangat) merupakan predikat sopan positif."
+  },
+  {
+    "chapter": 2,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "これ ＿ {日本語|にほんご}の{辞書|じしょ}です。",
+      "translation_id": "Ini adalah kamus bahasa Jepang."
+    },
+    "options_json": [
+      "は",
+      "の",
+      "を",
+      "で"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "これ berdiri sendiri sebagai topik kalimat sehingga langsung diikuti partikel は."
+  },
+  {
+    "chapter": 2,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "それは{私|わたし} ＿ {傘|かさ}です。",
+      "translation_id": "Itu adalah payung saya."
+    },
+    "options_json": [
+      "の",
+      "は",
+      "も",
+      "に"
+    ],
+    "answer_json": [
+      "の"
+    ],
+    "explanation": "私の傘 (payung saya) menggunakan partikel の untuk menyatakan kepemilikan."
+  },
+  {
+    "chapter": 2,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "この{本|ほん}は{私|わたし} ＿ です。",
+      "translation_id": "Buku ini adalah milik saya."
+    },
+    "options_json": [
+      "の",
+      "は",
+      "を",
+      "へ"
+    ],
+    "answer_json": [
+      "の"
+    ],
+    "explanation": "Kata benda yang sudah disebut (本) dapat dihilangkan setelah の: 私のです (milik saya)."
+  },
+  {
+    "chapter": 2,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "あれは{車|くるま} ＿ {鍵|かぎ}です。",
+      "translation_id": "Itu adalah kunci mobil."
+    },
+    "options_json": [
+      "の",
+      "で",
+      "と",
+      "へ"
+    ],
+    "answer_json": [
+      "の"
+    ],
+    "explanation": "車の鍵 menggunakan partikel の untuk menerangkan jenis/fungsi benda kedua."
+  },
+  {
+    "chapter": 2,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "そのノート ＿ ディマスさんのですか。",
+      "translation_id": "Apakah buku catatan itu milik Dimas?"
+    },
+    "options_json": [
+      "は",
+      "を",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "Frasa そのノート (buku catatan itu) menjadi topik kalimat dengan partikel は."
+  },
+  {
+    "chapter": 2,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{私|わたし}のです",
+      "wordGroup": "Kepemilikan Nominal",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "bukan milik saya"
+    },
+    "options_json": null,
+    "answer_json": [
+      "わたしのじゃありません",
+      "私のじゃありません",
+      "わたしのではありません",
+      "私のではありません"
+    ],
+    "explanation": "Ubah です menjadi じゃありません untuk menyangkal kepemilikan: わたしのじゃありません."
+  },
+  {
+    "chapter": 2,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{綺麗|きれい}です",
+      "wordGroup": "Kata Sifat-na (Pengenalan)",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "tidak cantik / tidak rapi"
+    },
+    "options_json": null,
+    "answer_json": [
+      "きれいじゃありません",
+      "綺麗じゃありません",
+      "きれいではありません",
+      "綺麗ではありません"
+    ],
+    "explanation": "きれい adalah kata sifat-na (meski berakhiran -i), sehingga bentuk negatifnya adalah きれいじゃありません."
+  },
+  {
+    "chapter": 2,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{辞書|じしょ}です",
+      "wordGroup": "Kopula Nominal",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "bukan kamus"
+    },
+    "options_json": null,
+    "answer_json": [
+      "じしょじゃありません",
+      "辞書じゃありません",
+      "じしょではありません",
+      "辞書ではありません"
+    ],
+    "explanation": "じしょじゃありません berarti 'bukan kamus'."
+  },
+  {
+    "chapter": 2,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kata tunjuk yang benar:",
+      "translation_id": "Buku ini adalah milik saya."
+    },
+    "options_json": [
+      "この{本|ほん}は",
+      "{私|わたし}の",
+      "です"
+    ],
+    "answer_json": [
+      "この{本|ほん}は {私|わたし}の です"
+    ],
+    "explanation": "この wajib menempel langsung di depan kata benda (この本は), diikuti 私のです."
+  },
+  {
+    "chapter": 2,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kepemilikan berikut:",
+      "translation_id": "Tas itu adalah tas Saudari Rina."
+    },
+    "options_json": [
+      "そのかばんは",
+      "リナさんの",
+      "かばんです"
+    ],
+    "answer_json": [
+      "そのかばんは リナさんの かばんです"
+    ],
+    "explanation": "Subjek そのかばんは diikuti pemilik リナさんの dan benda かばんです."
+  },
+  {
+    "chapter": 2,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat dengan kata sifat pengiring benda:",
+      "translation_id": "Itu (di sana) adalah perpustakaan baru."
+    },
+    "options_json": [
+      "あれは",
+      "{新|あたら}しい",
+      "{図書館|としょかん}です"
+    ],
+    "answer_json": [
+      "あれは {新|あたら}しい {図書館|としょかん}です"
+    ],
+    "explanation": "Kata sifat (新しい = baru) selalu diletakkan di depan kata benda yang diterangkannya (図書館)."
+  },
+  {
+    "chapter": 2,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Benda yang berada dekat dengan lawan bicara (jauh dari pembicara) ditunjuk dengan kata..."
+    },
+    "options_json": [
+      "それ",
+      "これ",
+      "あれ",
+      "どれ"
+    ],
+    "answer_json": [
+      "それ"
+    ],
+    "explanation": "これ = dekat pembicara, それ = dekat lawan bicara, あれ = jauh dari keduanya."
+  },
+  {
+    "chapter": 2,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah penggunaan この yang benar secara tata bahasa?"
+    },
+    "options_json": [
+      "このペンは わたしのです。",
+      "このは わたしのペンです。",
+      "これは ペン わたしのです。",
+      "これペンは わたしのです。"
+    ],
+    "answer_json": [
+      "このペンは わたしのです。"
+    ],
+    "explanation": "この harus langsung diikuti kata benda (このペン), tidak boleh langsung diikuti は."
+  },
+  {
+    "chapter": 2,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Untuk menanyakan kepemilikan ('Ini buku milik siapa?'), kalimat yang tepat adalah..."
+    },
+    "options_json": [
+      "これは だれの ほんですか。",
+      "これは なんの ほんですか。",
+      "これは どこの ほんですか。",
+      "これは いつの ほんですか。"
+    ],
+    "answer_json": [
+      "これは だれの ほんですか。"
+    ],
+    "explanation": "だれの + KB menanyakan siapa pemilik benda tersebut."
+  },
+  {
+    "chapter": 2,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana mengatakan 'kamus besar' dalam bahasa Jepang?"
+    },
+    "options_json": [
+      "おおきい じしょ",
+      "じしょ おおきい",
+      "おおきいの じしょ",
+      "じしょの おおきい"
+    ],
+    "answer_json": [
+      "おおきい じしょ"
+    ],
+    "explanation": "Kata sifat-i (おおきい) langsung ditempatkan sebelum kata benda tanpa partikel の."
+  },
+  {
+    "chapter": 2,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Arti dari kalimat 'これは なんの ざっしですか' adalah..."
+    },
+    "options_json": [
+      "Ini majalah tentang apa?",
+      "Ini majalah milik siapa?",
+      "Majalah ini ada di mana?",
+      "Berapa harga majalah ini?"
+    ],
+    "answer_json": [
+      "Ini majalah tentang apa?"
+    ],
+    "explanation": "なんの + KB menanyakan isi atau tema dari benda tersebut (majalah tentang apa)."
+  },
+  {
+    "chapter": 3,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{食堂|しょくどう} ＿ あそこです。",
+      "translation_id": "Kantin ada di sebelah sana."
+    },
+    "options_json": [
+      "は",
+      "を",
+      "へ",
+      "と"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "Pola [Tempat] は ここ/そこ/あそこ です menggunakan は untuk menandai tempat yang dijelaskan."
+  },
+  {
+    "chapter": 3,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "お{手洗|てあら}い ＿ どこですか。",
+      "translation_id": "Kamar kecil ada di mana?"
+    },
+    "options_json": [
+      "は",
+      "の",
+      "で",
+      "を"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "Menanyakan lokasi suatu tempat menggunakan pola [Tempat] は どこですか."
+  },
+  {
+    "chapter": 3,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "これはインドネシア ＿ コーヒーです。",
+      "translation_id": "Ini adalah kopi buatan Indonesia."
+    },
+    "options_json": [
+      "の",
+      "は",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "の"
+    ],
+    "explanation": "[Negara/Produsen] の [Produk] menggunakan partikel の untuk menyatakan asal produk."
+  },
+  {
+    "chapter": 3,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "エレベーター ＿ あちらです。",
+      "translation_id": "Lift ada di sebelah sana (sopan)."
+    },
+    "options_json": [
+      "は",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "あちら adalah bentuk sopan dari あそこ, mengikuti topik エレベーターは."
+  },
+  {
+    "chapter": 3,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "お{国|くに} ＿ どちらですか。",
+      "translation_id": "Negara asal Anda dari mana? (sopan)"
+    },
+    "options_json": [
+      "は",
+      "の",
+      "も",
+      "へ"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "お国は どちらですか adalah cara sangat sopan untuk menanyakan asal negara seseorang."
+  },
+  {
+    "chapter": 3,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{受付|うけつけ}です",
+      "wordGroup": "Kopula Nominal",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "bukan resepsionis"
+    },
+    "options_json": null,
+    "answer_json": [
+      "うけつけじゃありません",
+      "受付じゃありません",
+      "うけつけではありません",
+      "受付ではありません"
+    ],
+    "explanation": "うけつけじゃありません digunakan untuk menyangkal lokasi/ruangan."
+  },
+  {
+    "chapter": 3,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{静|しず}かです",
+      "wordGroup": "Kata Sifat-na (Pengenalan)",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "tidak tenang / tidak sepi"
+    },
+    "options_json": null,
+    "answer_json": [
+      "しずかじゃありません",
+      "静かじゃありません",
+      "しずかではありません",
+      "静かではありません"
+    ],
+    "explanation": "静か (tenang/sepi) adalah kata sifat-na; bentuk negatif sopannya adalah しずかじゃありません."
+  },
+  {
+    "chapter": 3,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{教室|きょうしつ}です",
+      "wordGroup": "Kopula Nominal",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "bukan ruang kelas"
+    },
+    "options_json": null,
+    "answer_json": [
+      "きょうしつじゃありません",
+      "教室じゃありません",
+      "きょうしつではありません",
+      "教室ではありません"
+    ],
+    "explanation": "きょうしつじゃありません berarti 'bukan ruang kelas'."
+  },
+  {
+    "chapter": 3,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat penunjuk lokasi berikut:",
+      "translation_id": "Di sini adalah meja resepsionis."
+    },
+    "options_json": [
+      "ここは",
+      "{受付|うけつけ}",
+      "です"
+    ],
+    "answer_json": [
+      "ここは {受付|うけつけ} です"
+    ],
+    "explanation": "ここ (di sini) menjadi subjek dengan は, lalu diikuti nama ruangan dan です."
+  },
+  {
+    "chapter": 3,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat tanya lokasi secara sopan:",
+      "translation_id": "Ruang rapat ada di sebelah sini."
+    },
+    "options_json": [
+      "{会議室|かいぎしつ}は",
+      "こちら",
+      "です"
+    ],
+    "answer_json": [
+      "{会議室|かいぎしつ}は こちら です"
+    ],
+    "explanation": "こちら (sebelah sini) digunakan sebagai bentuk sopan pengganti ここ."
+  },
+  {
+    "chapter": 3,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat menanyakan harga barang:",
+      "translation_id": "Berapa harga tas ini?"
+    },
+    "options_json": [
+      "このかばんは",
+      "いくら",
+      "ですか"
+    ],
+    "answer_json": [
+      "このかばんは いくら ですか"
+    ],
+    "explanation": "いくらですか digunakan untuk menanyakan harga barang dalam yen/rupiah."
+  },
+  {
+    "chapter": 3,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah bentuk paling sopan untuk menggantikan kata どこ (di mana)?"
+    },
+    "options_json": [
+      "どちら",
+      "こちら",
+      "そちら",
+      "あちら"
+    ],
+    "answer_json": [
+      "どちら"
+    ],
+    "explanation": "どちら adalah bentuk sopan dari どこ (sebelah mana / negara mana / perusahaan mana)."
+  },
+  {
+    "chapter": 3,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata tanya untuk menanyakan harga barang adalah..."
+    },
+    "options_json": [
+      "いくら",
+      "いつ",
+      "だれ",
+      "どこ"
+    ],
+    "answer_json": [
+      "いくら"
+    ],
+    "explanation": "いくら berarti 'berapa (harga)', misalnya このワインは いくらですか."
+  },
+  {
+    "chapter": 3,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana mengatakan 'Lantai tiga' dalam bahasa Jepang?"
+    },
+    "options_json": [
+      "さんがい",
+      "さんかい",
+      "よんがい",
+      "ごがい"
+    ],
+    "answer_json": [
+      "さんがい"
+    ],
+    "explanation": "Lantai 3 mengalami perubahan bunyi dakuten menjadi さんがい (3階)."
+  },
+  {
+    "chapter": 3,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah frasa yang berarti 'kamar kecil yang bersih'?"
+    },
+    "options_json": [
+      "きれいな おてあらい",
+      "きれい おてあらい",
+      "きれいの おてあらい",
+      "おてあらい きれい"
+    ],
+    "answer_json": [
+      "きれいな おてあらい"
+    ],
+    "explanation": "Kata sifat-na seperti きれい memerlukan な saat menerangkan kata benda di belakangnya."
+  },
+  {
+    "chapter": 3,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat 'かいしゃは どちらですか' biasanya bermakna..."
+    },
+    "options_json": [
+      "Anda bekerja di perusahaan apa/mana?",
+      "Siapa direktur perusahaan Anda?",
+      "Berapa gaji perusahaan Anda?",
+      "Kapan perusahaan Anda libur?"
+    ],
+    "answer_json": [
+      "Anda bekerja di perusahaan apa/mana?"
+    ],
+    "explanation": "どちら sering dipakai untuk menanyakan nama instansi, sekolah, atau perusahaan secara sopan."
+  },
+  {
+    "chapter": 4,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は{毎朝|まいあさ} {六時|ろくじ} ＿ {起|お}きます。",
+      "translation_id": "Saya bangun tidur pada pukul enam setiap pagi."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "へ",
+      "で"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Partikel に digunakan setelah keterangan waktu spesifik yang mengandung angka seperti pukul 6 (六時に)."
+  },
+  {
+    "chapter": 4,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{銀行|ぎんこう}は{九時|くじ} ＿ {三時|さんじ}までです。",
+      "translation_id": "Bank buka dari pukul sembilan sampai pukul tiga."
+    },
+    "options_json": [
+      "から",
+      "まで",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "から"
+    ],
+    "explanation": "から menandai titik awal waktu ('dari'), berpasangan dengan まで ('sampai')."
+  },
+  {
+    "chapter": 4,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は{八時|はちじ}から {四時|よじ} ＿ {働|はたら}きます。",
+      "translation_id": "Saya bekerja dari pukul delapan sampai pukul empat."
+    },
+    "options_json": [
+      "まで",
+      "から",
+      "を",
+      "と"
+    ],
+    "answer_json": [
+      "まで"
+    ],
+    "explanation": "まで menandai batas akhir rentang waktu ('sampai pukul empat')."
+  },
+  {
+    "chapter": 4,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は{日曜日|にちようび} ＿ {休|やす}みます。",
+      "translation_id": "Saya libur pada hari Minggu."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "へ",
+      "で"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Nama hari dalam seminggu (日曜日) dapat diikuti partikel に untuk menyatakan waktu kejadian."
+  },
+  {
+    "chapter": 4,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{起|お}きます",
+      "wordGroup": "Grup II (Ichidan)",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "telah bangun tidur"
+    },
+    "options_json": null,
+    "answer_json": [
+      "おきました",
+      "起きました"
+    ],
+    "explanation": "Untuk bentuk lampau positif sopan, ubah akhiran ～ます menjadi ～ました: おきました."
+  },
+  {
+    "chapter": 4,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{働|はたら}きます",
+      "wordGroup": "Grup I (Godan)",
+      "targetForm": "Bentuk Negatif Sekarang (～ません)",
+      "hint_id": "tidak bekerja"
+    },
+    "options_json": null,
+    "answer_json": [
+      "はたらきません",
+      "働きません"
+    ],
+    "explanation": "Ubah akhiran ～ます menjadi ～ません untuk bentuk negatif sekarang: はたらきません."
+  },
+  {
+    "chapter": 4,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{勉強|べんきょう}します",
+      "wordGroup": "Grup III (Suru)",
+      "targetForm": "Bentuk Lampau Negatif (～ませんでした)",
+      "hint_id": "tidak belajar (kemarin)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "べんきょうしませんでした",
+      "勉強しませんでした"
+    ],
+    "explanation": "Lampau negatif sopan mengubah ～ます menjadi ～ませんでした: べんきょうしませんでした."
+  },
+  {
+    "chapter": 4,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{寝|ね}ます",
+      "wordGroup": "Grup II (Ichidan)",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "telah tidur"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ねました",
+      "寝ました"
+    ],
+    "explanation": "寝ます → 寝ました (telah tidur)."
+  },
+  {
+    "chapter": 4,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{休|やす}みます",
+      "wordGroup": "Grup I (Godan)",
+      "targetForm": "Bentuk Negatif Sekarang (～ません)",
+      "hint_id": "tidak beristirahat / tidak libur"
+    },
+    "options_json": null,
+    "answer_json": [
+      "やすみません",
+      "休みません"
+    ],
+    "explanation": "休みます → 休みません (tidak libur)."
+  },
+  {
+    "chapter": 4,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kebiasaan harian (pola S-O-P):",
+      "translation_id": "Saya bangun tidur pada pukul enam setiap pagi."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{毎朝|まいあさ}",
+      "{六時|ろくじ}に",
+      "{起|お}きます"
+    ],
+    "answer_json": [
+      "{私|わたし}は {毎朝|まいあさ} {六時|ろくじ}に {起|お}きます"
+    ],
+    "explanation": "Keterangan waktu berada di tengah sebelum kata kerja, dan predikat 起きます selalu di akhir kalimat."
+  },
+  {
+    "chapter": 4,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat lampau berikut:",
+      "translation_id": "Saya telah belajar kemarin."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{昨日|きのう}",
+      "{勉強|べんきょう}しました"
+    ],
+    "answer_json": [
+      "{私|わたし}は {昨日|きのう} {勉強|べんきょう}しました"
+    ],
+    "explanation": "Kata keterangan waktu relatif seperti 昨日 (kemarin) tidak memerlukan partikel に."
+  },
+  {
+    "chapter": 4,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat rentang jam kerja:",
+      "translation_id": "Saya bekerja dari pukul delapan sampai pukul empat."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{八時|はちじ}から",
+      "{四時|よじ}まで",
+      "{働|はたら}きます"
+    ],
+    "answer_json": [
+      "{私|わたし}は {八時|はちじ}から {四時|よじ}まで {働|はたら}きます"
+    ],
+    "explanation": "Rentang waktu [Awal] から [Akhir] まで ditempatkan sebelum kata kerja 働きます."
+  },
+  {
+    "chapter": 4,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah keterangan waktu yang TIDAK BOLEH diikuti partikel に?"
+    },
+    "options_json": [
+      "きょう (hari ini)",
+      "ろくじ (pukul 6)",
+      "にちようび (hari Minggu)",
+      "しちがつ (bulan Juli)"
+    ],
+    "answer_json": [
+      "きょう (hari ini)"
+    ],
+    "explanation": "Keterangan waktu relatif tanpa angka seperti きょう, あした, きのう, まいにち tidak memakai partikel に."
+  },
+  {
+    "chapter": 4,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah kalimat yang tepat untuk 'Tadi malam saya tidak belajar'?"
+    },
+    "options_json": [
+      "きのうのばん べんきょうしませんでした。",
+      "きのうのばん べんきょうしません。",
+      "きのうのばん べんきょうしました。",
+      "きのうのばん べんきょうします。"
+    ],
+    "answer_json": [
+      "きのうのばん べんきょうしませんでした。"
+    ],
+    "explanation": "Karena sudah berlalu (tadi malam) dan negatif, gunakan akhiran ～ませんでした."
+  },
+  {
+    "chapter": 4,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana cara membaca 'pukul 4' dan 'pukul 9' secara tepat?"
+    },
+    "options_json": [
+      "よじ dan くじ",
+      "よんじ dan きゅうじ",
+      "しじ dan きゅうじ",
+      "よんじ dan くじ"
+    ],
+    "answer_json": [
+      "よじ dan くじ"
+    ],
+    "explanation": "Jam 4 dibaca よじ (bukan よんじ) dan jam 9 dibaca くじ (bukan きゅうじ)."
+  },
+  {
+    "chapter": 4,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Dalam kalimat bahasa Jepang berpola S-O-P, di manakah posisi kata kerja (Predikat)?"
+    },
+    "options_json": [
+      "Selalu di akhir kalimat",
+      "Selalu tepat setelah subjek",
+      "Di awal kalimat sebelum subjek",
+      "Sebelum partikel は"
+    ],
+    "answer_json": [
+      "Selalu di akhir kalimat"
+    ],
+    "explanation": "Bahasa Jepang menggunakan struktur Subjek - Objek/Keterangan - Predikat (S-O-P)."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は{京都|きょうと} ＿ {行|い}きます。",
+      "translation_id": "Saya pergi ke Kyoto."
+    },
+    "options_json": [
+      "へ",
+      "を",
+      "で",
+      "と"
+    ],
+    "answer_json": [
+      "へ"
+    ],
+    "explanation": "Partikel へ (dibaca 'e') menandai arah tujuan dari kata kerja perpindahan (行きます/来ます/帰ります)."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は{電車|でんしゃ} ＿ {会社|かいしゃ}へ行きます。",
+      "translation_id": "Saya pergi ke kantor naik kereta listrik."
+    },
+    "options_json": [
+      "で",
+      "に",
+      "へ",
+      "を"
+    ],
+    "answer_json": [
+      "で"
+    ],
+    "explanation": "Partikel で setelah nama kendaraan menandai alat transportasi yang dipakai."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "リナさんは{家族|かぞく} ＿ {東京|とうきょう}へ行きました。",
+      "translation_id": "Saudari Rina pergi ke Tokyo bersama keluarga."
+    },
+    "options_json": [
+      "と",
+      "で",
+      "を",
+      "へ"
+    ],
+    "answer_json": [
+      "と"
+    ],
+    "explanation": "Partikel と setelah kata benda orang berarti 'bersama dengan'."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は{家|うち} ＿ {帰|かえ}ります。",
+      "translation_id": "Saya pulang ke rumah."
+    },
+    "options_json": [
+      "へ",
+      "で",
+      "を",
+      "と"
+    ],
+    "answer_json": [
+      "へ"
+    ],
+    "explanation": "帰ります (pulang) adalah kata kerja perpindahan sehingga tempat tujuannya memakai partikel へ."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{飛行機|ひこうき} ＿ {日本|にほん}へ{来|き}ました。",
+      "translation_id": "Saya datang ke Jepang naik pesawat terbang."
+    },
+    "options_json": [
+      "で",
+      "と",
+      "を",
+      "の"
+    ],
+    "answer_json": [
+      "で"
+    ],
+    "explanation": "飛行機で berarti 'dengan / naik pesawat terbang'."
+  },
+  {
+    "chapter": 5,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{行|い}きます",
+      "wordGroup": "Grup I (Godan)",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "telah pergi"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いきました",
+      "行きました"
+    ],
+    "explanation": "行きます → 行きました (telah pergi)."
+  },
+  {
+    "chapter": 5,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{来|き}ます",
+      "wordGroup": "Grup III (Kuru)",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "telah datang"
+    },
+    "options_json": null,
+    "answer_json": [
+      "きました",
+      "来ました"
+    ],
+    "explanation": "来ます (datang) menjadi 来ました (telah datang)."
+  },
+  {
+    "chapter": 5,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{帰|かえ}ります",
+      "wordGroup": "Grup I (Godan)",
+      "targetForm": "Bentuk Negatif Sekarang (～ません)",
+      "hint_id": "tidak pulang"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かえりません",
+      "帰りません"
+    ],
+    "explanation": "帰ります → 帰りません (tidak pulang)."
+  },
+  {
+    "chapter": 5,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{行|い}きます",
+      "wordGroup": "Grup I (Godan)",
+      "targetForm": "Bentuk Lampau Negatif (～ませんでした)",
+      "hint_id": "tidak pergi (kemarin)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いきませんでした",
+      "行きませんでした"
+    ],
+    "explanation": "行きます → 行きませんでした (tidak pergi di masa lampau)."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat perpindahan dengan transportasi (S-O-P):",
+      "translation_id": "Saya pergi ke kantor naik kereta listrik."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{電車|でんしゃ}で",
+      "{会社|かいしゃ}へ",
+      "{行|い}きます"
+    ],
+    "answer_json": [
+      "{私|わたし}は {電車|でんしゃ}で {会社|かいしゃ}へ {行|い}きます"
+    ],
+    "explanation": "Urutan alami: Subjek (私は) + Transportasi (電車で) + Tujuan (会社へ) + Predikat (行きます)."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat perjalanan bersama orang lain:",
+      "translation_id": "Saudari Rina telah pergi ke Tokyo bersama keluarga."
+    },
+    "options_json": [
+      "リナさんは",
+      "{家族|かぞく}と",
+      "{東京|とうきょう}へ",
+      "{行|い}きました"
+    ],
+    "answer_json": [
+      "リナさんは {家族|かぞく}と {東京|とうきょう}へ {行|い}きました"
+    ],
+    "explanation": "Orang yang menemani (家族と) dan tujuan (東京へ) diletakkan sebelum verba 行きました."
+  },
+  {
+    "chapter": 5,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat pergi dengan berjalan kaki:",
+      "translation_id": "Saya pergi ke stasiun dengan berjalan kaki."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{歩|ある}いて",
+      "{駅|えき}へ",
+      "{行|い}きます"
+    ],
+    "answer_json": [
+      "{私|わたし}は {歩|ある}いて {駅|えき}へ {行|い}きます"
+    ],
+    "explanation": "Berjalan kaki dinyatakan dengan 歩いて (tanpa partikel で)."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang menyatakan 'Pergi ke stasiun dengan berjalan kaki' secara tepat?"
+    },
+    "options_json": [
+      "あるいて えきへ いきます。",
+      "あるいてで えきへ いきます。",
+      "あしで えきへ いきます。",
+      "あるくで えきへ いきます。"
+    ],
+    "answer_json": [
+      "あるいて えきへ いきます。"
+    ],
+    "explanation": "Untuk berjalan kaki, langsung gunakan bentuk 歩いて tanpa menambahkan partikel で."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana mengatakan 'Pergi seorang diri ke Osaka' dengan benar?"
+    },
+    "options_json": [
+      "ひとりで おおさかへ いきます。",
+      "ひとりと おおさかへ いきます。",
+      "ひとりに おおさかへ いきます。",
+      "ひとりを おおさかへ いきます。"
+    ],
+    "answer_json": [
+      "ひとりで おおさかへ いきます。"
+    ],
+    "explanation": "Seorang diri menggunakan ungkapan ひとりで (tidak menggunakan partikel と)."
+  },
+  {
+    "chapter": 5,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang menyatakan 'Saya tidak pergi ke mana pun'?"
+    },
+    "options_json": [
+      "どこへも いきません。",
+      "どこへ いきません。",
+      "どこへも いきます。",
+      "どこで いきません。"
+    ],
+    "answer_json": [
+      "どこへも いきません。"
+    ],
+    "explanation": "Kata tanya + も + bentuk negatif menyatakan penyangkalan total (どこへも いきません = tidak ke mana pun)."
+  },
+  {
+    "chapter": 5,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana bunyi partikel へ dalam kalimat 'きょうとへ いきます'?"
+    },
+    "options_json": [
+      "e",
+      "he",
+      "wa",
+      "o"
+    ],
+    "answer_json": [
+      "e"
+    ],
+    "explanation": "Huruf へ selalu dibaca 'e' saat berfungsi sebagai partikel penanda arah tujuan."
+  },
+  {
+    "chapter": 6,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は パン ＿ {食|た}べます。",
+      "translation_id": "Saya makan roti."
+    },
+    "options_json": [
+      "を",
+      "は",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "Partikel を menandai objek langsung (roti) dari kata kerja transitif 食べます."
+  },
+  {
+    "chapter": 6,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{食堂|しょくどう} ＿ {昼|ひる}ごはんを{食|た}べます。",
+      "translation_id": "Makan siang di kantin."
+    },
+    "options_json": [
+      "で",
+      "に",
+      "へ",
+      "を"
+    ],
+    "answer_json": [
+      "で"
+    ],
+    "explanation": "Partikel で menandai tempat berlangsungnya suatu aksi (makan di kantin)."
+  },
+  {
+    "chapter": 6,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "リナさんは コーヒー ＿ {飲|の}みました。",
+      "translation_id": "Saudari Rina telah minum kopi."
+    },
+    "options_json": [
+      "を",
+      "が",
+      "へ",
+      "と"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "飲みます adalah kata kerja transitif sehingga objeknya memakai partikel を."
+  },
+  {
+    "chapter": 6,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{駅|えき} ＿ {新聞|しんぶん}を{買|か}いました。",
+      "translation_id": "Saya membeli koran di stasiun."
+    },
+    "options_json": [
+      "で",
+      "へ",
+      "に",
+      "と"
+    ],
+    "answer_json": [
+      "で"
+    ],
+    "explanation": "Membeli (買います) adalah aksi yang berlangsung di suatu tempat, jadi memakai で."
+  },
+  {
+    "chapter": 6,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "きょうと ＿ {写真|しゃしん}を とりました。",
+      "translation_id": "Saya mengambil foto di Kyoto."
+    },
+    "options_json": [
+      "で",
+      "を",
+      "へ",
+      "が"
+    ],
+    "answer_json": [
+      "で"
+    ],
+    "explanation": "Aktivitas memotret berlangsung di Kyoto sehingga menggunakan partikel で."
+  },
+  {
+    "chapter": 6,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{食|た}べます",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk Ajakan (～ましょう)",
+      "hint_id": "ayo makan"
+    },
+    "options_json": null,
+    "answer_json": [
+      "たべましょう",
+      "食べましょう"
+    ],
+    "explanation": "Ganti ～ます menjadi ～ましょう untuk menyatakan ajakan 'ayo...': たべましょう."
+  },
+  {
+    "chapter": 6,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{飲|の}みます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Ajakan Halus (～ませんか)",
+      "hint_id": "maukah minum?"
+    },
+    "options_json": null,
+    "answer_json": [
+      "のみませんか",
+      "飲みませんか"
+    ],
+    "explanation": "Bentuk ajakan halus menggunakan ～ませんか: のみませんか."
+  },
+  {
+    "chapter": 6,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{見|み}ます",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "telah menonton"
+    },
+    "options_json": null,
+    "answer_json": [
+      "みました",
+      "見ました"
+    ],
+    "explanation": "見ます → 見ました (telah menonton)."
+  },
+  {
+    "chapter": 6,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{休|やす}みます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Ajakan (～ましょう)",
+      "hint_id": "ayo beristirahat"
+    },
+    "options_json": null,
+    "answer_json": [
+      "やすみましょう",
+      "休みましょう"
+    ],
+    "explanation": "休みます → 休みましょう (ayo beristirahat)."
+  },
+  {
+    "chapter": 6,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat transitif S-O-P:",
+      "translation_id": "Saya makan roti."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "パンを",
+      "{食|た}べます"
+    ],
+    "answer_json": [
+      "{私|わたし}は パンを {食|た}べます"
+    ],
+    "explanation": "Subjek (私は) + Objek (パンを) + Predikat (食べます)."
+  },
+  {
+    "chapter": 6,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat dengan tempat aksi で:",
+      "translation_id": "Saya membeli koran di stasiun."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{駅|えき}で",
+      "{新聞|しんぶん}を",
+      "{買|か}いました"
+    ],
+    "answer_json": [
+      "{私|わたし}は {駅|えき}で {新聞|しんぶん}を {買|か}いました"
+    ],
+    "explanation": "Tempat aksi (駅で) dan objek (新聞を) berada sebelum predikat 買いました."
+  },
+  {
+    "chapter": 6,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat ajakan berikut:",
+      "translation_id": "Maukah menonton film bersama?"
+    },
+    "options_json": [
+      "{一緒|いっしょ}に",
+      "{映画|えいが}を",
+      "{見|み}ませんか"
+    ],
+    "answer_json": [
+      "{一緒|いっしょ}に {映画|えいが}を {見|み}ませんか"
+    ],
+    "explanation": "一緒に (bersama) + 映画を (film) + 見ませんか (maukah menonton?)."
+  },
+  {
+    "chapter": 6,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang tepat untuk 'Saya tidak melakukan apa-apa'?"
+    },
+    "options_json": [
+      "なにも しません。",
+      "なにを しません。",
+      "なにも します。",
+      "なにか しません。"
+    ],
+    "answer_json": [
+      "なにも しません。"
+    ],
+    "explanation": "なにも + bentuk negatif berarti 'tidak ... apa-apa'."
+  },
+  {
+    "chapter": 6,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Respons yang alami saat menyetujui ajakan 'いっしょに ひるごはんを たべませんか' adalah..."
+    },
+    "options_json": [
+      "ええ、たべましょう。",
+      "はい、たべません。",
+      "いいえ、たべましょう。",
+      "ええ、たべました。"
+    ],
+    "answer_json": [
+      "ええ、たべましょう。"
+    ],
+    "explanation": "Ajakan ～ませんか disetujui dengan 'ええ、～ましょう' (Ya, ayo!)."
+  },
+  {
+    "chapter": 6,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Partikel apa yang menandai tempat terjadinya aksi 'bermain tenis di taman'?"
+    },
+    "options_json": [
+      "で (こうえんで)",
+      "へ (こうえんへ)",
+      "を (こうえんを)",
+      "の (こうえんの)"
+    ],
+    "answer_json": [
+      "で (こうえんで)"
+    ],
+    "explanation": "Tempat berlangsungnya aktivitas seperti bermain tenis ditandai oleh partikel で."
+  },
+  {
+    "chapter": 7,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は はし ＿ ごはんを{食|た}べます。",
+      "translation_id": "Saya makan nasi memakai sumpit."
+    },
+    "options_json": [
+      "で",
+      "に",
+      "を",
+      "へ"
+    ],
+    "answer_json": [
+      "で"
+    ],
+    "explanation": "Partikel で setelah nama alat (はし = sumpit) menyatakan alat yang digunakan."
+  },
+  {
+    "chapter": 7,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{日本語|にほんご} ＿ レポートを{書|か}きます。",
+      "translation_id": "Menulis laporan dalam bahasa Jepang."
+    },
+    "options_json": [
+      "で",
+      "を",
+      "と",
+      "へ"
+    ],
+    "answer_json": [
+      "で"
+    ],
+    "explanation": "Bahasa sebagai sarana komunikasi/menulis menggunakan partikel で."
+  },
+  {
+    "chapter": 7,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は リナさん ＿ {花|はな}をあげました。",
+      "translation_id": "Saya memberi bunga kepada Rina."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Pada pola あげます (memberi), pihak penerima ditandai dengan partikel に."
+  },
+  {
+    "chapter": 7,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は {母|はは} ＿ {時計|とけい}をもらいました。",
+      "translation_id": "Saya menerima jam tangan dari ibu."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Pada pola もらいます (menerima), pemberi (orang) ditandai dengan に (atau から)."
+  },
+  {
+    "chapter": 7,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{山田|やまだ}{先生|せんせい} ＿ {漢字|かんじ}を{習|なら}いました。",
+      "translation_id": "Saya belajar kanji dari Bu Yamada."
+    },
+    "options_json": [
+      "に",
+      "で",
+      "を",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "習います (belajar dari) menandai guru/sumber ilmu dengan partikel に."
+  },
+  {
+    "chapter": 7,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "あげます",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "telah memberi"
+    },
+    "options_json": null,
+    "answer_json": [
+      "あげました"
+    ],
+    "explanation": "あげます → あげました (telah memberi)."
+  },
+  {
+    "chapter": 7,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "もらいます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "telah menerima"
+    },
+    "options_json": null,
+    "answer_json": [
+      "もらいました"
+    ],
+    "explanation": "もらいます → もらいました (telah menerima)."
+  },
+  {
+    "chapter": 7,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{書|か}きます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Negatif Sekarang (～ません)",
+      "hint_id": "tidak menulis"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かきません",
+      "書きません"
+    ],
+    "explanation": "書きます → 書きません (tidak menulis)."
+  },
+  {
+    "chapter": 7,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{貸|か}します",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "telah meminjamkan"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かしました",
+      "貸しました"
+    ],
+    "explanation": "貸します → 貸しました (telah meminjamkan)."
+  },
+  {
+    "chapter": 7,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat menggunakan alat で:",
+      "translation_id": "Saya mengirim surel memakai laptop."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "パソコンで",
+      "メールを",
+      "{送|おく}ります"
+    ],
+    "answer_json": [
+      "{私|わたし}は パソコンで メールを {送|おく}ります"
+    ],
+    "explanation": "Alat (パソコンで) + objek (メールを) + predikat (送ります)."
+  },
+  {
+    "chapter": 7,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat memberi (あげます):",
+      "translation_id": "Saya memberi bunga kepada Saudari Rina."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "リナさんに",
+      "{花|はな}を",
+      "あげました"
+    ],
+    "answer_json": [
+      "{私|わたし}は リナさんに {花|はな}を あげました"
+    ],
+    "explanation": "Subjek (私は) + Penerima (リナさんに) + Benda (花を) + あげました."
+  },
+  {
+    "chapter": 7,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat menerima (もらいます):",
+      "translation_id": "Saya menerima jam tangan dari ibu."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{母|はは}に",
+      "{時計|とけい}を",
+      "もらいました"
+    ],
+    "answer_json": [
+      "{私|わたし}は {母|はは}に {時計|とけい}を もらいました"
+    ],
+    "explanation": "Subjek penerima (私は) + Pemberi (母に) + Benda (時計を) + もらいました."
+  },
+  {
+    "chapter": 7,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Apa perbedaan arti かします dan かります?"
+    },
+    "options_json": [
+      "かします = meminjamkan, かります = meminjam",
+      "かします = meminjam, かります = meminjamkan",
+      "かします = membeli, かります = menjual",
+      "かします = mengajar, かります = belajar"
+    ],
+    "answer_json": [
+      "かします = meminjamkan, かります = meminjam"
+    ],
+    "explanation": "貸します (かします) berarti meminjamkan kepada orang lain, sedangkan 借ります (かります) berarti meminjam dari orang lain."
+  },
+  {
+    "chapter": 7,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Jawaban yang benar untuk 'もう ひるごはんを たべましたか' jika BELUM makan adalah..."
+    },
+    "options_json": [
+      "いいえ、まだです。",
+      "いいえ、たべました。",
+      "はい、もうです。",
+      "いいえ、もうです。"
+    ],
+    "answer_json": [
+      "いいえ、まだです。"
+    ],
+    "explanation": "もう (sudah) dijawab negatif dengan いいえ、まだです (Belum)."
+  },
+  {
+    "chapter": 7,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana menanyakan 'Terima kasih dalam bahasa Jepang apa?'"
+    },
+    "options_json": [
+      "「ありがとう」は にほんごで なんですか。",
+      "「ありがとう」は にほんごを なんですか。",
+      "「ありがとう」は にほんごへ なんですか。",
+      "「ありがとう」は にほんごの なんですか。"
+    ],
+    "answer_json": [
+      "「ありがとう」は にほんごで なんですか。"
+    ],
+    "explanation": "Bahasa pengantar ditandai oleh partikel で (にほんごで)."
+  },
+  {
+    "chapter": 8,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{京都|きょうと} ＿ {静|しず}かな {町|まち}です。",
+      "translation_id": "Kyoto adalah kota yang tenang."
+    },
+    "options_json": [
+      "は",
+      "を",
+      "へ",
+      "で"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "Kyoto sebagai topik kalimat ditandai oleh partikel は."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{日本|にほん}の{生活|せいかつ}は {楽|たの}しいです ＿ 、すこし {大変|たいへん}です。",
+      "translation_id": "Kehidupan di Jepang menyenangkan, tetapi sedikit berat."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Partikel penyambung が di tengah kalimat menghubungkan dua pernyataan yang berlawanan ('tetapi')."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "これは {綺麗|きれい} ＿ {写真|しゃしん}ですね。",
+      "translation_id": "Ini foto yang indah ya."
+    },
+    "options_json": [
+      "な",
+      "の",
+      "い",
+      "を"
+    ],
+    "answer_json": [
+      "な"
+    ],
+    "explanation": "綺麗 adalah kata sifat-na, sehingga wajib memakai な di depan kata benda 写真."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "バリ{島|とう}は {有名|ゆうめい} ＿ ところです。",
+      "translation_id": "Pulau Bali adalah tempat yang terkenal."
+    },
+    "options_json": [
+      "な",
+      "に",
+      "で",
+      "を"
+    ],
+    "answer_json": [
+      "な"
+    ],
+    "explanation": "有名 (terkenal) adalah kata sifat-na yang memerlukan な sebelum kata benda ところ."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{寒|さむ}い",
+      "wordGroup": "Kata Sifat-i",
+      "targetForm": "Bentuk Negatif Sopan (～くないです)",
+      "hint_id": "tidak dingin"
+    },
+    "options_json": null,
+    "answer_json": [
+      "さむくないです",
+      "寒くないです"
+    ],
+    "explanation": "Buang い lalu tambahkan くないです: さむい → さむくないです."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{高|たか}い",
+      "wordGroup": "Kata Sifat-i",
+      "targetForm": "Bentuk Negatif Sopan (～くないです)",
+      "hint_id": "tidak mahal / tidak tinggi"
+    },
+    "options_json": null,
+    "answer_json": [
+      "たかくないです",
+      "高くないです"
+    ],
+    "explanation": "たかい → たかくないです."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "いい",
+      "wordGroup": "Kata Sifat-i (Pengecualian)",
+      "targetForm": "Bentuk Negatif Sopan",
+      "hint_id": "tidak bagus"
+    },
+    "options_json": null,
+    "answer_json": [
+      "よくないです"
+    ],
+    "explanation": "Kata sifat いい berasal dari よい, sehingga bentuk negatifnya adalah よくないです (bukan いくないです)."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{便利|べんり}",
+      "wordGroup": "Kata Sifat-na",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "tidak praktis"
+    },
+    "options_json": null,
+    "answer_json": [
+      "べんりじゃありません",
+      "便利じゃありません",
+      "べんりではありません",
+      "便利ではありません"
+    ],
+    "explanation": "Kata sifat-na menggunakan じゃありません untuk bentuk negatif."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{忙|いそが}しい",
+      "wordGroup": "Kata Sifat-i",
+      "targetForm": "Bentuk Negatif Sopan (～くないです)",
+      "hint_id": "tidak sibuk"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いそがしくないです",
+      "忙しくないです"
+    ],
+    "explanation": "いそがしい → いそがしくないです."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kata sifat-na berikut:",
+      "translation_id": "Kyoto adalah kota yang tenang."
+    },
+    "options_json": [
+      "{京都|きょうと}は",
+      "{静|しず}かな",
+      "{町|まち}です"
+    ],
+    "answer_json": [
+      "{京都|きょうと}は {静|しず}かな {町|まち}です"
+    ],
+    "explanation": "Kata sifat-na + な (静かな) ditempatkan tepat sebelum kata benda (町です)."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat negatif dengan あまり:",
+      "translation_id": "Hari ini tidak begitu dingin."
+    },
+    "options_json": [
+      "きょうは",
+      "あまり",
+      "{寒|さむ}くないです"
+    ],
+    "answer_json": [
+      "きょうは あまり {寒|さむ}くないです"
+    ],
+    "explanation": "あまり selalu berpasangan dengan bentuk negatif (寒くないです)."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat pujian berikut:",
+      "translation_id": "Masakan ini sangat lezat."
+    },
+    "options_json": [
+      "この{料理|りょうり}は",
+      "とても",
+      "おいしいです"
+    ],
+    "answer_json": [
+      "この{料理|りょうり}は とても おいしいです"
+    ],
+    "explanation": "とても (sangat) diletakkan langsung di depan kata sifat おいしいです."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah kata berikut yang termasuk KATA SIFAT-NA (meskipun berakhiran bunyi 'i')?"
+    },
+    "options_json": [
+      "きれい (indah/bersih)",
+      "あつい (panas)",
+      "ちいさい (kecil)",
+      "おもしろい (menarik)"
+    ],
+    "answer_json": [
+      "きれい (indah/bersih)"
+    ],
+    "explanation": "きれい dan ゆうめい adalah kata sifat-na yang populer di level N5 (bukan kata sifat-i)."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang tepat untuk menanyakan 'Kota Tokyo itu kota yang seperti apa?'"
+    },
+    "options_json": [
+      "とうきょうは どんな まちですか。",
+      "とうきょうは どう まちですか。",
+      "とうきょうは なん まちですか。",
+      "とうきょうは どこ まちですか。"
+    ],
+    "answer_json": [
+      "とうきょうは どんな まちですか。"
+    ],
+    "explanation": "どんな + KB menanyakan sifat/karakteristik suatu benda atau tempat."
+  },
+  {
+    "chapter": 8,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana bentuk negatif yang BENAR dari いいです (bagus)?"
+    },
+    "options_json": [
+      "よくないです",
+      "いくないです",
+      "いいくないです",
+      "いいじゃありません"
+    ],
+    "answer_json": [
+      "よくないです"
+    ],
+    "explanation": "いい selalu berubah melalui akar kata よい → よくないです."
+  },
+  {
+    "chapter": 9,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は {日本|にほん}の{料理|りょうり} ＿ {好|す}きです。",
+      "translation_id": "Saya menyukai masakan Jepang."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Objek dari 好き (suka) ditandai oleh partikel が (bukan を)."
+  },
+  {
+    "chapter": 9,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "リナさんは {英語|えいご} ＿ {上手|じょうず}です。",
+      "translation_id": "Saudari Rina mahir berbahasa Inggris."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "へ",
+      "と"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Kata sifat kemampuan 上手 (mahir) menandai bidang keahliannya dengan partikel が."
+  },
+  {
+    "chapter": 9,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は {漢字|かんじ} ＿ {少|すこ}し わかります。",
+      "translation_id": "Saya sedikit mengerti kanji."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Kata kerja pemahaman わかります menandai hal yang dipahami dengan partikel が."
+  },
+  {
+    "chapter": 9,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は {時間|じかん} ＿ ありません。",
+      "translation_id": "Saya tidak punya waktu."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "あります (memiliki) menandai benda yang dimiliki dengan partikel が."
+  },
+  {
+    "chapter": 9,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{時間|じかん}がありません ＿ 、{新聞|しんぶん}を{読|よ}みません。",
+      "translation_id": "Karena tidak ada waktu, saya tidak membaca koran."
+    },
+    "options_json": [
+      "から",
+      "まで",
+      "より",
+      "ほど"
+    ],
+    "answer_json": [
+      "から"
+    ],
+    "explanation": "から menghubungkan klausa alasan (tidak ada waktu) dengan klausa akibat."
+  },
+  {
+    "chapter": 9,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{好|す}きです",
+      "wordGroup": "Kata Sifat-na",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "tidak suka"
+    },
+    "options_json": null,
+    "answer_json": [
+      "すきじゃありません",
+      "好きじゃありません",
+      "すきではありません",
+      "好きではありません"
+    ],
+    "explanation": "好き adalah kata sifat-na, sehingga bentuk negatifnya adalah すきじゃありません."
+  },
+  {
+    "chapter": 9,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{上手|じょうず}です",
+      "wordGroup": "Kata Sifat-na",
+      "targetForm": "Bentuk Negatif Sopan (じゃありません)",
+      "hint_id": "tidak mahir"
+    },
+    "options_json": null,
+    "answer_json": [
+      "じょうずじゃありません",
+      "上手じゃありません",
+      "じょうずではありません",
+      "上手ではありません"
+    ],
+    "explanation": "上手 adalah kata sifat-na: じょうずじゃありません."
+  },
+  {
+    "chapter": 9,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "わかります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Negatif Sekarang (～ません)",
+      "hint_id": "tidak mengerti"
+    },
+    "options_json": null,
+    "answer_json": [
+      "わかりません",
+      "分かりません"
+    ],
+    "explanation": "わかります → わかりません (tidak mengerti)."
+  },
+  {
+    "chapter": 9,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "わかります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "sudah mengerti"
+    },
+    "options_json": null,
+    "answer_json": [
+      "わかりました",
+      "分かりました"
+    ],
+    "explanation": "わかりました berarti 'Saya mengerti / Baiklah'."
+  },
+  {
+    "chapter": 9,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kesukaan dengan が:",
+      "translation_id": "Saya menyukai masakan Jepang."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{日本|にほん}の{料理|りょうり}が",
+      "{好|す}きです"
+    ],
+    "answer_json": [
+      "{私|わたし}は {日本|にほん}の{料理|りょうり}が {好|す}きです"
+    ],
+    "explanation": "Subjek (私は) + Objek (日本の料理が) + 好きです."
+  },
+  {
+    "chapter": 9,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kemampuan bahasa:",
+      "translation_id": "Saya sedikit mengerti kanji."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{漢字|かんじ}が",
+      "{少|すこ}し",
+      "わかります"
+    ],
+    "answer_json": [
+      "{私|わたし}は {漢字|かんじ}が {少|すこ}し わかります"
+    ],
+    "explanation": "Kata keterangan tingkat (少し) ditempatkan tepat sebelum kata kerja わかります."
+  },
+  {
+    "chapter": 9,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat alasan dengan から:",
+      "translation_id": "Karena besok libur, saya menonton film."
+    },
+    "options_json": [
+      "あしたは{休|やす}みですから、",
+      "{映画|えいが}を",
+      "{見|み}ます"
+    ],
+    "answer_json": [
+      "あしたは{休|やす}みですから、 {映画|えいが}を {見|み}ます"
+    ],
+    "explanation": "Klausa alasan (...から) mendahului klausa akibat (映画を見ます)."
+  },
+  {
+    "chapter": 9,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata keterangan mana yang WAJIB berpasangan dengan bentuk negatif?"
+    },
+    "options_json": [
+      "ぜんぜん (sama sekali tidak)",
+      "よく (dengan baik)",
+      "だいたい (kira-kira)",
+      "すこし (sedikit)"
+    ],
+    "answer_json": [
+      "ぜんぜん (sama sekali tidak)"
+    ],
+    "explanation": "ぜんぜん dan あまり selalu berpasangan dengan predikat negatif (mis. ぜんぜん わかりません)."
+  },
+  {
+    "chapter": 9,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata tanya untuk menanyakan alasan ('Mengapa?') adalah..."
+    },
+    "options_json": [
+      "どうして",
+      "どんな",
+      "どちら",
+      "いくら"
+    ],
+    "answer_json": [
+      "どうして"
+    ],
+    "explanation": "どうして berarti 'mengapa', dan biasanya dijawab dengan akhiran ～からです."
+  },
+  {
+    "chapter": 9,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah kalimat yang paling tepat untuk 'Saya sama sekali tidak punya uang'?"
+    },
+    "options_json": [
+      "わたしは おかねが ぜんぜん ありません。",
+      "わたしは おかねを ぜんぜん ありません。",
+      "わたしは おかねが ぜんぜん あります。",
+      "わたしは おかねが よく ありません。"
+    ],
+    "answer_json": [
+      "わたしは おかねが ぜんぜん ありません。"
+    ],
+    "explanation": "Objek ありません menggunakan が, dan ぜんぜん wajib berpasangan dengan ありません."
+  },
+  {
+    "chapter": 10,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{机|つくえ}の{上|うえ} ＿ {本|ほん}があります。",
+      "translation_id": "Ada buku di atas meja."
+    },
+    "options_json": [
+      "に",
+      "で",
+      "を",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Lokasi keberadaan benda dengan あります/います selalu ditandai partikel に."
+  },
+  {
+    "chapter": 10,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{庭|にわ}に {犬|いぬ} ＿ います。",
+      "translation_id": "Ada anjing di halaman."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Subjek yang ada pada pola [Tempat] に [Subjek] が います ditandai oleh が."
+  },
+  {
+    "chapter": 10,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{箱|はこ}の{中|なか}に {手紙|てがみ} ＿ {写真|しゃしん}などがあります。",
+      "translation_id": "Di dalam kotak ada surat, foto, dan lain-lain."
+    },
+    "options_json": [
+      "や",
+      "を",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "や"
+    ],
+    "explanation": "Partikel や menyebutkan beberapa contoh benda secara tidak menyeluruh (sering bersama など)."
+  },
+  {
+    "chapter": 10,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{郵便局|ゆうびんきょく}は {銀行|ぎんこう}の{隣|となり} ＿ あります。",
+      "translation_id": "Kantor pos berada di sebelah bank."
+    },
+    "options_json": [
+      "に",
+      "で",
+      "を",
+      "と"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Lokasi keberadaan bangunan ditandai dengan partikel に."
+  },
+  {
+    "chapter": 10,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "あります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Negatif Sekarang (～ません)",
+      "hint_id": "tidak ada (benda)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ありません"
+    ],
+    "explanation": "あります → ありません (tidak ada benda)."
+  },
+  {
+    "chapter": 10,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "います",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk Negatif Sekarang (～ません)",
+      "hint_id": "tidak ada (orang/hewan)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いません"
+    ],
+    "explanation": "います → いません (tidak ada makhluk hidup)."
+  },
+  {
+    "chapter": 10,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "います",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "tadi ada (orang/hewan)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いました"
+    ],
+    "explanation": "います → いました (tadi berada)."
+  },
+  {
+    "chapter": 10,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "あります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "tadi ada (benda)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ありました"
+    ],
+    "explanation": "あります → ありました (tadi ada)."
+  },
+  {
+    "chapter": 10,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat keberadaan benda:",
+      "translation_id": "Ada buku di atas meja."
+    },
+    "options_json": [
+      "{机|つくえ}の{上|うえ}に",
+      "{本|ほん}が",
+      "あります"
+    ],
+    "answer_json": [
+      "{机|つくえ}の{上|うえ}に {本|ほん}が あります"
+    ],
+    "explanation": "Pola keberadaan: [Posisi] に + [Benda] が + あります."
+  },
+  {
+    "chapter": 10,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat keberadaan makhluk hidup:",
+      "translation_id": "Ada kucing di dalam kamar."
+    },
+    "options_json": [
+      "{部屋|へや}の{中|なか}に",
+      "{猫|ねこ}が",
+      "います"
+    ],
+    "answer_json": [
+      "{部屋|へや}の{中|なか}に {猫|ねこ}が います"
+    ],
+    "explanation": "Karena kucing adalah makhluk hidup, gunakan います."
+  },
+  {
+    "chapter": 10,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat lokasi gedung:",
+      "translation_id": "Kantor pos ada di sebelah bank."
+    },
+    "options_json": [
+      "{郵便局|ゆうびんきょく}は",
+      "{銀行|ぎんこう}の{隣|となり}に",
+      "あります"
+    ],
+    "answer_json": [
+      "{郵便局|ゆうびんきょく}は {銀行|ぎんこう}の{隣|となり}に あります"
+    ],
+    "explanation": "Subjek (郵便局は) + Lokasi relatif (銀行の隣に) + あります."
+  },
+  {
+    "chapter": 10,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang BENAR untuk menyatakan 'Ada seorang guru di ruang kelas'?"
+    },
+    "options_json": [
+      "きょうしつに せんせいが います。",
+      "きょうしつに せんせいが あります。",
+      "きょうしつで せんせいが います。",
+      "きょうしつに せんせいを います。"
+    ],
+    "answer_json": [
+      "きょうしつに せんせいが います。"
+    ],
+    "explanation": "Manusia (guru) menggunakan います, dan lokasi keberadaan memakai partikel に."
+  },
+  {
+    "chapter": 10,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Arti dari kata posisi 'あいだ' (間) adalah..."
+    },
+    "options_json": [
+      "di antara",
+      "di sebelah",
+      "di belakang",
+      "di bawah"
+    ],
+    "answer_json": [
+      "di antara"
+    ],
+    "explanation": "A と B の あいだ berarti 'di antara A dan B'."
+  },
+  {
+    "chapter": 10,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang berarti 'Tidak ada siapa pun di ruangan'?"
+    },
+    "options_json": [
+      "へやに だれも いません。",
+      "へやに なにも いません。",
+      "へやに だれも ありません。",
+      "へやに だれが いません。"
+    ],
+    "answer_json": [
+      "へやに だれも いません。"
+    ],
+    "explanation": "だれも + いません berarti 'tidak ada siapa pun'."
+  },
+  {
+    "chapter": 10,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah benda berikut yang menggunakan あります (bukan います)?"
+    },
+    "options_json": [
+      "さくら (pohon sakura)",
+      "いぬ (anjing)",
+      "ねこ (kucing)",
+      "こども (anak)"
+    ],
+    "answer_json": [
+      "さくら (pohon sakura)"
+    ],
+    "explanation": "Tumbuhan yang tidak berpindah tempat sendiri menggunakan あります."
+  },
+  {
+    "chapter": 11,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{一週間|いっしゅうかん} ＿ {二回|にかい} {日本語|にほんご}を{勉強|べんきょう}します。",
+      "translation_id": "Saya belajar bahasa Jepang dua kali dalam seminggu."
+    },
+    "options_json": [
+      "に",
+      "で",
+      "を",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Partikel に menyatakan frekuensi per periode waktu (1週間に 2回)."
+  },
+  {
+    "chapter": 11,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{家|うち} ＿ {駅|えき}まで {十五分|じゅうごふん} かかります。",
+      "translation_id": "Dari rumah sampai stasiun memerlukan 15 menit."
+    },
+    "options_json": [
+      "から",
+      "に",
+      "を",
+      "で"
+    ],
+    "answer_json": [
+      "から"
+    ],
+    "explanation": "Rentang jarak/waktu menggunakan pola A から B まで."
+  },
+  {
+    "chapter": 11,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "りんご ＿ みっつ {買|か}いました。",
+      "translation_id": "Saya membeli tiga buah apel."
+    },
+    "options_json": [
+      "を",
+      "に",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "Kata bantu bilangan (みっつ) diletakkan setelah [Objek] を tanpa partikel tambahan."
+  },
+  {
+    "chapter": 11,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{日本|にほん}に {一年|いちねん} ＿ います。",
+      "translation_id": "Saya berada di Jepang hanya satu tahun."
+    },
+    "options_json": [
+      "だけ",
+      "から",
+      "まで",
+      "を"
+    ],
+    "answer_json": [
+      "だけ"
+    ],
+    "explanation": "Partikel だけ berarti 'hanya / cuma'."
+  },
+  {
+    "chapter": 11,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "かかります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Lampau Positif (～ました)",
+      "hint_id": "telah memakan waktu/biaya"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かかりました"
+    ],
+    "explanation": "かかります → かかりました."
+  },
+  {
+    "chapter": 11,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "かかります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Negatif Sekarang (～ません)",
+      "hint_id": "tidak memakan waktu/biaya"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かかりません"
+    ],
+    "explanation": "かかります → かかりません."
+  },
+  {
+    "chapter": 11,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "3つ (3 buah)",
+      "wordGroup": "Kata Bantu Bilangan Umum",
+      "targetForm": "Ketik bacaan Hiragana",
+      "hint_id": "tiga buah"
+    },
+    "options_json": null,
+    "answer_json": [
+      "みっつ"
+    ],
+    "explanation": "1=ひとつ, 2=ふたつ, 3=みっつ, 4=よっつ."
+  },
+  {
+    "chapter": 11,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "2人 (2 orang)",
+      "wordGroup": "Kata Bantu Bilangan Orang",
+      "targetForm": "Ketik bacaan Hiragana",
+      "hint_id": "dua orang"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ふたり"
+    ],
+    "explanation": "1 orang = ひとり, 2 orang = ふたり, 3 orang = さんにん, 4 orang = よにん."
+  },
+  {
+    "chapter": 11,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat membeli dengan kata bantu bilangan:",
+      "translation_id": "Saya membeli tiga buah apel."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "りんごを",
+      "みっつ",
+      "{買|か}いました"
+    ],
+    "answer_json": [
+      "{私|わたし}は りんごを みっつ {買|か}いました"
+    ],
+    "explanation": "Kata bantu bilangan (みっつ) selalu ditempatkan tepat sebelum kata kerja 買いました."
+  },
+  {
+    "chapter": 11,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat frekuensi belajar:",
+      "translation_id": "Saya belajar bahasa Jepang dua kali seminggu."
+    },
+    "options_json": [
+      "{一週間|いっしゅうかん}に",
+      "{二回|にかい}",
+      "{日本語|にほんご}を",
+      "{勉強|べんきょう}します"
+    ],
+    "answer_json": [
+      "{一週間|いっしゅうかん}に {二回|にかい} {日本語|にほんご}を {勉強|べんきょう}します"
+    ],
+    "explanation": "Pola frekuensi: [Periode] に [Angka] 回 + Objek を + Verba."
+  },
+  {
+    "chapter": 11,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat durasi perjalanan:",
+      "translation_id": "Dari rumah ke stasiun memerlukan 15 menit."
+    },
+    "options_json": [
+      "{家|うち}から",
+      "{駅|えき}まで",
+      "{十五分|じゅうごふん}",
+      "かかります"
+    ],
+    "answer_json": [
+      "{家|うち}から {駅|えき}まで {十五分|じゅうごふん} かかります"
+    ],
+    "explanation": "Durasi (十五分) diletakkan langsung sebelum かかります."
+  },
+  {
+    "chapter": 11,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata bantu bilangan apa yang tepat untuk menghitung lembaran kertas atau baju kemeja?"
+    },
+    "options_json": [
+      "～まい (枚)",
+      "～だい (台)",
+      "～にん (人)",
+      "～かい (回)"
+    ],
+    "answer_json": [
+      "～まい (枚)"
+    ],
+    "explanation": "～まい digunakan untuk benda tipis dan datar seperti kertas, perangko, piring, atau baju."
+  },
+  {
+    "chapter": 11,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata bantu bilangan untuk menghitung mobil, komputer, dan sepeda adalah..."
+    },
+    "options_json": [
+      "～だい (台)",
+      "～まい (枚)",
+      "～にん (人)",
+      "～ほん (本)"
+    ],
+    "answer_json": [
+      "～だい (台)"
+    ],
+    "explanation": "～だい digunakan untuk mesin dan kendaraan."
+  },
+  {
+    "chapter": 11,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana cara membaca '4 orang' dalam bahasa Jepang?"
+    },
+    "options_json": [
+      "よにん",
+      "よんにん",
+      "しにん",
+      "よっつ"
+    ],
+    "answer_json": [
+      "よにん"
+    ],
+    "explanation": "4 orang dibaca よにん (bukan よんにん atau しにん)."
+  },
+  {
+    "chapter": 11,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata tanya untuk menanyakan durasi waktu ('Berapa lama?') adalah..."
+    },
+    "options_json": [
+      "どのくらい",
+      "いくつ",
+      "なんにん",
+      "なんまい"
+    ],
+    "answer_json": [
+      "どのくらい"
+    ],
+    "explanation": "どのくらい かかりますか berarti 'Memerlukan waktu berapa lama?'."
+  },
+  {
+    "chapter": 12,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{新幹線|しんかんせん}は バス ＿ {速|はや}いです。",
+      "translation_id": "Shinkansen lebih cepat daripada bus."
+    },
+    "options_json": [
+      "より",
+      "から",
+      "まで",
+      "ほど"
+    ],
+    "answer_json": [
+      "より"
+    ],
+    "explanation": "A は B より [KS] です berarti A lebih [KS] daripada B."
+  },
+  {
+    "chapter": 12,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{一年|いちねん} ＿ {春|はる}が いちばん {綺麗|きれい}です。",
+      "translation_id": "Dalam satu tahun, musim semi yang paling indah."
+    },
+    "options_json": [
+      "で",
+      "に",
+      "を",
+      "へ"
+    ],
+    "answer_json": [
+      "で"
+    ],
+    "explanation": "Batasan kelompok pada kalimat superlatif (いちばん) ditandai oleh partikel で."
+  },
+  {
+    "chapter": 12,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{夏|なつ}と {冬|ふゆ}と どちら ＿ {好|す}きですか。",
+      "translation_id": "Antara musim panas dan musim dingin, mana yang lebih Anda sukai?"
+    },
+    "options_json": [
+      "が",
+      "は",
+      "を",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Kata tanya pembanding どちら selalu diikuti partikel が (どちらが)."
+  },
+  {
+    "chapter": 12,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{冬|ふゆ}のほう ＿ {好|す}きです。",
+      "translation_id": "Saya lebih menyukai musim dingin."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Pola pilihan di antara dua hal adalah [Pilihan] のほうが [KS] です."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{暑|あつ}い",
+      "wordGroup": "Kata Sifat-i",
+      "targetForm": "Bentuk Lampau Positif (～かったです)",
+      "hint_id": "tadi/kemarin panas"
+    },
+    "options_json": null,
+    "answer_json": [
+      "あつかったです",
+      "暑かったです"
+    ],
+    "explanation": "Buang い lalu tambahkan かったです: あつい → あつかったです."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{難|むずか}しい",
+      "wordGroup": "Kata Sifat-i",
+      "targetForm": "Bentuk Lampau Negatif (～くなかったです)",
+      "hint_id": "tidak sulit (lampau)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "むずかしくなかったです",
+      "難しくなかったです"
+    ],
+    "explanation": "Buang い lalu tambahkan くなかったです: むずかしくなかったです."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "いい",
+      "wordGroup": "Kata Sifat-i (Pengecualian)",
+      "targetForm": "Bentuk Lampau Positif",
+      "hint_id": "tadi bagus"
+    },
+    "options_json": null,
+    "answer_json": [
+      "よかったです"
+    ],
+    "explanation": "いい → よかったです (lampau positif)."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{暇|ひま}です",
+      "wordGroup": "Kata Sifat-na",
+      "targetForm": "Bentuk Lampau Positif (でした)",
+      "hint_id": "kemarin senggang"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ひまでした",
+      "暇でした"
+    ],
+    "explanation": "Kata sifat-na mengubah です → でした untuk lampau positif."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{静|しず}かです",
+      "wordGroup": "Kata Sifat-na",
+      "targetForm": "Bentuk Lampau Negatif (じゃありませんでした)",
+      "hint_id": "tadi tidak tenang"
+    },
+    "options_json": null,
+    "answer_json": [
+      "しずかじゃありませんでした",
+      "静かじゃありませんでした",
+      "しずかではありませんでした",
+      "静かではありませんでした"
+    ],
+    "explanation": "Lampau negatif kata sifat-na menggunakan じゃありませんでした."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat perbandingan dengan より:",
+      "translation_id": "Shinkansen lebih cepat daripada bus."
+    },
+    "options_json": [
+      "{新幹線|しんかんせん}は",
+      "バスより",
+      "{速|はや}いです"
+    ],
+    "answer_json": [
+      "{新幹線|しんかんせん}は バスより {速|はや}いです"
+    ],
+    "explanation": "Pola perbandingan: A は B より KS です."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat superlatif dengan いちばん:",
+      "translation_id": "Dalam satu tahun, musim semi paling indah."
+    },
+    "options_json": [
+      "{一年|いちねん}で",
+      "{春|はる}が",
+      "いちばん",
+      "{綺麗|きれい}です"
+    ],
+    "answer_json": [
+      "{一年|いちねん}で {春|はる}が いちばん {綺麗|きれい}です"
+    ],
+    "explanation": "Kelompok (一年で) + Subjek (春が) + いちばん + KS です."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat lampau kata sifat-i:",
+      "translation_id": "Kemarin sangat panas."
+    },
+    "options_json": [
+      "{昨日|きのう}は",
+      "とても",
+      "{暑|あつ}かったです"
+    ],
+    "answer_json": [
+      "{昨日|きのう}は とても {暑|あつ}かったです"
+    ],
+    "explanation": "Bentuk lampau 暑い adalah 暑かったです."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk lampau negatif yang tepat dari 'おいしいです' (enak) adalah..."
+    },
+    "options_json": [
+      "おいしくなかったです",
+      "おいしくないでした",
+      "おいしいじゃありませんでした",
+      "おいしかったじゃありません"
+    ],
+    "answer_json": [
+      "おいしくなかったです"
+    ],
+    "explanation": "Kata sifat-i bentuk lampau negatif selalu berakhiran ～くなかったです."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Jika ingin membandingkan DUA hal (kopi vs teh), kata tanya yang tepat adalah..."
+    },
+    "options_json": [
+      "どちらが",
+      "どれが",
+      "なにが",
+      "どこが"
+    ],
+    "answer_json": [
+      "どちらが"
+    ],
+    "explanation": "どちら digunakan khusus untuk memilih dari dua opsi."
+  },
+  {
+    "chapter": 12,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk lampau positif dari 'あめです' (hujan) adalah..."
+    },
+    "options_json": [
+      "あめでした",
+      "あめかったです",
+      "あめました",
+      "あめじょでした"
+    ],
+    "answer_json": [
+      "あめでした"
+    ],
+    "explanation": "Kata benda (あめ) menggunakan でした untuk bentuk lampau positif."
+  },
+  {
+    "chapter": 13,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は {新|あたら}しい パソコン ＿ ほしいです。",
+      "translation_id": "Saya menginginkan laptop baru."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Benda yang diinginkan pada pola ほしいです selalu ditandai oleh partikel が."
+  },
+  {
+    "chapter": 13,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "デパートへ {靴|くつ}を{買|か}い ＿ {行|い}きます。",
+      "translation_id": "Saya pergi ke toserba untuk membeli sepatu."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "で",
+      "と"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Partikel に setelah akar kata kerja ます (買い) menyatakan tujuan pergi/datang."
+  },
+  {
+    "chapter": 13,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{日本|にほん}へ {経済|けいざい}の{勉強|べんきょう} ＿ {来|き}ました。",
+      "translation_id": "Saya datang ke Jepang untuk belajar ekonomi."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "へ",
+      "で"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Kata benda aksi (勉強) diikuti に + 来ました menyatakan maksud kedatangan."
+  },
+  {
+    "chapter": 13,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{公園|こうえん}へ {散歩|さんぽ} ＿ {行|い}きました。",
+      "translation_id": "Saya pergi ke taman untuk jalan-jalan."
+    },
+    "options_json": [
+      "に",
+      "で",
+      "を",
+      "と"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "散歩に行きます berarti 'pergi untuk berjalan-jalan'."
+  },
+  {
+    "chapter": 13,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{行|い}きます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Keinginan (～たいです)",
+      "hint_id": "ingin pergi"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いきたいです",
+      "行きたいです"
+    ],
+    "explanation": "Buang ます lalu tambahkan たいです: いきます → いきたいです."
+  },
+  {
+    "chapter": 13,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{食|た}べます",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk Negatif Keinginan (～たくないです)",
+      "hint_id": "tidak ingin makan"
+    },
+    "options_json": null,
+    "answer_json": [
+      "たべたくないです",
+      "食べたくないです"
+    ],
+    "explanation": "たい berubah seperti kata sifat-i: たべたい → たべたくないです."
+  },
+  {
+    "chapter": 13,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{飲|の}みます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Keinginan (～たいです)",
+      "hint_id": "ingin minum"
+    },
+    "options_json": null,
+    "answer_json": [
+      "のみたいです",
+      "飲みたいです"
+    ],
+    "explanation": "のみます → のみたいです (ingin minum)."
+  },
+  {
+    "chapter": 13,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "ほしい",
+      "wordGroup": "Kata Sifat-i",
+      "targetForm": "Bentuk Negatif Sopan (～くないです)",
+      "hint_id": "tidak menginginkan"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ほしくないです"
+    ],
+    "explanation": "ほしい adalah kata sifat-i sehingga bentuk negatifnya adalah ほしくないです."
+  },
+  {
+    "chapter": 13,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{会|あ}います",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Keinginan (～たいです)",
+      "hint_id": "ingin bertemu"
+    },
+    "options_json": null,
+    "answer_json": [
+      "あいたいです",
+      "会いたいです"
+    ],
+    "explanation": "あいます → あいたいです (ingin bertemu)."
+  },
+  {
+    "chapter": 13,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat keinginan benda:",
+      "translation_id": "Saya menginginkan laptop baru."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{新|あたら}しいパソコンが",
+      "ほしいです"
+    ],
+    "answer_json": [
+      "{私|わたし}は {新|あたら}しいパソコンが ほしいです"
+    ],
+    "explanation": "Subjek (私は) + Benda (新しいパソコンが) + ほしいです."
+  },
+  {
+    "chapter": 13,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat tujuan perpindahan:",
+      "translation_id": "Saya pergi ke toserba untuk membeli sepatu."
+    },
+    "options_json": [
+      "デパートへ",
+      "{靴|くつ}を",
+      "{買|か}いに",
+      "{行|い}きます"
+    ],
+    "answer_json": [
+      "デパートへ {靴|くつ}を {買|か}いに {行|い}きます"
+    ],
+    "explanation": "Tempat tujuan (デパートへ) + Maksud (靴を買いに) + 行きます."
+  },
+  {
+    "chapter": 13,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat keinginan aksi:",
+      "translation_id": "Saya ingin pergi ke Jepang."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{日本|にほん}へ",
+      "{行|い}きたいです"
+    ],
+    "answer_json": [
+      "{私|わたし}は {日本|にほん}へ {行|い}きたいです"
+    ],
+    "explanation": "行きます → 行きたいです untuk menyatakan keinginan sendiri."
+  },
+  {
+    "chapter": 13,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang benar untuk 'Saya ingin minum sesuatu'?"
+    },
+    "options_json": [
+      "なにか のみたいです。",
+      "なにも のみたいです。",
+      "だれか のみたいです。",
+      "どこか のみたいです。"
+    ],
+    "answer_json": [
+      "なにか のみたいです。"
+    ],
+    "explanation": "なにか berarti 'sesuatu' (partikel を/が bisa dihilangkan setelah なにか)."
+  },
+  {
+    "chapter": 13,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Perbedaan utama antara ほしいです dan ～たいです adalah..."
+    },
+    "options_json": [
+      "ほしい untuk menginginkan benda, ～たい untuk menginginkan melakukan suatu aksi",
+      "ほしい untuk masa lampau, ～たい untuk masa depan",
+      "ほしい hanya untuk makanan, ～たい untuk minuman",
+      "Tidak ada perbedaan arti maupun pemakaian"
+    ],
+    "answer_json": [
+      "ほしい untuk menginginkan benda, ～たい untuk menginginkan melakukan suatu aksi"
+    ],
+    "explanation": "KB が ほしい (ingin benda) vs KV-たい (ingin melakukan perbuatan)."
+  },
+  {
+    "chapter": 13,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang tepat untuk 'Saya pergi ke Kyoto untuk melihat bunga sakura'?"
+    },
+    "options_json": [
+      "きょうとへ さくらを みに いきます。",
+      "きょうとへ さくらを みて いきます。",
+      "きょうとへ さくらを みるに いきます。",
+      "きょうとへ さくらを みましたに いきます。"
+    ],
+    "answer_json": [
+      "きょうとへ さくらを みに いきます。"
+    ],
+    "explanation": "Buang ます dari 見ます menjadi 見, lalu tambahkan に 行きます."
+  },
+  {
+    "chapter": 14,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "ここ ＿ {名前|なまえ}を{書|か}いてください。",
+      "translation_id": "Tolong tulis nama di sini."
+    },
+    "options_json": [
+      "に",
+      "で",
+      "を",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Titik tempat hasil tulisan menempel (di atas formulir/kertas) menggunakan partikel に."
+  },
+  {
+    "chapter": 14,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{今|いま} {雨|あめ} ＿ {降|ふ}っています。",
+      "translation_id": "Sekarang sedang turun hujan."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Fenomena alam (hujan turun = 雨が降ります) selalu memakai partikel subjek が."
+  },
+  {
+    "chapter": 14,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{窓|まど} ＿ {開|あ}けてください。",
+      "translation_id": "Tolong buka jendelanya."
+    },
+    "options_json": [
+      "を",
+      "が",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "開けます (membuka) adalah kata kerja transitif sehingga memakai を."
+  },
+  {
+    "chapter": 14,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "エアコン ＿ つけてください。",
+      "translation_id": "Tolong nyalakan AC-nya."
+    },
+    "options_json": [
+      "を",
+      "が",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "つけます (menyalakan) menandai objeknya dengan partikel を."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{書|か}きます",
+      "wordGroup": "Grup I (き→いて)",
+      "targetForm": "Bentuk て (～て)",
+      "hint_id": "menulis"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かいて",
+      "書いて"
+    ],
+    "explanation": "Grup I berakhiran き berubah menjadi いて: かきます → かいて."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{飲|の}みます",
+      "wordGroup": "Grup I (み→んで)",
+      "targetForm": "Bentuk て (～て)",
+      "hint_id": "minum"
+    },
+    "options_json": null,
+    "answer_json": [
+      "のんで",
+      "飲んで"
+    ],
+    "explanation": "Grup I berakhiran み, び, に berubah menjadi んで: のみます → のんで."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{待|ま}ちます",
+      "wordGroup": "Grup I (ち→って)",
+      "targetForm": "Bentuk て (～て)",
+      "hint_id": "menunggu"
+    },
+    "options_json": null,
+    "answer_json": [
+      "まって",
+      "待って"
+    ],
+    "explanation": "Grup I berakhiran い, ち, り berubah menjadi って: まちます → まって."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{行|い}きます",
+      "wordGroup": "Grup I (Pengecualian)",
+      "targetForm": "Bentuk て (～て)",
+      "hint_id": "pergi"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いって",
+      "行って"
+    ],
+    "explanation": "Pengecualian Grup I: 行きます menjadi いって (bukan いいて)."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{食|た}べます",
+      "wordGroup": "Grup II (Ichidan)",
+      "targetForm": "Bentuk て (～て)",
+      "hint_id": "makan"
+    },
+    "options_json": null,
+    "answer_json": [
+      "たべて",
+      "食べて"
+    ],
+    "explanation": "Grup II cukup membuang ます dan menambahkan て: たべて."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat permintaan sopan:",
+      "translation_id": "Tolong tulis nama Anda di sini."
+    },
+    "options_json": [
+      "ここに",
+      "{名前|なまえ}を",
+      "{書|か}いて",
+      "ください"
+    ],
+    "answer_json": [
+      "ここに {名前|なまえ}を {書|か}いて ください"
+    ],
+    "explanation": "Pola permintaan: [Objek] を + Bentuk て + ください."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat sedang berlangsung:",
+      "translation_id": "Sekarang sedang turun hujan."
+    },
+    "options_json": [
+      "{今|いま}",
+      "{雨|あめ}が",
+      "{降|ふ}っています"
+    ],
+    "answer_json": [
+      "{今|いま} {雨|あめ}が {降|ふ}っています"
+    ],
+    "explanation": "降ります → 降っています (sedang turun)."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat menawarkan bantuan:",
+      "translation_id": "Boleh saya yang bawakan barang bawaannya?"
+    },
+    "options_json": [
+      "{私|わたし}が",
+      "{荷物|にもつ}を",
+      "{持|も}ちましょうか"
+    ],
+    "answer_json": [
+      "{私|わたし}が {荷物|にもつ}を {持|も}ちましょうか"
+    ],
+    "explanation": "～ましょうか dipakai untuk menawarkan bantuan."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah kata kerja berikut yang termasuk Grup II (Ichidan)?"
+    },
+    "options_json": [
+      "おきます (bangun tidur)",
+      "かきます (menulis)",
+      "のみます (minum)",
+      "はなします (berbicara)"
+    ],
+    "answer_json": [
+      "おきます (bangun tidur)"
+    ],
+    "explanation": "おきます (起きます) termasuk verba Grup II pengecualian berakhiran -iます (bentuk て: おきて)."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk て yang benar dari いそぎます (bergegas) adalah..."
+    },
+    "options_json": [
+      "いそいで",
+      "いそいて",
+      "いそって",
+      "いそんで"
+    ],
+    "answer_json": [
+      "いそいで"
+    ],
+    "explanation": "Grup I berakhiran ぎ berubah menjadi いで (bersuara): いそぎます → いそいで."
+  },
+  {
+    "chapter": 14,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk て dari きます (datang - Grup III) adalah..."
+    },
+    "options_json": [
+      "きて",
+      "こて",
+      "きって",
+      "きいて"
+    ],
+    "answer_json": [
+      "きて"
+    ],
+    "explanation": "来ます (きます) memiliki bentuk て yaitu きて."
+  },
+  {
+    "chapter": 15,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は ジャカルタ ＿ {住|す}んでいます。",
+      "translation_id": "Saya tinggal di Jakarta."
+    },
+    "options_json": [
+      "に",
+      "で",
+      "を",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Tempat tinggal bersama kata kerja 住んでいます selalu menggunakan partikel に."
+  },
+  {
+    "chapter": 15,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "ここで {写真|しゃしん}を {撮|と}って ＿ いいですか。",
+      "translation_id": "Bolehkah saya mengambil foto di sini?"
+    },
+    "options_json": [
+      "も",
+      "は",
+      "が",
+      "を"
+    ],
+    "answer_json": [
+      "も"
+    ],
+    "explanation": "Pola meminta izin adalah KV-てもいいですか."
+  },
+  {
+    "chapter": 15,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "この{部屋|へや}で たばこを {吸|す}って ＿ いけません。",
+      "translation_id": "Dilarang merokok di ruangan ini."
+    },
+    "options_json": [
+      "は",
+      "も",
+      "が",
+      "に"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "Pola larangan tegas adalah KV-てはいけません."
+  },
+  {
+    "chapter": 15,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は その{番号|ばんごう} ＿ {知|し}りません。",
+      "translation_id": "Saya tidak mengetahui nomor itu."
+    },
+    "options_json": [
+      "を",
+      "に",
+      "へ",
+      "で"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "知っています / 知りません menandai hal yang diketahui dengan partikel を."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{撮|と}ります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Izin (～てもいいです)",
+      "hint_id": "boleh memotret"
+    },
+    "options_json": null,
+    "answer_json": [
+      "とってもいいです",
+      "撮ってもいいです"
+    ],
+    "explanation": "とります → とって + もいいです = とってもいいです."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{吸|す}います",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Larangan (～てはいけません)",
+      "hint_id": "dilarang merokok"
+    },
+    "options_json": null,
+    "answer_json": [
+      "すってはいけません",
+      "吸ってはいけません"
+    ],
+    "explanation": "すいます → すって + はいけません = すってはいけません."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{入|はい}ります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Larangan (～てはいけません)",
+      "hint_id": "dilarang masuk"
+    },
+    "options_json": null,
+    "answer_json": [
+      "はいってはいけません",
+      "入ってはいけません"
+    ],
+    "explanation": "はいります → はいってはいけません."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{知|し}っています",
+      "wordGroup": "Pengecualian Negatif",
+      "targetForm": "Bentuk Negatif yang Tepat",
+      "hint_id": "tidak tahu"
+    },
+    "options_json": null,
+    "answer_json": [
+      "しりません",
+      "知りません"
+    ],
+    "explanation": "Bentuk negatif dari 知っています adalah 知りません (bukan 知っていません)."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat meminta izin:",
+      "translation_id": "Bolehkah mengambil foto di sini?"
+    },
+    "options_json": [
+      "ここで",
+      "{写真|しゃしん}を",
+      "{撮|と}っても",
+      "いいですか"
+    ],
+    "answer_json": [
+      "ここで {写真|しゃしん}を {撮|と}っても いいですか"
+    ],
+    "explanation": "Tempat aksi (ここで) + Objek (写真を) + 撮ってもいいですか."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat larangan:",
+      "translation_id": "Dilarang merokok di ruangan ini."
+    },
+    "options_json": [
+      "この{部屋|へや}で",
+      "たばこを",
+      "{吸|す}っては",
+      "いけません"
+    ],
+    "answer_json": [
+      "この{部屋|へや}で たばこを {吸|す}っては いけません"
+    ],
+    "explanation": "Pola larangan menempatkan はいけません setelah bentuk て."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat menyatakan tempat tinggal:",
+      "translation_id": "Saya tinggal di Jakarta."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "ジャカルタに",
+      "{住|す}んでいます"
+    ],
+    "answer_json": [
+      "{私|わたし}は ジャカルタに {住|す}んでいます"
+    ],
+    "explanation": "Tempat tinggal menggunakan pola [Kota] に 住んでいます."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Jawaban yang benar jika TIDAK tahu saat ditanya 'ミラーさんを しっていますか' adalah..."
+    },
+    "options_json": [
+      "いいえ、しりません。",
+      "いいえ、しっていません。",
+      "いいえ、しらないです。",
+      "いいえ、しりました。"
+    ],
+    "answer_json": [
+      "いいえ、しりません。"
+    ],
+    "explanation": "Negatif dari 知っています selalu 知りません."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat 'たなかさんは けっこんしています' artinya adalah..."
+    },
+    "options_json": [
+      "Pak Tanaka sudah menikah (berstatus menikah)",
+      "Pak Tanaka sedang melangsungkan akad sekarang",
+      "Pak Tanaka belum menikah",
+      "Pak Tanaka akan menikah"
+    ],
+    "answer_json": [
+      "Pak Tanaka sudah menikah (berstatus menikah)"
+    ],
+    "explanation": "結婚しています menyatakan status/keadaan yang berlanjut hingga kini."
+  },
+  {
+    "chapter": 15,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang menyatakan 'Boleh duduk di sini'?"
+    },
+    "options_json": [
+      "ここに すわってもいいです。",
+      "ここに すわってはいけません。",
+      "ここに すわってください。",
+      "ここに すわりました。"
+    ],
+    "answer_json": [
+      "ここに すわってもいいです。"
+    ],
+    "explanation": "～てもいいです menyatakan izin ('boleh')."
+  },
+  {
+    "chapter": 15,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Untuk menyatakan 'Saya bekerja di bank' (profesi), kalimat yang paling alami adalah..."
+    },
+    "options_json": [
+      "ぎんこうで はたらいています。",
+      "ぎんこうに はたらいています。",
+      "ぎんこうを はたらいています。",
+      "ぎんこうへ はたらいています。"
+    ],
+    "answer_json": [
+      "ぎんこうで はたらいています。"
+    ],
+    "explanation": "Bekerja di suatu tempat menggunakan で + はたらいています."
+  },
+  {
+    "chapter": 16,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{駅|えき}で {電車|でんしゃ} ＿ {降|お}ります。",
+      "translation_id": "Turun dari kereta di stasiun."
+    },
+    "options_json": [
+      "を",
+      "に",
+      "へ",
+      "と"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "Turun dari kendaraan (降ります) dan keluar dari ruangan (出ます) memakai partikel を."
+  },
+  {
+    "chapter": 16,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{大阪|おおさか}は {食|た}べ{物|もの} ＿ おいしいです。",
+      "translation_id": "Osaka makanannya lezat."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Pola ciri khas [Topik] は [Bagian/Ciri] が [KS] です memakai は lalu が."
+  },
+  {
+    "chapter": 16,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{仕事|しごと}が {終|お}わって ＿ 、{日本語|にほんご}を{勉強|べんきょう}します。",
+      "translation_id": "Setelah pekerjaan selesai, saya belajar bahasa Jepang."
+    },
+    "options_json": [
+      "から",
+      "まで",
+      "より",
+      "ほど"
+    ],
+    "answer_json": [
+      "から"
+    ],
+    "explanation": "KV-てから menegaskan bahwa aksi kedua berlangsung setelah aksi pertama selesai."
+  },
+  {
+    "chapter": 16,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{銀行|ぎんこう} ＿ {入|はい}ります。",
+      "translation_id": "Masuk ke dalam bank."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "で",
+      "と"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "入ります (masuk) dan 乗ります (naik kendaraan) menggunakan partikel に."
+  },
+  {
+    "chapter": 16,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{安|やす}い",
+      "wordGroup": "Kata Sifat-i",
+      "targetForm": "Bentuk Sambung (～くて)",
+      "hint_id": "murah dan..."
+    },
+    "options_json": null,
+    "answer_json": [
+      "やすくて",
+      "安くて"
+    ],
+    "explanation": "Kata sifat-i membuang い lalu tambah くて: やすい → やすくて."
+  },
+  {
+    "chapter": 16,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{大|おお}きい",
+      "wordGroup": "Kata Sifat-i",
+      "targetForm": "Bentuk Sambung (～くて)",
+      "hint_id": "besar dan..."
+    },
+    "options_json": null,
+    "answer_json": [
+      "おおきくて",
+      "大きくて"
+    ],
+    "explanation": "おおきい → おおきくて."
+  },
+  {
+    "chapter": 16,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{親切|しんせつ}",
+      "wordGroup": "Kata Sifat-na",
+      "targetForm": "Bentuk Sambung (～で)",
+      "hint_id": "ramah dan..."
+    },
+    "options_json": null,
+    "answer_json": [
+      "しんせつで",
+      "親切で"
+    ],
+    "explanation": "Kata sifat-na disambung dengan menambahkan で: しんせつで."
+  },
+  {
+    "chapter": 16,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{終|お}わります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Setelah (～てから)",
+      "hint_id": "setelah selesai"
+    },
+    "options_json": null,
+    "answer_json": [
+      "おわってから",
+      "終わってから"
+    ],
+    "explanation": "おわります → おわって + から = おわってから."
+  },
+  {
+    "chapter": 16,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat sambungan kata sifat-i:",
+      "translation_id": "Restoran ini murah dan lezat."
+    },
+    "options_json": [
+      "このレストランは",
+      "{安|やす}くて、",
+      "おいしいです"
+    ],
+    "answer_json": [
+      "このレストランは {安|やす}くて、 おいしいです"
+    ],
+    "explanation": "安い berubah menjadi 安くて untuk menyambung ke kata sifat kedua."
+  },
+  {
+    "chapter": 16,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat urutan aksi dengan てから:",
+      "translation_id": "Setelah pekerjaan selesai, saya belajar bahasa Jepang."
+    },
+    "options_json": [
+      "{仕事|しごと}が{終|お}わってから、",
+      "{日本語|にほんご}を",
+      "{勉強|べんきょう}します"
+    ],
+    "answer_json": [
+      "{仕事|しごと}が{終|お}わってから、 {日本語|にほんご}を {勉強|べんきょう}します"
+    ],
+    "explanation": "Klausa ～てから selalu mendahului kegiatan berikutnya."
+  },
+  {
+    "chapter": 16,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat deskripsi ciri khas:",
+      "translation_id": "Osaka makanannya lezat."
+    },
+    "options_json": [
+      "{大阪|おおさか}は",
+      "{食|た}べ{物|もの}が",
+      "おいしいです"
+    ],
+    "answer_json": [
+      "{大阪|おおさか}は {食|た}べ{物|もの}が おいしいです"
+    ],
+    "explanation": "Topik utama (大阪は) + Ciri spesifik (食べ物が) + おいしいです."
+  },
+  {
+    "chapter": 16,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata tanya untuk menanyakan cara atau prosedur melakukan sesuatu ('Bagaimana caranya?') adalah..."
+    },
+    "options_json": [
+      "どうやって",
+      "どうして",
+      "どんな",
+      "どれ"
+    ],
+    "answer_json": [
+      "どうやって"
+    ],
+    "explanation": "どうやって berarti 'dengan cara bagaimana' (mis. 駅まで どうやって 行きますか)."
+  },
+  {
+    "chapter": 16,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Pasangan partikel yang BENAR untuk 乗ります (naik) dan 降ります (turun) adalah..."
+    },
+    "options_json": [
+      "バスに のります / バスを おります",
+      "バスを のります / バスに おります",
+      "バスで のります / バスで おります",
+      "バスへ のります / バスへ おります"
+    ],
+    "answer_json": [
+      "バスに のります / バスを おります"
+    ],
+    "explanation": "Naik kendaraan memakai に (バスに乗ります), turun memakai を (バスを降ります)."
+  },
+  {
+    "chapter": 16,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah kalimat sambungan kata sifat-na yang benar?"
+    },
+    "options_json": [
+      "リナさんは しんせつで、げんきです。",
+      "リナさんは しんせつくて、げんきです。",
+      "リナさんは しんせつな、げんきです。",
+      "リナさんは しんせつに、げんきです。"
+    ],
+    "answer_json": [
+      "リナさんは しんせつで、げんきです。"
+    ],
+    "explanation": "Kata sifat-na (親切) disambung menggunakan で."
+  },
+  {
+    "chapter": 16,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata tanya 'どの + KB' digunakan ketika memilih dari..."
+    },
+    "options_json": [
+      "tiga benda atau lebih",
+      "hanya dua benda",
+      "satu benda saja",
+      "nama orang saja"
+    ],
+    "answer_json": [
+      "tiga benda atau lebih"
+    ],
+    "explanation": "どの + KB dipakai untuk memilih spesifik dari tiga atau lebih pilihan."
+  },
+  {
+    "chapter": 17,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{金曜日|きんようび} ＿ レポートを{出|だ}さなければなりません。",
+      "translation_id": "Harus mengumpulkan laporan paling lambat hari Jumat."
+    },
+    "options_json": [
+      "までに",
+      "まで",
+      "から",
+      "より"
+    ],
+    "answer_json": [
+      "までに"
+    ],
+    "explanation": "までに menandai batas akhir waktu (deadline = paling lambat)."
+  },
+  {
+    "chapter": 17,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "パスポート ＿ {忘|わす}れないでください。",
+      "translation_id": "Tolong jangan melupakan paspor."
+    },
+    "options_json": [
+      "を",
+      "に",
+      "へ",
+      "で"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "忘れます (melupakan) menggunakan partikel objek を."
+  },
+  {
+    "chapter": 17,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{毎日|まいにち} {薬|くすり} ＿ {飲|の}まなければなりません。",
+      "translation_id": "Setiap hari harus minum obat."
+    },
+    "options_json": [
+      "を",
+      "が",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "薬を飲みます berarti minum obat."
+  },
+  {
+    "chapter": 17,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "あした {会社|かいしゃ} ＿ {来|こ}なくてもいいです。",
+      "translation_id": "Besok tidak perlu datang ke kantor."
+    },
+    "options_json": [
+      "へ",
+      "を",
+      "で",
+      "と"
+    ],
+    "answer_json": [
+      "へ"
+    ],
+    "explanation": "Arah kedatangan ke kantor ditandai dengan へ (atau に)."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{撮|と}ります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk ない (～ない)",
+      "hint_id": "tidak memotret"
+    },
+    "options_json": null,
+    "answer_json": [
+      "とらない",
+      "撮らない"
+    ],
+    "explanation": "Grup I: り berubah ke ら + ない → とらない."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{買|か}います",
+      "wordGroup": "Grup I (い→わ)",
+      "targetForm": "Bentuk ない (～ない)",
+      "hint_id": "tidak membeli"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かわない",
+      "買わない"
+    ],
+    "explanation": "Khusus Grup I berakhiran い sebelum ます berubah menjadi わ + ない: かわない (bukan かあない)."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{忘|わす}れます",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk ない (～ない)",
+      "hint_id": "tidak lupa"
+    },
+    "options_json": null,
+    "answer_json": [
+      "わすれない",
+      "忘れない"
+    ],
+    "explanation": "Grup II cukup membuang ます dan tambah ない: わすれない."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{来|き}ます",
+      "wordGroup": "Grup III",
+      "targetForm": "Bentuk ない (～ない)",
+      "hint_id": "tidak datang"
+    },
+    "options_json": null,
+    "answer_json": [
+      "こない",
+      "来ない"
+    ],
+    "explanation": "Grup III tidak beraturan: 来ます (きます) → 来ない (こない)."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{飲|の}みます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Kewajiban (～なければなりません)",
+      "hint_id": "harus minum"
+    },
+    "options_json": null,
+    "answer_json": [
+      "のまなければなりません",
+      "飲まなければなりません"
+    ],
+    "explanation": "のまない → のまなければなりません."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat permintaan agar tidak melakukan sesuatu:",
+      "translation_id": "Tolong jangan memotret di sini."
+    },
+    "options_json": [
+      "ここで",
+      "{写真|しゃしん}を",
+      "{撮|と}らないで",
+      "ください"
+    ],
+    "answer_json": [
+      "ここで {写真|しゃしん}を {撮|と}らないで ください"
+    ],
+    "explanation": "Bentuk ない + でください berarti 'tolong jangan...'."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kewajiban:",
+      "translation_id": "Setiap hari harus minum obat."
+    },
+    "options_json": [
+      "{毎日|まいにち}",
+      "{薬|くすり}を",
+      "{飲|の}まなければ",
+      "なりません"
+    ],
+    "answer_json": [
+      "{毎日|まいにち} {薬|くすり}を {飲|の}まなければ なりません"
+    ],
+    "explanation": "飲まなければなりません menyatakan keharusan."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat tidak wajib:",
+      "translation_id": "Besok tidak perlu datang ke kantor."
+    },
+    "options_json": [
+      "あした",
+      "{会社|かいしゃ}へ",
+      "{来|こ}なくても",
+      "いいです"
+    ],
+    "answer_json": [
+      "あした {会社|かいしゃ}へ {来|こ}なくても いいです"
+    ],
+    "explanation": "来なくてもいいです berarti 'tidak perlu datang'."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Apa perbedaan arti ～てはいけません dan ～なくてもいいです?"
+    },
+    "options_json": [
+      "～てはいけません = dilarang, ～なくてもいいです = tidak perlu/tidak wajib",
+      "～てはいけません = tidak perlu, ～なくてもいいです = dilarang",
+      "Keduanya berarti 'harus'",
+      "Keduanya berarti 'tolong jangan'"
+    ],
+    "answer_json": [
+      "～てはいけません = dilarang, ～なくてもいいです = tidak perlu/tidak wajib"
+    ],
+    "explanation": "てはいけません melarang melakukan, sedangkan なくてもいいです memberi kebebasan untuk tidak melakukan."
+  },
+  {
+    "chapter": 17,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk ない yang benar dari します (melakukan - Grup III) adalah..."
+    },
+    "options_json": [
+      "しない",
+      "さない",
+      "せない",
+      "すない"
+    ],
+    "answer_json": [
+      "しない"
+    ],
+    "explanation": "します → しない (Grup III)."
+  },
+  {
+    "chapter": 17,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Perbedaan antara まで dan までに adalah..."
+    },
+    "options_json": [
+      "まで = terus berlangsung sampai titik waktu; までに = batas akhir (paling lambat)",
+      "まで = paling lambat; までに = terus berlangsung",
+      "まで hanya untuk tempat; までに hanya untuk orang",
+      "Keduanya selalu dapat saling menggantikan tanpa beda arti"
+    ],
+    "answer_json": [
+      "まで = terus berlangsung sampai titik waktu; までに = batas akhir (paling lambat)"
+    ],
+    "explanation": "五時まで働きます (bekerja terus sampai jam 5) vs 五時までにレポートを出します (kumpul paling lambat jam 5)."
+  },
+  {
+    "chapter": 18,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "リナさんは ピアノを{弾|ひ}くこと ＿ できます。",
+      "translation_id": "Saudari Rina bisa bermain piano."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Pola kemampuan selalu menggunakan ～ことができます."
+  },
+  {
+    "chapter": 18,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{食事|しょくじ} ＿ まえに、{手|て}を{洗|あら}います。",
+      "translation_id": "Sebelum makan, saya mencuci tangan."
+    },
+    "options_json": [
+      "の",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "の"
+    ],
+    "explanation": "Jika di depan まえに adalah kata benda (食事), hubungkan dengan partikel の."
+  },
+  {
+    "chapter": 18,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}の{趣味|しゅみ} ＿ {写真|しゃしん}を{撮|と}ることです。",
+      "translation_id": "Hobi saya adalah memotret."
+    },
+    "options_json": [
+      "は",
+      "を",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "趣味は [KV-kamus] ことです menggunakan partikel topik は."
+  },
+  {
+    "chapter": 18,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は {漢字|かんじ} ＿ {読|よ}むことができます。",
+      "translation_id": "Saya bisa membaca kanji."
+    },
+    "options_json": [
+      "を",
+      "に",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "Di dalam frasa 漢字を読む, objek 漢字 tetap menggunakan partikel を."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{弾|ひ}きます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Kamus (辞書形)",
+      "hint_id": "memainkan alat musik"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ひく",
+      "弾く"
+    ],
+    "explanation": "Grup I: き → く (ひきます → ひく)."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{読|よ}みます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Kamus (辞書形)",
+      "hint_id": "membaca"
+    },
+    "options_json": null,
+    "answer_json": [
+      "よむ",
+      "読む"
+    ],
+    "explanation": "Grup I: み → む (よみます → よむ)."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{食|た}べます",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk Kamus (辞書形)",
+      "hint_id": "makan"
+    },
+    "options_json": null,
+    "answer_json": [
+      "たべる",
+      "食べる"
+    ],
+    "explanation": "Grup II: buang ます lalu tambah る (たべます → たべる)."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{運転|うんてん}します",
+      "wordGroup": "Grup III",
+      "targetForm": "Bentuk Kamus (辞書形)",
+      "hint_id": "mengemudi"
+    },
+    "options_json": null,
+    "answer_json": [
+      "うんてんする",
+      "運転する"
+    ],
+    "explanation": "Grup III: します → する (うんてんする)."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{来|き}ます",
+      "wordGroup": "Grup III",
+      "targetForm": "Bentuk Kamus (辞書形)",
+      "hint_id": "datang"
+    },
+    "options_json": null,
+    "answer_json": [
+      "くる",
+      "来る"
+    ],
+    "explanation": "Grup III tidak beraturan: 来ます (きます) → 来る (くる)."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kemampuan:",
+      "translation_id": "Saudari Rina bisa bermain piano."
+    },
+    "options_json": [
+      "リナさんは",
+      "ピアノを{弾|ひ}く",
+      "ことが",
+      "できます"
+    ],
+    "answer_json": [
+      "リナさんは ピアノを{弾|ひ}く ことが できます"
+    ],
+    "explanation": "Bentuk kamus (弾く) + ことができます."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat sebelum tidur:",
+      "translation_id": "Sebelum tidur, saya menulis buku harian."
+    },
+    "options_json": [
+      "{寝|ね}るまえに、",
+      "{日記|にっき}を",
+      "{書|か}きます"
+    ],
+    "answer_json": [
+      "{寝|ね}るまえに、 {日記|にっき}を {書|か}きます"
+    ],
+    "explanation": "Sebelum まえに selalu menggunakan bentuk kamus (寝る)."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat hobi:",
+      "translation_id": "Hobi saya adalah mengambil foto."
+    },
+    "options_json": [
+      "{私|わたし}の{趣味|しゅみ}は",
+      "{写真|しゃしん}を",
+      "{撮|と}ることです"
+    ],
+    "answer_json": [
+      "{私|わたし}の{趣味|しゅみ}は {写真|しゃしん}を {撮|と}ることです"
+    ],
+    "explanation": "撮る + ことです mengubah kata kerja menjadi kata benda ('memotret')."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk kata kerja yang WAJIB digunakan di depan 'まえに' adalah..."
+    },
+    "options_json": [
+      "Bentuk Kamus (辞書形)",
+      "Bentuk て",
+      "Bentuk た",
+      "Bentuk ます"
+    ],
+    "answer_json": [
+      "Bentuk Kamus (辞書形)"
+    ],
+    "explanation": "Selalu gunakan bentuk kamus sebelum まえに (mis. 寝るまえに), bahkan untuk kejadian lampau."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk kamus dari あらいます (mencuci) adalah..."
+    },
+    "options_json": [
+      "あらう",
+      "あらる",
+      "あらす",
+      "あらつ"
+    ],
+    "answer_json": [
+      "あらう"
+    ],
+    "explanation": "Grup I berakhiran い sebelum ます berubah menjadi う: あらいます → あらう."
+  },
+  {
+    "chapter": 18,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat 'ここで カードで はらうことが できますか' artinya..."
+    },
+    "options_json": [
+      "Apakah di sini bisa membayar dengan kartu?",
+      "Apakah di sini dilarang membayar dengan kartu?",
+      "Apakah Anda pernah membayar dengan kartu?",
+      "Tolong bayar dengan kartu di sini."
+    ],
+    "answer_json": [
+      "Apakah di sini bisa membayar dengan kartu?"
+    ],
+    "explanation": "～ことができますか menanyakan apakah sesuatu bisa/mungkin dilakukan."
+  },
+  {
+    "chapter": 19,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は {富士山|ふじさん} ＿ {登|のぼ}ったことがあります。",
+      "translation_id": "Saya pernah mendaki Gunung Fuji."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "で",
+      "と"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "登ります (mendaki) menandai gunung tujuan dengan partikel に."
+  },
+  {
+    "chapter": 19,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{馬|うま}に{乗|の}ったこと ＿ ありません。",
+      "translation_id": "Saya belum pernah menunggang kuda."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Pola pengalaman menggunakan ～たことがあります / ことがありません."
+  },
+  {
+    "chapter": 19,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "ディマスさんは {日本語|にほんご}が {上手|じょうず} ＿ なりました。",
+      "translation_id": "Dimas telah menjadi mahir berbahasa Jepang."
+    },
+    "options_json": [
+      "に",
+      "く",
+      "を",
+      "で"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Kata sifat-na (上手) diikuti partikel に sebelum なります."
+  },
+  {
+    "chapter": 19,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{来年|らいねん} {二十歳|はたち} ＿ なります。",
+      "translation_id": "Tahun depan menjadi berusia 20 tahun."
+    },
+    "options_json": [
+      "に",
+      "く",
+      "が",
+      "を"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Kata benda (二十歳) menggunakan に sebelum なります."
+  },
+  {
+    "chapter": 19,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{登|のぼ}ります",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk た (～た)",
+      "hint_id": "mendaki (lampau biasa)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "のぼった",
+      "登った"
+    ],
+    "explanation": "のぼって → のぼった (ganti て menjadi た)."
+  },
+  {
+    "chapter": 19,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{読|よ}みます",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk た (～た)",
+      "hint_id": "membaca (lampau biasa)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "よんだ",
+      "読んだ"
+    ],
+    "explanation": "よんで → よんだ (ganti で menjadi だ)."
+  },
+  {
+    "chapter": 19,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{行|い}きます",
+      "wordGroup": "Grup I (Pengecualian)",
+      "targetForm": "Bentuk た (～た)",
+      "hint_id": "pergi (lampau biasa)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いった",
+      "行った"
+    ],
+    "explanation": "いって → いった."
+  },
+  {
+    "chapter": 19,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{暖|あたた}かい",
+      "wordGroup": "Kata Sifat-i",
+      "targetForm": "Bentuk Perubahan (～くなります)",
+      "hint_id": "menjadi hangat"
+    },
+    "options_json": null,
+    "answer_json": [
+      "あたたかくなります",
+      "暖かくなります"
+    ],
+    "explanation": "Kata sifat-i mengubah い → く + なります: あたたかくなります."
+  },
+  {
+    "chapter": 19,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{食|た}べます",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk たり (～たり)",
+      "hint_id": "seperti makan..."
+    },
+    "options_json": null,
+    "answer_json": [
+      "たべたり",
+      "食べたり"
+    ],
+    "explanation": "Tambahkan り pada bentuk た: たべた → たべたり."
+  },
+  {
+    "chapter": 19,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat pengalaman hidup:",
+      "translation_id": "Saya pernah mendaki Gunung Fuji."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{富士山|ふじさん}に",
+      "{登|のぼ}った",
+      "ことがあります"
+    ],
+    "answer_json": [
+      "{私|わたし}は {富士山|ふじさん}に {登|のぼ}った ことがあります"
+    ],
+    "explanation": "Bentuk た (登った) + ことがあります menyatakan pengalaman."
+  },
+  {
+    "chapter": 19,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat ～たり～たりします:",
+      "translation_id": "Pada hari Minggu saya membaca buku, mencuci baju, dan lain-lain."
+    },
+    "options_json": [
+      "{日曜日|にちようび}",
+      "{本|ほん}を{読|よ}んだり、",
+      "{洗濯|せんたく}したり",
+      "します"
+    ],
+    "answer_json": [
+      "{日曜日|にちようび} {本|ほん}を{読|よ}んだり、 {洗濯|せんたく}したり します"
+    ],
+    "explanation": "Di akhir rangkaian ～たり～たり wajib ditutup dengan します (atau しました)."
+  },
+  {
+    "chapter": 19,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat perubahan cuaca:",
+      "translation_id": "Berangsur-angsur telah menjadi hangat."
+    },
+    "options_json": [
+      "だんだん",
+      "{暖|あたた}かく",
+      "なりました"
+    ],
+    "answer_json": [
+      "だんだん {暖|あたた}かく なりました"
+    ],
+    "explanation": "だんだん (berangsur-angsur) + KS-i(く) + なりました."
+  },
+  {
+    "chapter": 19,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang benar untuk 'Saya belum pernah pergi ke Hokkaido'?"
+    },
+    "options_json": [
+      "ほっかいどうへ いったことが ありません。",
+      "ほっかいどうへ いくことが ありません。",
+      "ほっかいどうへ いってことが ありません。",
+      "ほっかいどうへ いかなかったことが あります。"
+    ],
+    "answer_json": [
+      "ほっかいどうへ いったことが ありません。"
+    ],
+    "explanation": "Pengalaman (pernah/belum pernah) selalu menggunakan bentuk た + ことが あります/ありません."
+  },
+  {
+    "chapter": 19,
+    "topic": "adjective",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk perubahan yang benar dari 眠い (ねむい = mengantuk) + なります adalah..."
+    },
+    "options_json": [
+      "ねむくなります",
+      "ねむになります",
+      "ねむいなります",
+      "ねむくてなります"
+    ],
+    "answer_json": [
+      "ねむくなります"
+    ],
+    "explanation": "Kata sifat-i mengganti い menjadi く sebelum なります."
+  },
+  {
+    "chapter": 19,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Pada pola '～たり、～たりします', kata kerja sebelum り harus berbentuk..."
+    },
+    "options_json": [
+      "Bentuk た (た/だ)",
+      "Bentuk Kamus",
+      "Bentuk ます",
+      "Bentuk ない"
+    ],
+    "answer_json": [
+      "Bentuk た (た/だ)"
+    ],
+    "explanation": "Bentuk たり dibuat langsung dari bentuk た + り (mis. よんだ → よんだり)."
+  },
+  {
+    "chapter": 20,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{昨日|きのう} ラーメン ＿ {食|た}べた。",
+      "translation_id": "Kemarin aku makan ramen. (kasual)"
+    },
+    "options_json": [
+      "を",
+      "に",
+      "へ",
+      "で"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "Dalam bentuk biasa (普通形), partikel objek を tetap sama fungsinya."
+  },
+  {
+    "chapter": 20,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "あした {東京|とうきょう} ＿ {行|い}く？",
+      "translation_id": "Besok pergi ke Tokyo? (kasual)"
+    },
+    "options_json": [
+      "へ",
+      "を",
+      "で",
+      "と"
+    ],
+    "answer_json": [
+      "へ"
+    ],
+    "explanation": "Pada kalimat tanya kasual, partikel か dihilangkan dan diucapkan dengan intonasi naik."
+  },
+  {
+    "chapter": 20,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "きょう ＿ {暑|あつ}いね。",
+      "translation_id": "Hari ini panas ya. (kasual)"
+    },
+    "options_json": [
+      "は",
+      "を",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "ね di akhir kalimat kasual berfungsi meminta persetujuan akrab."
+  },
+  {
+    "chapter": 20,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{日本|にほん}の{生活|せいかつ} ＿ どう？",
+      "translation_id": "Bagaimana kehidupan di Jepang? (kasual)"
+    },
+    "options_json": [
+      "は",
+      "を",
+      "へ",
+      "と"
+    ],
+    "answer_json": [
+      "は"
+    ],
+    "explanation": "どう？ adalah bentuk kasual dari どうですか."
+  },
+  {
+    "chapter": 20,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{行|い}きません",
+      "wordGroup": "Konversi Bentuk Biasa",
+      "targetForm": "Bentuk Biasa Negatif (普通形)",
+      "hint_id": "tidak pergi (kasual)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いかない",
+      "行かない"
+    ],
+    "explanation": "Bentuk biasa dari ～ません adalah bentuk ～ない: 行かない."
+  },
+  {
+    "chapter": 20,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{食|た}べませんでした",
+      "wordGroup": "Konversi Bentuk Biasa",
+      "targetForm": "Bentuk Biasa Lampau Negatif (～なかった)",
+      "hint_id": "tidak makan (lampau kasual)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "たべなかった",
+      "食べなかった"
+    ],
+    "explanation": "～ませんでした diubah dari bentuk ない (い→かった): たべなかった."
+  },
+  {
+    "chapter": 20,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{暇|ひま}でした",
+      "wordGroup": "Kata Sifat-na (Bentuk Biasa)",
+      "targetForm": "Bentuk Biasa Lampau Positif",
+      "hint_id": "senggang (lampau kasual)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ひまだった",
+      "暇だった"
+    ],
+    "explanation": "Kata sifat-na / kata benda: でした → だった (ひまだった)."
+  },
+  {
+    "chapter": 20,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "おもしろくなかったです",
+      "wordGroup": "Kata Sifat-i (Bentuk Biasa)",
+      "targetForm": "Bentuk Biasa Lampau Negatif",
+      "hint_id": "tidak menarik (lampau kasual)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "おもしろくなかった",
+      "面白くなかった"
+    ],
+    "explanation": "Pada kata sifat-i, cukup hilangkan です: おもしろくなかった."
+  },
+  {
+    "chapter": 20,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{雨|あめ}じゃありません",
+      "wordGroup": "Kata Benda (Bentuk Biasa)",
+      "targetForm": "Bentuk Biasa Negatif",
+      "hint_id": "bukan hujan (kasual)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "あめじゃない",
+      "雨じゃない"
+    ],
+    "explanation": "じゃありません → じゃない (あめじゃない)."
+  },
+  {
+    "chapter": 20,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kasual berikut:",
+      "translation_id": "Kemarin aku makan ramen."
+    },
+    "options_json": [
+      "{昨日|きのう}",
+      "ラーメンを",
+      "{食|た}べた"
+    ],
+    "answer_json": [
+      "{昨日|きのう} ラーメンを {食|た}べた"
+    ],
+    "explanation": "Bentuk biasa dari 食べました adalah 食べた."
+  },
+  {
+    "chapter": 20,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kasual kata sifat-na:",
+      "translation_id": "Kemarin sangat senggang."
+    },
+    "options_json": [
+      "{昨日|きのう}は",
+      "とても",
+      "{暇|ひま}だった"
+    ],
+    "answer_json": [
+      "{昨日|きのう}は とても {暇|ひま}だった"
+    ],
+    "explanation": "暇でした berubah menjadi 暇だった."
+  },
+  {
+    "chapter": 20,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kasual negatif lampau:",
+      "translation_id": "Buku ini tidak begitu menarik."
+    },
+    "options_json": [
+      "この{本|ほん}は",
+      "あまり",
+      "おもしろくなかった"
+    ],
+    "answer_json": [
+      "この{本|ほん}は あまり おもしろくなかった"
+    ],
+    "explanation": "あまり + bentuk biasa negatif lampau おもしろくなかった."
+  },
+  {
+    "chapter": 20,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Dalam percakapan kasual, pengganti 'はい' (ya) dan 'いいえ' (tidak) adalah..."
+    },
+    "options_json": [
+      "うん dan ううん",
+      "ええ dan まだ",
+      "そう dan どう",
+      "はい dan いい"
+    ],
+    "answer_json": [
+      "うん dan ううん"
+    ],
+    "explanation": "うん (ya) dan ううん (tidak) digunakan dalam percakapan akrab."
+  },
+  {
+    "chapter": 20,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk biasa dari 'ありません' (tidak ada) adalah..."
+    },
+    "options_json": [
+      "ない",
+      "あらない",
+      "ありない",
+      "あらなかった"
+    ],
+    "answer_json": [
+      "ない"
+    ],
+    "explanation": "Pengecualian penting: bentuk biasa negatif dari あります adalah ない (bukan あらない)."
+  },
+  {
+    "chapter": 20,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk biasa dari '学生じゃありませんでした' adalah..."
+    },
+    "options_json": [
+      "がくせいじゃなかった",
+      "がくせいじゃないだった",
+      "がくせいじゃなかっただ",
+      "がくせいじゃありません"
+    ],
+    "answer_json": [
+      "がくせいじゃなかった"
+    ],
+    "explanation": "じゃありませんでした → じゃなかった."
+  },
+  {
+    "chapter": 21,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "あした {雨|あめ}が{降|ふ}る ＿ {思|おも}います。",
+      "translation_id": "Saya kira besok akan turun hujan."
+    },
+    "options_json": [
+      "と",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "と"
+    ],
+    "explanation": "Partikel と mengutip isi pikiran sebelum 思います."
+  },
+  {
+    "chapter": 21,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "リナさんは あした{休|やす}む ＿ {言|い}いました。",
+      "translation_id": "Saudari Rina berkata bahwa besok ia libur."
+    },
+    "options_json": [
+      "と",
+      "が",
+      "を",
+      "に"
+    ],
+    "answer_json": [
+      "と"
+    ],
+    "explanation": "Partikel と menandai kutipan ucapan sebelum 言いました."
+  },
+  {
+    "chapter": 21,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{日本|にほん}の{電車|でんしゃ}は {便利|べんり}だ ＿ {思|おも}います。",
+      "translation_id": "Saya rasa kereta di Jepang praktis."
+    },
+    "options_json": [
+      "と",
+      "に",
+      "が",
+      "を"
+    ],
+    "answer_json": [
+      "と"
+    ],
+    "explanation": "Bentuk biasa kata sifat-na (便利だ) + と思います."
+  },
+  {
+    "chapter": 21,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{日本|にほん} ＿ ついて どう{思|おも}いますか。",
+      "translation_id": "Bagaimana pendapat Anda tentang Jepang?"
+    },
+    "options_json": [
+      "に",
+      "を",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "KB について berarti 'mengenai / tentang KB'."
+  },
+  {
+    "chapter": 21,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{降|ふ}ります",
+      "wordGroup": "Klausa Sebelum と思います",
+      "targetForm": "Bentuk Biasa sebelum と思います",
+      "hint_id": "akan turun (hujan)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ふる",
+      "降る"
+    ],
+    "explanation": "Sebelum と思います, verba positif sekarang memakai bentuk kamus: 降る."
+  },
+  {
+    "chapter": 21,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{便利|べんり}です",
+      "wordGroup": "Kata Sifat-na sebelum と思います",
+      "targetForm": "Bentuk Biasa sebelum と思います",
+      "hint_id": "praktis (sebelum と)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "べんりだ",
+      "便利だ"
+    ],
+    "explanation": "Kata sifat-na dan kata benda WAJIB memakai だ sebelum と思います: べんりだ."
+  },
+  {
+    "chapter": 21,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{帰|かえ}りました",
+      "wordGroup": "Klausa Lampau sebelum と思います",
+      "targetForm": "Bentuk Biasa Lampau",
+      "hint_id": "sudah pulang (sebelum と)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かえった",
+      "帰った"
+    ],
+    "explanation": "帰りました → 帰った (bentuk た) sebelum と思います."
+  },
+  {
+    "chapter": 21,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{言|い}います",
+      "wordGroup": "Grup I",
+      "targetForm": "Bentuk Lampau Sopan (～ました)",
+      "hint_id": "telah berkata"
+    },
+    "options_json": null,
+    "answer_json": [
+      "いいました",
+      "言いました"
+    ],
+    "explanation": "言います → 言いました."
+  },
+  {
+    "chapter": 21,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat dugaan dengan と思います:",
+      "translation_id": "Saya kira besok akan turun hujan."
+    },
+    "options_json": [
+      "あした",
+      "{雨|あめ}が{降|ふ}る",
+      "と",
+      "{思|おも}います"
+    ],
+    "answer_json": [
+      "あした {雨|あめ}が{降|ふ}る と {思|おも}います"
+    ],
+    "explanation": "Bentuk biasa (雨が降る) + と + 思います."
+  },
+  {
+    "chapter": 21,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat kutipan tidak langsung:",
+      "translation_id": "Saudari Rina berkata bahwa besok ia libur."
+    },
+    "options_json": [
+      "リナさんは",
+      "あした{休|やす}む",
+      "と",
+      "{言|い}いました"
+    ],
+    "answer_json": [
+      "リナさんは あした{休|やす}む と {言|い}いました"
+    ],
+    "explanation": "Ucapan asli 'あした休みます' diubah menjadi bentuk biasa 'あした休む' sebelum と言いました."
+  },
+  {
+    "chapter": 21,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat pendapat pribadi:",
+      "translation_id": "Saya rasa kereta Jepang praktis."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{日本|にほん}の{電車|でんしゃ}は",
+      "{便利|べんり}だと",
+      "{思|おも}います"
+    ],
+    "answer_json": [
+      "{私|わたし}は {日本|にほん}の{電車|でんしゃ}は {便利|べんり}だと {思|おも}います"
+    ],
+    "explanation": "Kata sifat-na memakai だ sebelum と: 便利だと思います."
+  },
+  {
+    "chapter": 21,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah kalimat yang BENAR secara tata bahasa untuk 'Saya rasa Pak Tanaka adalah guru'?"
+    },
+    "options_json": [
+      "たなかさんは せんせいだと おもいます。",
+      "たなかさんは せんせいと おもいます。",
+      "たなかさんは せんせいですと おもいます。",
+      "たなかさんは せんせいなと おもいます。"
+    ],
+    "answer_json": [
+      "たなかさんは せんせいだと おもいます。"
+    ],
+    "explanation": "Kata benda positif wajib memakai だ sebelum と思います."
+  },
+  {
+    "chapter": 21,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana bentuk konfirmasi yang benar dengan でしょう untuk kata sifat-na 'しずか'?"
+    },
+    "options_json": [
+      "しずかでしょう？",
+      "しずかだでしょう？",
+      "しずかなでしょう？",
+      "しずかですでしょう？"
+    ],
+    "answer_json": [
+      "しずかでしょう？"
+    ],
+    "explanation": "Sebelum でしょう, huruf だ pada kata sifat-na dan kata benda dihilangkan."
+  },
+  {
+    "chapter": 21,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Untuk menanyakan pendapat seseorang ('Bagaimana pendapatmu tentang...'), pola yang tepat adalah..."
+    },
+    "options_json": [
+      "～について どう おもいますか。",
+      "～について なにを おもいますか。",
+      "～について どこを おもいますか。",
+      "～について いつ おもいますか。"
+    ],
+    "answer_json": [
+      "～について どう おもいますか。"
+    ],
+    "explanation": "どう 思いますか digunakan untuk meminta pendapat."
+  },
+  {
+    "chapter": 21,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Arti dari kalimat 'にほんは ぶっかが たかいと おもいます' adalah..."
+    },
+    "options_json": [
+      "Menurut saya harga barang di Jepang mahal.",
+      "Menurut saya harga barang di Jepang murah.",
+      "Dia berkata bahwa Jepang sangat luas.",
+      "Saya ingin membeli barang di Jepang."
+    ],
+    "answer_json": [
+      "Menurut saya harga barang di Jepang mahal."
+    ],
+    "explanation": "物価 (ぶっか) = harga barang; 高い (たかい) = mahal."
+  },
+  {
+    "chapter": 22,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "これは {私|わたし} ＿ {作|つく}った ケーキです。",
+      "translation_id": "Ini adalah kue yang saya buat."
+    },
+    "options_json": [
+      "が",
+      "は",
+      "を",
+      "に"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Di dalam anak kalimat penjelas kata benda, subjek WAJIB ditandai partikel が (bukan は)."
+  },
+  {
+    "chapter": 22,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし} ＿ {住|す}んでいる {町|まち}は とても{静|しず}かです。",
+      "translation_id": "Kota tempat saya tinggal sangat tenang."
+    },
+    "options_json": [
+      "が",
+      "は",
+      "を",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Subjek di dalam klausa modifikasi 私が住んでいる町 menggunakan partikel が."
+  },
+  {
+    "chapter": 22,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{朝|あさ}ごはんを{食|た}べる {時間|じかん} ＿ ありません。",
+      "translation_id": "Tidak ada waktu untuk sarapan."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "時間がありません menggunakan partikel subjek が."
+  },
+  {
+    "chapter": 22,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "あそこで {新聞|しんぶん} ＿ {読|よ}んでいる {人|ひと}は {田中|たなか}さんです。",
+      "translation_id": "Orang yang sedang membaca koran di sana adalah Pak Tanaka."
+    },
+    "options_json": [
+      "を",
+      "が",
+      "に",
+      "へ"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "Di dalam klausa penjelas, objek langsung 新聞 tetap memakai を."
+  },
+  {
+    "chapter": 22,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{作|つく}りました",
+      "wordGroup": "Modifikasi Kata Benda",
+      "targetForm": "Bentuk Biasa sebelum ケーキ",
+      "hint_id": "yang telah dibuat"
+    },
+    "options_json": null,
+    "answer_json": [
+      "つくった",
+      "作った"
+    ],
+    "explanation": "Anak kalimat penjelas kata benda harus berbentuk biasa: 作りました → 作った."
+  },
+  {
+    "chapter": 22,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{住|す}んでいます",
+      "wordGroup": "Modifikasi Kata Benda",
+      "targetForm": "Bentuk Biasa sebelum 町",
+      "hint_id": "yang ditinggali"
+    },
+    "options_json": null,
+    "answer_json": [
+      "すんでいる",
+      "住んでいる"
+    ],
+    "explanation": "住んでいます → 住んでいる sebelum kata benda 町."
+  },
+  {
+    "chapter": 22,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{買|か}いました",
+      "wordGroup": "Modifikasi Kata Benda",
+      "targetForm": "Bentuk Biasa sebelum 本",
+      "hint_id": "yang telah dibeli"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かった",
+      "買った"
+    ],
+    "explanation": "買いました → 買った (昨日買った本 = buku yang dibeli kemarin)."
+  },
+  {
+    "chapter": 22,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{食|た}べます",
+      "wordGroup": "Sebelum 時間",
+      "targetForm": "Bentuk Kamus sebelum 時間",
+      "hint_id": "(waktu) untuk makan"
+    },
+    "options_json": null,
+    "answer_json": [
+      "たべる",
+      "食べる"
+    ],
+    "explanation": "食べる時間 berarti 'waktu untuk makan'."
+  },
+  {
+    "chapter": 22,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat modifikasi kata benda:",
+      "translation_id": "Ini adalah kue yang saya buat."
+    },
+    "options_json": [
+      "これは",
+      "{私|わたし}が",
+      "{作|つく}った",
+      "ケーキです"
+    ],
+    "answer_json": [
+      "これは {私|わたし}が {作|つく}った ケーキです"
+    ],
+    "explanation": "Klausa penjelas (私が作った) diletakkan langsung di depan kata benda ケーキ."
+  },
+  {
+    "chapter": 22,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat pengenalan orang:",
+      "translation_id": "Orang yang memakai kacamata adalah Bu Yamada."
+    },
+    "options_json": [
+      "{眼鏡|めがね}をかけている",
+      "{人|ひと}は",
+      "{山田|やまだ}{先生|せんせい}です"
+    ],
+    "answer_json": [
+      "{眼鏡|めがね}をかけている {人|ひと}は {山田|やまだ}{先生|せんせい}です"
+    ],
+    "explanation": "Anak kalimat 眼鏡をかけている menerangkan 人 di belakangnya."
+  },
+  {
+    "chapter": 22,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat dengan kata benda 時間:",
+      "translation_id": "Saya tidak punya waktu untuk sarapan."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{朝|あさ}ごはんを{食|た}べる",
+      "{時間|じかん}が",
+      "ありません"
+    ],
+    "answer_json": [
+      "{私|わたし}は {朝|あさ}ごはんを{食|た}べる {時間|じかん}が ありません"
+    ],
+    "explanation": "朝ごはんを食べる menerangkan 時間 di belakangnya."
+  },
+  {
+    "chapter": 22,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana mengatakan 'rumah yang luas dan berhalaman' dalam bahasa Jepang?"
+    },
+    "options_json": [
+      "にわが ある ひろい うち",
+      "うち にわが ある ひろい",
+      "にわは あります ひろい うち",
+      "ひろい うち にわが ある"
+    ],
+    "answer_json": [
+      "にわが ある ひろい うち"
+    ],
+    "explanation": "Semua penjelas (bentuk biasa dengan subjek が) selalu berada di DEPAN kata benda うち."
+  },
+  {
+    "chapter": 22,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Mengapa kalimat 'これは わたしは つくった ケーキです' SALAH secara tata bahasa?"
+    },
+    "options_json": [
+      "Subjek di dalam anak kalimat penjelas harus memakai が (わたしが), bukan は",
+      "ケーキ tidak boleh didahului kata kerja",
+      "つくった seharusnya berbentuk つくります",
+      "これは seharusnya diganti これの"
+    ],
+    "answer_json": [
+      "Subjek di dalam anak kalimat penjelas harus memakai が (わたしが), bukan は"
+    ],
+    "explanation": "Dalam klausa relatif/modifikasi kata benda, subjek anak kalimat selalu memakai が."
+  },
+  {
+    "chapter": 22,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata kerja yang tepat untuk 'memakai sepatu' dan 'memakai kacamata' secara berturut-turut adalah..."
+    },
+    "options_json": [
+      "はきます dan かけます",
+      "きます dan はきます",
+      "かぶります dan きます",
+      "かけます dan かぶります"
+    ],
+    "answer_json": [
+      "はきます dan かけます"
+    ],
+    "explanation": "Sepatu/celana memakai はきます, kacamata memakai かけます, topi memakai かぶります, baju memakai きます."
+  },
+  {
+    "chapter": 22,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Arti dari 'きょう ともだちと あう やくそくが あります' adalah..."
+    },
+    "options_json": [
+      "Hari ini saya ada janji bertemu dengan teman.",
+      "Kemarin saya sudah bertemu dengan teman.",
+      "Saya tidak punya waktu untuk bertemu teman.",
+      "Teman saya punya janji hari ini."
+    ],
+    "answer_json": [
+      "Hari ini saya ada janji bertemu dengan teman."
+    ],
+    "explanation": "約束 (やくそく) berarti 'janji'."
+  },
+  {
+    "chapter": 23,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "このボタンを{押|お}す ＿ 、{切符|きっぷ}が{出|で}ます。",
+      "translation_id": "Kalau menekan tombol ini, tiket akan keluar."
+    },
+    "options_json": [
+      "と",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "と"
+    ],
+    "explanation": "KV-kamus と menyatakan hasil otomatis/mekanis yang pasti terjadi."
+  },
+  {
+    "chapter": 23,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{子|こ}ども ＿ とき、よく {川|かわ}で{泳|およ}ぎました。",
+      "translation_id": "Ketika masih kecil, saya sering berenang di sungai."
+    },
+    "options_json": [
+      "の",
+      "な",
+      "に",
+      "を"
+    ],
+    "answer_json": [
+      "の"
+    ],
+    "explanation": "Kata benda (子ども) dihubungkan dengan とき memakai partikel の."
+  },
+  {
+    "chapter": 23,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{暇|ひま} ＿ とき、{音楽|おんがく}を{聞|き}きます。",
+      "translation_id": "Ketika senggang, saya mendengarkan musik."
+    },
+    "options_json": [
+      "な",
+      "の",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "な"
+    ],
+    "explanation": "Kata sifat-na (暇) memakai な di depan とき."
+  },
+  {
+    "chapter": 23,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{橋|はし} ＿ {渡|わた}ると、{銀行|ぎんこう}があります。",
+      "translation_id": "Kalau menyeberangi jembatan, ada bank."
+    },
+    "options_json": [
+      "を",
+      "に",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "を"
+    ],
+    "explanation": "Menyeberangi jalan/jembatan (渡ります) dan berjalan melewati taman memakai partikel を."
+  },
+  {
+    "chapter": 23,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{押|お}します",
+      "wordGroup": "Sebelum と (Otomatis)",
+      "targetForm": "Bentuk Kamus sebelum と",
+      "hint_id": "menekan (tombol)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "おす",
+      "押す"
+    ],
+    "explanation": "押します → 押す (おすと = kalau menekan)."
+  },
+  {
+    "chapter": 23,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{曲|ま}がります",
+      "wordGroup": "Sebelum と (Arah Jalan)",
+      "targetForm": "Bentuk Kamus sebelum と",
+      "hint_id": "berbelok"
+    },
+    "options_json": null,
+    "answer_json": [
+      "まがる",
+      "曲がる"
+    ],
+    "explanation": "曲がります → 曲がる (右へ曲がると = kalau belok kanan)."
+  },
+  {
+    "chapter": 23,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{借|か}ります",
+      "wordGroup": "Grup II (Sebelum とき)",
+      "targetForm": "Bentuk Kamus sebelum とき",
+      "hint_id": "meminjam"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かりる",
+      "借りる"
+    ],
+    "explanation": "借ります adalah Grup II → 借りる."
+  },
+  {
+    "chapter": 23,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{帰|かえ}ります",
+      "wordGroup": "Grup I (Sesudah tiba)",
+      "targetForm": "Bentuk た sebelum とき",
+      "hint_id": "setelah pulang/tiba di rumah"
+    },
+    "options_json": null,
+    "answer_json": [
+      "かえった",
+      "帰った"
+    ],
+    "explanation": "帰ったとき berarti 'sesampainya di rumah'."
+  },
+  {
+    "chapter": 23,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat konsekuensi otomatis dengan と:",
+      "translation_id": "Kalau menekan tombol ini, tiket akan keluar."
+    },
+    "options_json": [
+      "このボタンを",
+      "{押|お}すと、",
+      "{切符|きっぷ}が",
+      "{出|で}ます"
+    ],
+    "answer_json": [
+      "このボタンを {押|お}すと、 {切符|きっぷ}が {出|で}ます"
+    ],
+    "explanation": "Aksi pemicu (押すと) diikuti hasil otomatis (切符が出ます)."
+  },
+  {
+    "chapter": 23,
+    "topic": "other",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat keterangan waktu とき:",
+      "translation_id": "Ketika meminjam buku di perpustakaan, perlu kartu."
+    },
+    "options_json": [
+      "{図書館|としょかん}で",
+      "{本|ほん}を{借|か}りるとき、",
+      "カードが",
+      "いります"
+    ],
+    "answer_json": [
+      "{図書館|としょかん}で {本|ほん}を{借|か}りるとき、 カードが いります"
+    ],
+    "explanation": "Klausa ～とき diletakkan di depan kalimat utama."
+  },
+  {
+    "chapter": 23,
+    "topic": "particle",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun petunjuk arah jalan:",
+      "translation_id": "Kalau belok ke kanan, ada kantor pos."
+    },
+    "options_json": [
+      "{右|みぎ}へ",
+      "{曲|ま}がると、",
+      "{郵便局|ゆうびんきょく}が",
+      "あります"
+    ],
+    "answer_json": [
+      "{右|みぎ}へ {曲|ま}がると、 {郵便局|ゆうびんきょく}が あります"
+    ],
+    "explanation": "右へ曲がると digunakan untuk memberi petunjuk arah."
+  },
+  {
+    "chapter": 23,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Apa perbedaan '日本へ 行くとき かばんを買いました' vs '日本へ 行ったとき カメラを買いました'?"
+    },
+    "options_json": [
+      "行くとき = membeli sebelum berangkat ke Jepang; 行ったとき = membeli sesampainya di Jepang",
+      "行くとき = sesampainya di Jepang; 行ったとき = sebelum berangkat",
+      "Keduanya memiliki waktu pembelian yang sama",
+      "行くとき hanya dipakai untuk masa depan"
+    ],
+    "answer_json": [
+      "行くとき = membeli sebelum berangkat ke Jepang; 行ったとき = membeli sesampainya di Jepang"
+    ],
+    "explanation": "Bentuk kamus + とき menandai sebelum aksi selesai; bentuk た + とき menandai sesudah aksi selesai."
+  },
+  {
+    "chapter": 23,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat mana yang TIDAK BOLEH memakai pola '～と'?"
+    },
+    "options_json": [
+      "じかんが あると、いっしょに いきましょう。(ajakan)",
+      "はるに なると、さくらが さきます。(alam)",
+      "おすと、おつりが でます。(mesin)",
+      "まっすぐ いくと、えきが あります。(arah)"
+    ],
+    "answer_json": [
+      "じかんが あると、いっしょに いきましょう。(ajakan)"
+    ],
+    "explanation": "Klausa belakang ～と tidak boleh berupa ajakan, keinginan, atau perintah (gunakan ～たら untuk itu)."
+  },
+  {
+    "chapter": 23,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Arti dari 'おとが ちいさいです' adalah..."
+    },
+    "options_json": [
+      "Suaranya kecil/pelan.",
+      "Suaranya besar/keras.",
+      "Harganya murah.",
+      "Jaraknya dekat."
+    ],
+    "answer_json": [
+      "Suaranya kecil/pelan."
+    ],
+    "explanation": "音 (おと) = suara; 小さい = kecil/pelan."
+  },
+  {
+    "chapter": 23,
+    "topic": "particle",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bagaimana mengatakan 'Berjalan menyusuri taman'?"
+    },
+    "options_json": [
+      "こうえんを あるきます",
+      "こうえんに あるきます",
+      "こうえんへ あるきます",
+      "こうえんのと あるきます"
+    ],
+    "answer_json": [
+      "こうえんを あるきます"
+    ],
+    "explanation": "Ruang yang dilalui saat berjalan/berlari/melintas menggunakan partikel を."
+  },
+  {
+    "chapter": 24,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "リナさんは {私|わたし} ＿ お{土産|みやげ}をくれました。",
+      "translation_id": "Saudari Rina memberi saya oleh-oleh."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Penerima (私) pada pola くれます ditandai dengan partikel に."
+  },
+  {
+    "chapter": 24,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は {山田|やまだ}{先生|せんせい} ＿ {作文|さくぶん}を{直|なお}してもらいました。",
+      "translation_id": "Saya dibantu mengoreksi karangan oleh Bu Yamada."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "へ",
+      "で"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Pelaku yang membantu pada pola ～てもらいます ditandai partikel に."
+  },
+  {
+    "chapter": 24,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{友|とも}だち ＿ {駅|えき}まで {送|おく}ってくれました。",
+      "translation_id": "Teman saya berbaik hati mengantar saya ke stasiun."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "Pelaku kebaikan hati pada pola ～てくれます menjadi subjek kalimat (は atau が)."
+  },
+  {
+    "chapter": 24,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{私|わたし}は ディマスさん ＿ {漢字|かんじ}を{教|おし}えてあげました。",
+      "translation_id": "Saya membantu mengajarkan kanji kepada Dimas."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "で",
+      "へ"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "Pihak yang dibantu pada pola ～てあげます ditandai oleh に."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "くれます",
+      "wordGroup": "Grup II",
+      "targetForm": "Bentuk Lampau Sopan (～ました)",
+      "hint_id": "telah memberi (kepada saya)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "くれました"
+    ],
+    "explanation": "くれます → くれました."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{教|おし}えます",
+      "wordGroup": "Bantuan untuk Orang Lain",
+      "targetForm": "Pola ～てあげました",
+      "hint_id": "membantu mengajarkan"
+    },
+    "options_json": null,
+    "answer_json": [
+      "おしえてあげました",
+      "教えてあげました"
+    ],
+    "explanation": "おしえて + あげました = おしえてあげました."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{直|なお}します",
+      "wordGroup": "Menerima Bantuan",
+      "targetForm": "Pola ～てもらいました",
+      "hint_id": "dibantu mengoreksi"
+    },
+    "options_json": null,
+    "answer_json": [
+      "なおしてもらいました",
+      "直してもらいました"
+    ],
+    "explanation": "なおして + もらいました = なおしてもらいました."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{送|おく}ります",
+      "wordGroup": "Orang Lain Membantu Saya",
+      "targetForm": "Pola ～てくれました",
+      "hint_id": "berbaik hati mengantar/mengirimkan untuk saya"
+    },
+    "options_json": null,
+    "answer_json": [
+      "おくってくれました",
+      "送ってくれました"
+    ],
+    "explanation": "おくって + くれました = おくってくれました."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat くれます:",
+      "translation_id": "Saudari Rina memberikan oleh-oleh kepada saya."
+    },
+    "options_json": [
+      "リナさんは",
+      "{私|わたし}に",
+      "お{土産|みやげ}を",
+      "くれました"
+    ],
+    "answer_json": [
+      "リナさんは {私|わたし}に お{土産|みやげ}を くれました"
+    ],
+    "explanation": "Pemberi (リナさんは) + Penerima (私に) + Benda + くれました."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat menerima bantuan (～てもらいました):",
+      "translation_id": "Saya dibantu mengoreksi karangan oleh Bu Yamada."
+    },
+    "options_json": [
+      "{私|わたし}は",
+      "{山田|やまだ}{先生|せんせい}に",
+      "{作文|さくぶん}を",
+      "{直|なお}してもらいました"
+    ],
+    "answer_json": [
+      "{私|わたし}は {山田|やまだ}{先生|せんせい}に {作文|さくぶん}を {直|なお}してもらいました"
+    ],
+    "explanation": "Subjek (私は) + Penolong (山田先生に) + Objek + 直してもらいました."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat orang lain membantu saya (～てくれました):",
+      "translation_id": "Teman saya mengantar saya sampai ke stasiun."
+    },
+    "options_json": [
+      "{友|とも}だちが",
+      "{駅|えき}まで",
+      "{送|おく}って",
+      "くれました"
+    ],
+    "answer_json": [
+      "{友|とも}だちが {駅|えき}まで {送|おく}って くれました"
+    ],
+    "explanation": "Teman (subjek) membantu saya, jadi memakai ～てくれました."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Mengapa kalimat 'リナさんは わたしに はなを あげました' TIDAK alami?"
+    },
+    "options_json": [
+      "Ketika penerima adalah 'saya', harus menggunakan くれました (bukan あげました)",
+      "Bunga tidak bisa diberikan kepada orang lain",
+      "リナさんは seharusnya memakai partikel を",
+      "あげました hanya dipakai untuk masa depan"
+    ],
+    "answer_json": [
+      "Ketika penerima adalah 'saya', harus menggunakan くれました (bukan あげました)"
+    ],
+    "explanation": "Pemberian yang menuju ke arah pembicara (saya/keluarga saya) selalu memakai くれます."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Manakah kalimat yang tepat untuk 'Ibu mengirimkan sweter untuk saya'?"
+    },
+    "options_json": [
+      "ははが セーターを おくってくれました。",
+      "ははが セーターを おくってあげました。",
+      "ははが セーターを おくってもらいました。",
+      "わたしは ははに セーターを おくってくれました。"
+    ],
+    "answer_json": [
+      "ははが セーターを おくってくれました。"
+    ],
+    "explanation": "Ibu (subjek) melakukan kebaikan untuk saya → おくってくれました."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kalimat 'わたしは ともだちに ひっこしを てつだってもらいました' artinya..."
+    },
+    "options_json": [
+      "Saya dibantu pindahan oleh teman saya.",
+      "Saya membantu pindahan teman saya.",
+      "Teman saya meminta saya pindah rumah.",
+      "Saya pindah rumah seorang diri."
+    ],
+    "answer_json": [
+      "Saya dibantu pindahan oleh teman saya."
+    ],
+    "explanation": "手伝ってもらいました = menerima bantuan berupa pertolongan."
+  },
+  {
+    "chapter": 24,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Jika ingin menawarkan bantuan secara sopan kepada atasan/orang lebih tua, ungkapan yang lebih halus daripada ～てあげます adalah..."
+    },
+    "options_json": [
+      "～ましょうか",
+      "～てくれますか",
+      "～てはいけません",
+      "～なければなりません"
+    ],
+    "answer_json": [
+      "～ましょうか"
+    ],
+    "explanation": "～てあげます bisa terasa merendahkan jika ditujukan langsung kepada atasan; gunakan ～ましょうか."
+  },
+  {
+    "chapter": 25,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{時間|じかん} ＿ あったら、{京都|きょうと}へ{行|い}きたいです。",
+      "translation_id": "Kalau ada waktu, saya ingin pergi ke Kyoto."
+    },
+    "options_json": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer_json": [
+      "が"
+    ],
+    "explanation": "時間があります berubah menjadi pengandaian 時間があったら dengan subjek が."
+  },
+  {
+    "chapter": 25,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{駅|えき} ＿ {着|つ}いたら、{電話|でんわ}をかけてください。",
+      "translation_id": "Setelah tiba di stasiun nanti, tolong telepon saya."
+    },
+    "options_json": [
+      "に",
+      "を",
+      "で",
+      "と"
+    ],
+    "answer_json": [
+      "に"
+    ],
+    "explanation": "着きます (tiba) menandai tempat kedatangan dengan partikel に."
+  },
+  {
+    "chapter": 25,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{雨|あめ}が {降|ふ}って ＿ 、{散歩|さんぽ}に{行|い}きます。",
+      "translation_id": "Meskipun hujan turun, saya tetap pergi jalan-jalan."
+    },
+    "options_json": [
+      "も",
+      "は",
+      "が",
+      "と"
+    ],
+    "answer_json": [
+      "も"
+    ],
+    "explanation": "KV-ても berarti 'meskipun / walaupun'."
+  },
+  {
+    "chapter": 25,
+    "topic": "particle",
+    "type": "particle",
+    "prompt_json": {
+      "sentence": "{日曜日|にちようび} ＿ 、この{店|みせ}は{開|あ}いています。",
+      "translation_id": "Meskipun hari Minggu, toko ini tetap buka."
+    },
+    "options_json": [
+      "でも",
+      "ても",
+      "なら",
+      "から"
+    ],
+    "answer_json": [
+      "でも"
+    ],
+    "explanation": "Kata benda (日曜日) memakai でも untuk menyatakan 'meskipun'."
+  },
+  {
+    "chapter": 25,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{着|つ}きます",
+      "wordGroup": "Grup I (Pengandaian)",
+      "targetForm": "Bentuk Pengandaian (～たら)",
+      "hint_id": "kalau / setelah tiba"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ついたら",
+      "着いたら"
+    ],
+    "explanation": "Bentuk た (ついた) + ら = ついたら."
+  },
+  {
+    "chapter": 25,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{安|やす}い",
+      "wordGroup": "Kata Sifat-i (Pengandaian)",
+      "targetForm": "Bentuk Pengandaian (～かったら)",
+      "hint_id": "kalau murah"
+    },
+    "options_json": null,
+    "answer_json": [
+      "やすかったら",
+      "安かったら"
+    ],
+    "explanation": "Lampau biasa (やすかった) + ら = やすかったら."
+  },
+  {
+    "chapter": 25,
+    "topic": "other",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{雨|あめ}",
+      "wordGroup": "Kata Benda (Pengandaian)",
+      "targetForm": "Bentuk Pengandaian (～だったら)",
+      "hint_id": "kalau hujan"
+    },
+    "options_json": null,
+    "answer_json": [
+      "あめだったら",
+      "雨だったら"
+    ],
+    "explanation": "Lampau biasa kata benda (あめだった) + ら = あめだったら."
+  },
+  {
+    "chapter": 25,
+    "topic": "adjective",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{高|たか}い",
+      "wordGroup": "Kata Sifat-i (Konsesif)",
+      "targetForm": "Bentuk Meskipun (～くても)",
+      "hint_id": "meskipun mahal"
+    },
+    "options_json": null,
+    "answer_json": [
+      "たかくても",
+      "高くても"
+    ],
+    "explanation": "Buang い lalu tambahkan くても: たかくても."
+  },
+  {
+    "chapter": 25,
+    "topic": "verb",
+    "type": "conjugation",
+    "prompt_json": {
+      "baseWord": "{降|ふ}ります",
+      "wordGroup": "Grup I (Konsesif)",
+      "targetForm": "Bentuk Meskipun (～ても)",
+      "hint_id": "meskipun turun (hujan)"
+    },
+    "options_json": null,
+    "answer_json": [
+      "ふっても",
+      "降っても"
+    ],
+    "explanation": "Bentuk て (ふって) + も = ふっても."
+  },
+  {
+    "chapter": 25,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat pengandaian ～たら:",
+      "translation_id": "Kalau ada waktu, saya ingin pergi ke Kyoto."
+    },
+    "options_json": [
+      "{時間|じかん}が",
+      "あったら、",
+      "{京都|きょうと}へ",
+      "{行|い}きたいです"
+    ],
+    "answer_json": [
+      "{時間|じかん}が あったら、 {京都|きょうと}へ {行|い}きたいです"
+    ],
+    "explanation": "Klausa syarat (時間があったら) mendahului keinginan (京都へ行きたいです)."
+  },
+  {
+    "chapter": 25,
+    "topic": "verb",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat 'setelah nanti' dengan ～たら:",
+      "translation_id": "Setelah tiba di stasiun, tolong telepon saya."
+    },
+    "options_json": [
+      "{駅|えき}に",
+      "{着|つ}いたら、",
+      "{電話|でんわ}を",
+      "かけてください"
+    ],
+    "answer_json": [
+      "{駅|えき}に {着|つ}いたら、 {電話|でんわ}を かけてください"
+    ],
+    "explanation": "～たら dapat diikuti kalimat permintaan (～てください)."
+  },
+  {
+    "chapter": 25,
+    "topic": "adjective",
+    "type": "reorder",
+    "prompt_json": {
+      "instruction_id": "Susun kalimat konsesif 'meskipun':",
+      "translation_id": "Meskipun harganya mahal, saya ingin membeli kamus ini."
+    },
+    "options_json": [
+      "{値段|ねだん}が",
+      "{高|たか}くても、",
+      "この{辞書|じしょ}を",
+      "{買|か}いたいです"
+    ],
+    "answer_json": [
+      "{値段|ねだん}が {高|たか}くても、 この{辞書|じしょ}を {買|か}いたいです"
+    ],
+    "explanation": "高くても menyatakan kondisi yang tidak menghalangi keinginan membeli."
+  },
+  {
+    "chapter": 25,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata keterangan yang sering mengawali kalimat pengandaian ～たら ('Seandainya...') adalah..."
+    },
+    "options_json": [
+      "もし",
+      "いくら",
+      "ぜんぜん",
+      "だいたい"
+    ],
+    "answer_json": [
+      "もし"
+    ],
+    "explanation": "もし (seandainya/jika) sering dipasangkan dengan ～たら."
+  },
+  {
+    "chapter": 25,
+    "topic": "other",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Kata yang sering mengawali kalimat '～ても' ('Betapapun...') adalah..."
+    },
+    "options_json": [
+      "いくら",
+      "もし",
+      "まだ",
+      "もう"
+    ],
+    "answer_json": [
+      "いくら"
+    ],
+    "explanation": "いくら + ～ても berarti 'betapapun...' (mis. いくら高くても = betapapun mahalnya)."
+  },
+  {
+    "chapter": 25,
+    "topic": "verb",
+    "type": "mcq",
+    "prompt_json": {
+      "question": "Bentuk pengandaian negatif dari 'きます' (datang - 'kalau tidak datang') adalah..."
+    },
+    "options_json": [
+      "こなかったら",
+      "きなかったら",
+      "こないたら",
+      "きませんでしたら"
+    ],
+    "answer_json": [
+      "こなかったら"
+    ],
+    "explanation": "Bentuk lampau negatif biasa dari 来ます adalah 来なかった → 来なかったら."
+  }
+]

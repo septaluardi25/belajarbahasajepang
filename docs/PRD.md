@@ -2,7 +2,7 @@
 
 | Item | Nilai |
 |---|---|
-| Versi | 0.3 |
+| Versi | 0.4 |
 | Tanggal | 23 November 2026 |
 | Status | Disetujui sebagai acuan perencanaan |
 | Pembaca | Junior programmer & model AI pelaksana |
@@ -50,12 +50,12 @@ Samido adalah web untuk orang Indonesia yang ingin belajar bahasa Jepang dari no
 | Akurasi rata-rata tes kana level 1 setelah 7 hari | ≥ 80% |
 | Pengguna baru yang menyelesaikan ≥ 1 tes dalam 7 hari | ≥ 50% |
 | Review SRS dijawab "Ingat" atau "Mudah" | ≥ 75% |
-| Waktu muat halaman materi di HP (LCP) | < 2,5 detik |
+| Waktu muat halaman materi di browser web mobile/desktop (LCP) | < 2,5 detik |
 
 ## 3. Pengguna
 | Persona | Kebutuhan |
 |---|---|
-| **Pemula total** (mahasiswa, penggemar anime) | Urutan belajar jelas, tes singkat yang bisa dikerjakan di HP |
+| **Pemula total** (mahasiswa, penggemar anime) | Urutan belajar jelas, tes singkat yang nyaman dibuka di browser web (desktop maupun HP) |
 | **Calon pekerja/magang ke Jepang** | Materi sesuai bab Minna no Nihongo, penjelasan bahasa Indonesia, banyak latihan soal |
 | **Otodidak** (sudah bisa kana) | Latihan partikel, hafalan kanji terjadwal |
 
@@ -63,23 +63,26 @@ Samido adalah web untuk orang Indonesia yang ingin belajar bahasa Jepang dari no
 **Termasuk (MVP)**
 - Akun: daftar, masuk, keluar.
 - Fitur 1–5, dashboard progres, dan riwayat skor.
-- UI bahasa Indonesia, responsif dari lebar 360px (HP) sampai desktop.
+- **Murni Aplikasi Website Responsif**: UI bahasa Indonesia, mendukung tampilan **website desktop (`1280px+`)** dan **website tampilan mobile di browser HP (`360px+`)**.
 - Hosting: **Vercel** (frontend + backend) dan **Railway** (database MySQL).
 
 **Tidak termasuk (MVP)**
+- **Aplikasi Native Mobile (Android/iOS/React Native/Flutter)**: Tidak membuat aplikasi native mobile atau APK/IPA; proyek ini murni hanya **Website**.
 - Admin panel (konten diisi lewat file seed).
 - Level N4 ke atas, pengenalan tulisan tangan, fitur sosial/leaderboard, pembayaran.
-- Aplikasi mobile native, mode offline, dark mode.
+- Mode offline, dark mode.
 - Login Google dan reset password lewat email (backlog berikutnya).
 
 ## 5. Fitur (gambaran besar)
 Detail skema database ada di [DATABASE_DESIGN.md](./DATABASE_DESIGN.md), kontrak endpoint ada di [API_DOCUMENTATION.md](./API_DOCUMENTATION.md), dan rincian task beserta acceptance criteria ada di [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md).
 
-### 5.0 Akun
-- Daftar dengan nama, email, dan password; masuk; keluar.
+### 5.0 Akun & Peran Pengguna (*Student* & *1 Akun Admin*)
+- Daftar dengan nama tampilan, **username** (`a-z`, `0-9`, `_`, 3–30 karakter), dan password (minimal 8 karakter); masuk; keluar.
+- Setiap pengguna yang mendaftar lewat halaman publik otomatis memiliki peran **`student`**.
+- **Penyediaan 1 Akun Admin (`admin`):** Sistem menyediakan **1 akun Admin** yang dibuat otomatis secara idempoten melalui script seeding (`db:seed`) menggunakan variabel environment (`ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_DISPLAY_NAME` di `.env` lokal/server) — **kredensial admin dilarang di-hardcode di kode atau file SQL/JSON**.
 - **Tamu** boleh membaca semua materi (Fitur 1, 3, 5).
 - **Wajib login** untuk tes, menyimpan progres, hafalan SRS, dan dashboard.
-- **Diterima jika:** pengguna tetap login setelah halaman di-refresh, dan percobaan login berulang yang mencurigakan dibatasi.
+- **Diterima jika:** pengguna tetap login setelah halaman di-refresh, percobaan login berulang yang mencurigakan dibatasi, dan 1 akun Admin dapat login dengan `role: "admin"` tanpa ada password admin yang tertulis di repository.
 
 ### 5.1 Fitur 1: Belajar Hiragana & Katakana
 - Tabel huruf dasar (gojūon) dengan tab Hiragana/Katakana.
@@ -121,7 +124,7 @@ Detail skema database ada di [DATABASE_DESIGN.md](./DATABASE_DESIGN.md), kontrak
 - 4 tipe soal: **pilih partikel**, **ubah bentuk kata** (ketik romaji yang otomatis berubah jadi hiragana), **susun kalimat** (ketuk potongan kata), dan **pilihan ganda**.
 - Setiap soal punya penjelasan setelah dijawab.
 - Hasil: skor total, skor per topik, dan rekomendasi bab yang perlu diulang.
-- **Diterima jika:** keempat tipe soal berjalan di HP & desktop, dan minimal ada 15 soal per bab.
+- **Diterima jika:** keempat tipe soal berjalan lancar di website (tampilan desktop maupun tampilan browser mobile), dan minimal ada 15 soal per bab.
 
 ### 5.5 Fitur 5: Kosakata & Kanji Dasar
 - Kosakata per bab (kana, kanji, romaji, arti, suara).
@@ -177,14 +180,13 @@ samido/
 ```
 *(Rincian pohon direktori sampai level file dan aturan batas impor antar-folder ada di [DEVELOPMENT_PLAN.md §3.1](./DEVELOPMENT_PLAN.md)).*
 
-### 7.2 Prinsip Deployment
-- **Satu project Vercel** berisi frontend dan backend. Semua request `/api/*` diteruskan ke Express. Karena domainnya sama, cookie login aman dan tidak perlu pengaturan CORS di production.
-- **Railway** hanya untuk database MySQL. Region Railway dan region Vercel Function harus berdekatan (keduanya Singapura).
-- Karena backend berjalan sebagai serverless:
-  - Koneksi database dibuat kecil dan dipakai ulang.
-  - Pembatas login (rate limit) disimpan di database, bukan di memori.
-  - Migrasi database dijalankan manual dari laptop, bukan otomatis saat server menyala.
-- Saat development lokal: Express berjalan biasa di `localhost:3000`, Vite di `localhost:5173` dengan proxy `/api`.
+### 7.2 Prinsip Pengembangan Lokal (*Localhost-First*) & Deployment Akhir
+- **Database & Server Lokal Terlebih Dahulu (`F2`–`F12`):** Seluruh pembuatan fitur, migrasi, seeding, dan pengujian dikerjakan menggunakan **MySQL 8 di `localhost:3306`**, backend Express di `http://localhost:3000`, dan frontend Vite di `http://localhost:5173` (dengan proxy `/api`).
+- **Deployment Cloud di Tahap Terakhir (`F13`):** Setup dan deployment ke **Railway** (database MySQL) serta **Vercel** (frontend statis + Express sebagai Serverless Function) dikerjakan pada **urutan paling akhir (`F13`)** setelah seluruh fitur selesai dan teruji di `localhost`.
+- **Arsitektur Production (Saat Tahap `F13`):**
+  - **Satu project Vercel** berisi frontend dan backend. Semua request `/api/*` diteruskan ke Express. Karena domainnya sama, cookie login aman dan tidak perlu pengaturan CORS di production.
+  - **Railway** hanya untuk database MySQL production. Region Railway dan region Vercel Function harus berdekatan (keduanya Singapura).
+  - Desain kode sejak awal tetap *serverless-ready*: pool koneksi database dibuat kecil (`DB_POOL_LIMIT=3`) dan dipakai ulang (singleton), pembatas login (rate limit) disimpan di tabel MySQL, dan migrasi database selalu dijalankan lewat script CLI.
 
 ## 8. Prinsip Keamanan & Kredensial
 1. **Tidak ada password, secret, atau URL database di repository.** File `.env` selalu di-ignore; yang di-commit hanya `.env.example` berisi nilai palsu.
@@ -237,6 +239,10 @@ Halaman `/atribusi` wajib ada dan ditautkan dari footer.
 | D16 | Hanya ESLint, tanpa Prettier |
 | D17 | Nama produk: **Samido** |
 | D18 | Dokumen dipecah menjadi: `PRD.md` (high level), `DESIGN.md` (panduan visual), `DATABASE_DESIGN.md` (DDL & ERD), `API_DOCUMENTATION.md` (kontrak REST API), dan `DEVELOPMENT_PLAN.md` (arsitektur, rincian task, dependency, & acceptance criteria) |
+| D19 | Pengembangan & pengujian seluruh fitur menggunakan database **MySQL di `localhost`** terlebih dahulu; setup & deployment ke **Railway dan Vercel** dikerjakan pada **tahap terakhir (`F13`)** |
+| D20 | Proyek murni berupa **Website Responsif** (tampilan website desktop & website tampilan mobile di browser); **tidak membuat aplikasi native mobile** (Android/iOS) |
+| D21 | Sistem menyediakan **1 akun Admin (`role = 'admin'`)** yang di-seed secara idempoten dari variabel environment (`ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_DISPLAY_NAME`) dengan hash bcrypt (tanpa hardcode kredensial di repo) |
+| D22 | Autentikasi (daftar & masuk) menggunakan `username` (`^[a-z0-9_]{3,30}$`, *case-insensitive* otomatis lowercase) menggantikan `email`; migrasi `008_username_auth.sql` & reset 1 akun admin lewat `db:seed` |
 
 ## 12. Glosarium
 | Istilah | Arti |
@@ -262,3 +268,5 @@ Halaman `/atribusi` wajib ada dan ditautkan dari footer.
 | 0.1 | 2026-11-23 | Draf awal |
 | 0.2 | 2026-11-23 | PRD dibuat high level; detail dipindah ke TECH_SPEC; ROADMAP diganti CHECKLIST granular; hosting Vercel + Railway; nama Samido; D12–D18 |
 | 0.3 | 2026-11-23 | Konsolidasi dokumentasi teknis menjadi `DATABASE_DESIGN.md`, `API_DOCUMENTATION.md`, dan `DEVELOPMENT_PLAN.md` (menggantikan `TECH_SPEC.md` & `CHECKLIST.md`) |
+| 0.4 | 2026-11-23 | Urutan pengerjaan diubah menjadi *localhost-first* (MySQL `localhost` di awal) dan deployment Railway + Vercel dipindahkan ke tahap terakhir (`F13`) |
+| 0.5 | 2026-11-24 | Autentikasi diubah dari `email` menjadi `username` (`^[a-z0-9_]{3,30}$`, D22) dan `ADMIN_EMAIL` diganti menjadi `ADMIN_USERNAME` |

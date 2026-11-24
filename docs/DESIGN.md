@@ -1,7 +1,8 @@
 # Design Brief Samido: "Kertas & Tinta" (untuk Google Stitch)
 
-Acuan: [PRD.md](./PRD.md) · [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md) (tahap F2). Dokumen ini akan diunggah ke Stitch sebagai dasar design system.
-Hasil desain yang disetujui disimpan di `docs/design/` sebagai acuan wajib saat coding UI (tahap F5 dan seterusnya).
+Acuan: [PRD.md](./PRD.md) · [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md) (tahap F1).
+Project Google Stitch yang terhubung: **`projects/9514591660006722864`** (*Design System Implementation*).
+Manifest lengkap **24 layar Website (12 Website Desktop + 12 Website Tampilan Mobile)** & hasil audit Anti-AI-Slop tersimpan di [docs/design/README.md](./design/README.md) dan [docs/design/stitch-manifest.json](./design/stitch-manifest.json) sebagai acuan wajib saat coding UI (tahap F4 dan seterusnya). *(Catatan: seluruh layar adalah untuk aplikasi Website responsif di browser, bukan aplikasi native mobile).*
 
 ## 1. Arah Visual
 Modern dan editorial, terinspirasi **buku latihan menulis Jepang** (*renshū-chō*) dan kertas naskah **genkō yōshi**: kertas krem hangat, tinta hitam pekat, aksen merah stempel (*hanko*). Kesannya tenang, fokus, dan "buku belajar yang dirancang dengan baik", bukan aplikasi startup generik.
@@ -67,7 +68,7 @@ Skala (px): 12 · 14 · 16 (isi) · 20 · 24 · 32 · 48 · **96–160** (karakt
 | Tombol teks/tautan | Sumi dengan garis bawah 1px Shu, bukan biru |
 | Pilihan jawaban | Baris penuh, border Hai, nomor `1–4` di kiri; terpilih → border Sumi 2px |
 | Progress tes | Batang tipis 2px di atas, Sumi di atas Hai; teks "7 / 20" |
-| Navigasi | Desktop: rail kiri berlabel teks + ikon lucide. Mobile: bar bawah 5 item (Kana · Tes · Tata Bahasa · Kanji · Saya) |
+| Navigasi | Website Desktop: rail kiri (`256px`) berlabel teks + ikon lucide. Website Tampilan Mobile (`< 768px`): bar bawah 5 item (Kana · Tes · Tata Bahasa · Kanji · Saya) |
 | Animasi | `motion`, durasi 150–250 ms, *ease-out*. Hormati `prefers-reduced-motion` |
 
 ### 7.1 Pemetaan Komponen Desain ke Struktur Folder Frontend (`apps/web/src/`)

@@ -1,0 +1,68 @@
+import type { SrsGrade } from "@samido/shared";
+
+export const SRS_GRADE_QUALITY: Record<SrsGrade, number> = {
+  again: 0,
+  hard: 3,
+  good: 4,
+  easy: 5,
+};
+
+export interface Sm2Input {
+  repetitions: number;
+  intervalDays: number;
+  easeFactor: number;
+  grade: SrsGrade;
+  now?: Date;
+}
+
+export interface Sm2Result {
+  repetitions: number;
+  intervalDays: number;
+  easeFactor: number;
+  dueAt: Date;
+}
+
+/**
+ * Menghitung jadwal review SM-2 sesuai DEVELOPMENT_PLAN.md §3.3.B:
+ * - again (q=0): repetitions=0, interval=1
+ * - hard (q=3), good (q=4), easy (q=5):
+ *   rep=0 -> interval=1; rep=1 -> interval=6; rep>=2 -> ROUND(interval * EF); rep=rep+1
+ * - EF = MAX(1.30, ROUND(EF + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)), 2))
+ */
+export function calculateSm2(input: Sm2Input): Sm2Result {
+  const q = SRS_GRADE_QUALITY[input.grade];
+  const prevRep = Math.max(0, Math.floor(input.repetitions));
+  const prevInterval = Math.max(0, Math.floor(input.intervalDays));
+  const prevEf = Number(input.easeFactor);
+
+  let repetitions: number;
+  let intervalDays: number;
+
+  if (q < 3) {
+    repetitions = 0;
+    intervalDays = 1;
+  } else {
+    if (prevRep === 0) {
+      intervalDays = 1;
+    } else if (prevRep === 1) {
+      intervalDays = 6;
+    } else {
+      intervalDays = Math.round(prevInterval * prevEf);
+    }
+    repetitions = prevRep + 1;
+  }
+
+  const efDelta = 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02);
+  const rawEf = Math.round((prevEf + efDelta) * 100) / 100;
+  const easeFactor = Math.max(1.3, rawEf);
+
+  const now = input.now ?? new Date();
+  const dueAt = new Date(now.getTime() + intervalDays * 24 * 60 * 60 * 1000);
+
+  return {
+    repetitions,
+    intervalDays,
+    easeFactor,
+    dueAt,
+  };
+}

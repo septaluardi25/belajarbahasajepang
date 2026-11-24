@@ -1,12 +1,16 @@
 import type { Request, Response } from "express";
 import { healthResponseSchema, type HealthResponse } from "@samido/shared";
+import { checkDatabaseHealth } from "../../db/pool";
 
-export function getHealth(_req: Request, res: Response): void {
+export async function getHealth(_req: Request, res: Response): Promise<void> {
+  const dbHealthy = await checkDatabaseHealth();
+
   const payload: HealthResponse = healthResponseSchema.parse({
     data: {
-      ok: true,
+      ok: dbHealthy,
+      db: dbHealthy,
     },
   });
 
-  res.status(200).json(payload);
+  res.status(dbHealthy ? 200 : 503).json(payload);
 }
