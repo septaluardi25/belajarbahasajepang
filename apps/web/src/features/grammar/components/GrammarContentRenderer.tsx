@@ -150,18 +150,39 @@ export function GrammarContentBlockRenderer({
   }
 
   if (block.type === "conjugation-table") {
+    const isAdjective = block.group.toLowerCase().includes("kata sifat");
     const entries: Array<{ label: string; jpLabel: string; value?: string }> = [
       { label: "Bentuk Kamus", jpLabel: "辞書形", value: block.forms.dictionary },
-      { label: "Sopan Positif", jpLabel: "～ます", value: block.forms.masu },
-      { label: "Sopan Negatif", jpLabel: "～ません", value: block.forms.masen },
-      { label: "Lampau Positif", jpLabel: "～ました", value: block.forms.mashita },
+      {
+        label: "Sopan Positif",
+        jpLabel: isAdjective ? "～です" : "～ます",
+        value: block.forms.masu,
+      },
+      {
+        label: "Sopan Negatif",
+        jpLabel: isAdjective ? "否定" : "～ません",
+        value: block.forms.masen,
+      },
+      {
+        label: "Lampau Positif",
+        jpLabel: isAdjective ? "過去" : "～ました",
+        value: block.forms.mashita,
+      },
       {
         label: "Lampau Negatif",
-        jpLabel: "～ませんでした",
+        jpLabel: isAdjective ? "過去否定" : "～ませんでした",
         value: block.forms.masendeshita,
       },
-      { label: "Bentuk Sambung", jpLabel: "～て", value: block.forms.te },
-      { label: "Lampau Biasa", jpLabel: "～た", value: block.forms.ta },
+      {
+        label: "Bentuk Sambung",
+        jpLabel: isAdjective ? "～くて / ～で" : "～て",
+        value: block.forms.te,
+      },
+      {
+        label: "Lampau Biasa",
+        jpLabel: isAdjective ? "普通形過去" : "～た",
+        value: block.forms.ta,
+      },
     ].filter((e) => Boolean(e.value));
 
     return (

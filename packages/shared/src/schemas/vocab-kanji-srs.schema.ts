@@ -18,6 +18,7 @@ export const VOCAB_PARTS_OF_SPEECH = [
 export type VocabPartOfSpeech = (typeof VOCAB_PARTS_OF_SPEECH)[number];
 
 export const vocabularySeedItemSchema = z.object({
+  id: z.number().int().positive().optional(),
   chapter: z.number().int().min(1).max(25),
   kana: z.string().min(1).max(64),
   kanji: z.string().min(1).max(64).nullable(),

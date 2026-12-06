@@ -1,4 +1,17 @@
-# Dokumentasi API: Samido
+# Dokumentasi Kontrak Data & Adapter Client-Side: Samido
+
+> **Status Arsitektur Aktif (Keputusan [PRD.md D23](./PRD.md) — 6 Desember 2026):**
+> Proyek Samido telah beralih ke **100% Static Frontend-Only SPA tanpa login dan tanpa server `/api/v1`**.
+> - Seluruh 5 adapter frontend (`apps/web/src/features/*/api/*.api.ts`) tetap mempertahankan tipe DTO dari `@samido/shared`, namun membaca materi langsung dari JSON statis (`apps/web/public/data/*.json` via `apps/web/src/lib/static-data.ts` + TanStack Query `staleTime: Infinity`) dan menyimpan seluruh state pengguna secara lokal ke `localStorage` melalui Zustand `persist`:
+>   - `samido_progress_v1` (`progress.store.ts`) — progres baris Kana & Bab Tata Bahasa.
+>   - `samido_srs_v1` (`srs.store.ts`) — dek & jadwal SM-2 SRS (kuota harian WIB `UTC+7`).
+>   - `samido_quiz_history_v1` (`quiz-history.store.ts`) — sesi, jawaban, evaluasi, & riwayat kuis (maks. 200 sesi).
+>   - `samido_ui_preferences` (`preference.store.ts`) — `showFurigana`, `showRomaji`, `dailyNewCards` (`5..30`).
+> - Seluruh mesin logika murni berjalan di client-side (`apps/web/src/lib/romaji-normalize.ts`, `sm2.ts`, `quiz-engine.ts`, `progress-summary.ts`).
+>
+> *Kontrak endpoint REST `/api/v1` di bawah ini dipertahankan sebagai arsip historis & acuan struktur DTO respons.*
+
+---
 
 | Item | Nilai |
 |---|---|

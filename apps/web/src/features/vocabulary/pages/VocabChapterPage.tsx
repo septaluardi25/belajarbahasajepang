@@ -1,12 +1,11 @@
 import { ArrowLeft, Check, Layers, Plus } from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 
 import { LoadingState } from "../../../components/common/LoadingState";
 import { AudioButton } from "../../../components/japanese/AudioButton";
 import { Badge } from "../../../components/ui/badge";
 import { Button } from "../../../components/ui/button";
-import { useAuthStore } from "../../../stores/auth.store";
 import {
   useAddSrsDeck,
   useVocabularyChapter,
@@ -27,8 +26,6 @@ const POS_LABELS: Record<string, string> = {
 export default function VocabChapterPage() {
   const { bab } = useParams<{ bab: string }>();
   const chapter = Number(bab);
-  const navigate = useNavigate();
-  const user = useAuthStore((s) => s.user);
 
   const { data, isLoading, isError } = useVocabularyChapter(chapter);
   const addDeckMutation = useAddSrsDeck();
@@ -55,10 +52,6 @@ export default function VocabChapterPage() {
   }
 
   const handleAddToSrs = async () => {
-    if (!user) {
-      void navigate(`/masuk?next=/kosakata/${data.lesson}`);
-      return;
-    }
     try {
       const res = await addDeckMutation.mutateAsync({
         source: "lesson",

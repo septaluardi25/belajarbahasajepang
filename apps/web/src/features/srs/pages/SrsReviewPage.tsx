@@ -19,7 +19,7 @@ import { Badge } from "../../../components/ui/badge";
 import { Button } from "../../../components/ui/button";
 import { cn } from "../../../lib/utils";
 import { queryKeys } from "../../../lib/query-keys";
-import { useAuthStore } from "../../../stores/auth.store";
+import { usePreferenceStore } from "../../../stores/preference.store";
 import {
   useSrsDue,
   useSubmitSrsReview,
@@ -65,7 +65,7 @@ const GRADE_BUTTONS: Array<{
 
 export default function SrsReviewPage() {
   const queryClient = useQueryClient();
-  const user = useAuthStore((s) => s.user);
+  const dailyLimit = usePreferenceStore((s) => s.dailyNewCards);
   const dueQuery = useSrsDue();
   const submitReviewMutation = useSubmitSrsReview();
   const updateLimitMutation = useUpdateDailyNewCards();
@@ -173,7 +173,6 @@ export default function SrsReviewPage() {
     );
   }
 
-  const dailyLimit = user?.dailyNewCards ?? 10;
   const remainingInQueue = Math.max(0, cards.length - currentIndex);
   const sessionCompleted = cards.length > 0 && currentIndex >= cards.length;
 

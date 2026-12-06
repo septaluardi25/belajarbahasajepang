@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import { GenkoGrid } from "../../../components/japanese/GenkoGrid";
-import { useAuthStore } from "../../../stores/auth.store";
+import { useProgressStore } from "../../../stores/progress.store";
+import { useQuizHistoryStore } from "../../../stores/quiz-history.store";
+import { useSrsStore } from "../../../stores/srs.store";
 
 interface LearningStage {
   number: string;
@@ -49,14 +51,25 @@ const LEARNING_STAGES: readonly LearningStage[] = [
     number: "05",
     title: "Kosakata, KanjiVG & Hafalan SRS",
     description:
-      "±100 Kanji N5 dengan animasi urutan goresan KanjiVG, konsep Onyomi/Kunyomi, dan pengulangan berkala SM-2.",
+      "106 Kanji N5 dengan animasi urutan goresan KanjiVG, konsep Onyomi/Kunyomi, dan pengulangan berkala SM-2.",
     duration: "Evaluasi Harian",
     href: "/kanji",
   },
 ];
 
 export default function HomePage() {
-  const user = useAuthStore((state) => state.user);
+  const completedKanaCount = useProgressStore((s) => s.completedKanaRows.length);
+  const completedGrammarCount = useProgressStore(
+    (s) => s.completedGrammarChapters.length,
+  );
+  const srsCardCount = useSrsStore((s) => Object.keys(s.cards).length);
+  const quizCount = useQuizHistoryStore((s) => s.sessions.length);
+
+  const hasProgress =
+    completedKanaCount > 0 ||
+    completedGrammarCount > 0 ||
+    srsCardCount > 0 ||
+    quizCount > 0;
 
   return (
     <div className="w-full">
@@ -89,11 +102,11 @@ export default function HomePage() {
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link
-                to={user ? "/dasbor" : "/kana/hiragana"}
+                to={hasProgress ? "/dasbor" : "/kana/hiragana"}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-sumi bg-sumi px-6 py-2.5 text-sm font-medium text-washi no-underline transition-transform hover:bg-black active:translate-y-[1px]"
               >
-                {user ? (
-                  "Buka Dasbor Belajar"
+                {hasProgress ? (
+                  "Lanjutkan di Dasbor Belajar"
                 ) : (
                   <>
                     Mulai Belajar (<span lang="ja">あ</span>)

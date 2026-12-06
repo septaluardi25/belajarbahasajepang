@@ -2,14 +2,11 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { AppLayout } from "./layouts/AppLayout";
 import { LoadingState } from "../components/common/LoadingState";
-import { RequireAuth } from "../components/common/RequireAuth";
 import HomePage from "../features/home/pages/HomePage";
 import KanaListPage from "../features/kana/pages/KanaListPage";
 import GrammarDetailPage from "../features/grammar/pages/GrammarDetailPage";
 
-// Code-splitting per halaman dengan React.lazy (F4.4)
-const LoginPage = lazy(() => import("../features/auth/pages/LoginPage"));
-const RegisterPage = lazy(() => import("../features/auth/pages/RegisterPage"));
+// Code-splitting per halaman dengan React.lazy
 const KanaDetailPage = lazy(
   () => import("../features/kana/pages/KanaDetailPage"),
 );
@@ -49,7 +46,9 @@ const OnyomiKunyomiPage = lazy(
 const KanjiDetailPage = lazy(
   () => import("../features/kanji/pages/KanjiDetailPage"),
 );
-const SrsReviewPage = lazy(() => import("../features/srs/pages/SrsReviewPage"));
+const SrsReviewPage = lazy(
+  () => import("../features/srs/pages/SrsReviewPage"),
+);
 const DashboardPage = lazy(
   () => import("../features/dashboard/pages/DashboardPage"),
 );
@@ -59,7 +58,9 @@ const QuizHistoryPage = lazy(
 const AttributionPage = lazy(
   () => import("../features/home/pages/AttributionPage"),
 );
-const NotFoundPage = lazy(() => import("../features/home/pages/NotFoundPage"));
+const NotFoundPage = lazy(
+  () => import("../features/home/pages/NotFoundPage"),
+);
 
 export function AppRouter() {
   return (
@@ -67,10 +68,7 @@ export function AppRouter() {
       <Suspense fallback={<LoadingState />}>
         <Routes>
           <Route element={<AppLayout />}>
-            {/* Rute Publik */}
             <Route index element={<HomePage />} />
-            <Route path="masuk" element={<LoginPage />} />
-            <Route path="daftar" element={<RegisterPage />} />
             <Route path="kana/:script" element={<KanaListPage />} />
             <Route path="kana/:script/:char" element={<KanaDetailPage />} />
             <Route path="tata-bahasa" element={<GrammarListPage />} />
@@ -83,83 +81,22 @@ export function AppRouter() {
               element={<OnyomiKunyomiPage />}
             />
             <Route path="kanji/:char" element={<KanjiDetailPage />} />
-            <Route path="atribusi" element={<AttributionPage />} />
-
-            {/* Rute Terproteksi (Wajib Login — F4.8) */}
-            <Route
-              path="tes/kana"
-              element={
-                <RequireAuth>
-                  <KanaQuizSetupPage />
-                </RequireAuth>
-              }
-            />
-            <Route
-              path="tes/kana/:id"
-              element={
-                <RequireAuth>
-                  <KanaQuizSessionPage />
-                </RequireAuth>
-              }
-            />
-            <Route
-              path="tes/kana/:id/hasil"
-              element={
-                <RequireAuth>
-                  <KanaQuizResultPage />
-                </RequireAuth>
-              }
-            />
-            <Route
-              path="tes/tata-bahasa"
-              element={
-                <RequireAuth>
-                  <GrammarQuizSetupPage />
-                </RequireAuth>
-              }
-            />
+            <Route path="tes/kana" element={<KanaQuizSetupPage />} />
+            <Route path="tes/kana/:id" element={<KanaQuizSessionPage />} />
+            <Route path="tes/kana/:id/hasil" element={<KanaQuizResultPage />} />
+            <Route path="tes/tata-bahasa" element={<GrammarQuizSetupPage />} />
             <Route
               path="tes/tata-bahasa/:id"
-              element={
-                <RequireAuth>
-                  <GrammarQuizSessionPage />
-                </RequireAuth>
-              }
+              element={<GrammarQuizSessionPage />}
             />
             <Route
               path="tes/tata-bahasa/:id/hasil"
-              element={
-                <RequireAuth>
-                  <GrammarQuizResultPage />
-                </RequireAuth>
-              }
+              element={<GrammarQuizResultPage />}
             />
-            <Route
-              path="hafalan"
-              element={
-                <RequireAuth>
-                  <SrsReviewPage />
-                </RequireAuth>
-              }
-            />
-            <Route
-              path="dasbor"
-              element={
-                <RequireAuth>
-                  <DashboardPage />
-                </RequireAuth>
-              }
-            />
-            <Route
-              path="riwayat"
-              element={
-                <RequireAuth>
-                  <QuizHistoryPage />
-                </RequireAuth>
-              }
-            />
-
-            {/* Halaman 404 */}
+            <Route path="hafalan" element={<SrsReviewPage />} />
+            <Route path="dasbor" element={<DashboardPage />} />
+            <Route path="riwayat" element={<QuizHistoryPage />} />
+            <Route path="atribusi" element={<AttributionPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

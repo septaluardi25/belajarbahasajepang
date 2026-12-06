@@ -1,5 +1,8 @@
 # Rencana Pengembangan (Development Plan): Samido
 
+> **Pembaruan Arsitektur Final (6 Desember 2026 — [PRD.md D23](./PRD.md) & [issue.md](./issue.md) `ISS-01`–`ISS-07`):**
+> Seluruh fitur F0–F12 telah selesai dan proyek kini telah dimigrasikan menjadi **100% Static Frontend-Only SPA tanpa login** dengan data materi di `apps/web/public/data/*.json`, 106 SVG KanjiVG di `apps/web/public/kanjivg/`, mesin logika murni di `apps/web/src/lib/`, penyimpanan otomatis di `localStorage` via Zustand `persist`, dan deploy statis ke **Vercel** (`vercel.json`). Folder backend `apps/api/` dan ketergantungan MySQL/Railway telah dihapus; pengembangan lokal cukup menggunakan `npm install` dan `npm run dev`.
+
 | Item | Nilai |
 |---|---|
 | Produk | **Samido** — Platform Belajar Bahasa Jepang (Nol s.d. JLPT N5) |

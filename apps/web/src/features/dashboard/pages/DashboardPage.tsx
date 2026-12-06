@@ -13,7 +13,7 @@ import { Link } from "react-router";
 import { LoadingState } from "../../../components/common/LoadingState";
 import { Badge } from "../../../components/ui/badge";
 import { cn } from "../../../lib/utils";
-import { useAuthStore } from "../../../stores/auth.store";
+import { usePreferenceStore } from "../../../stores/preference.store";
 import { useProgressSummary } from "../api/dashboard.api";
 
 function getGreetingByHour(): string {
@@ -44,7 +44,9 @@ function toPercent(completed: number, total: number): number {
 }
 
 export default function DashboardPage() {
-  const user = useAuthStore((state) => state.user);
+  const dailyNewCards = usePreferenceStore((state) => state.dailyNewCards);
+  const showFurigana = usePreferenceStore((state) => state.showFurigana);
+  const showRomaji = usePreferenceStore((state) => state.showRomaji);
   const { data, isLoading, isError, refetch } = useProgressSummary();
 
   if (isLoading) {
@@ -58,7 +60,7 @@ export default function DashboardPage() {
           Gagal memuat ringkasan dasbor belajar.
         </p>
         <p className="mt-1 mb-4 text-nezumi">
-          Pastikan koneksi ke server API berjalan lalu coba muat ulang.
+          Muat ulang halaman untuk memulihkan ringkasan progres belajar lokal Anda.
         </p>
         <button
           type="button"
@@ -108,21 +110,16 @@ export default function DashboardPage() {
               <span lang="ja" className="font-serif text-sumi">
                 学習帳
               </span>
-              {user?.role === "admin" ? (
-                <Badge variant="shu" className="ml-1 uppercase">
-                  Admin
-                </Badge>
-              ) : null}
             </div>
 
             <h1 className="m-0 font-serif text-2xl font-semibold tracking-tight text-sumi sm:text-3xl">
-              {getGreetingByHour()}, {user?.displayName ?? "Siswa"}
+              {getGreetingByHour()} — Dasbor Progres Belajar
             </h1>
 
             <p className="m-0 text-sm text-nezumi">
               {isBrandNewUser
-                ? "Buku latihan Anda siap dimulai. Ikuti urutan 5 tahap belajar mulai dari 46 huruf dasar Hiragana."
-                : `Progres silabus tercapai ${overallPct}% (${completedSyllabusUnits} dari ${totalSyllabusUnits} unit materi N5 selesai).`}
+                ? "Buku latihan Anda siap dimulai. Ikuti urutan 5 tahap belajar mulai dari 46 huruf dasar Hiragana — seluruh progres tersimpan otomatis di browser ini."
+                : `Progres silabus tercapai ${overallPct}% (${completedSyllabusUnits} dari ${totalSyllabusUnits} unit materi N5 selesai). Tersimpan otomatis di browser ini.`}
             </p>
           </div>
 
@@ -151,7 +148,7 @@ export default function DashboardPage() {
                   Batas Kartu Baru
                 </span>
                 <span className="text-sm font-semibold text-sumi tabular-nums">
-                  {user?.dailyNewCards ?? 10} kartu/hari
+                  {dailyNewCards} kartu/hari
                 </span>
               </div>
             </div>
@@ -649,7 +646,7 @@ export default function DashboardPage() {
                 >
                   <span className="flex items-center gap-2.5 font-medium">
                     <Grid className="h-4 w-4 text-sumi" aria-hidden="true" />
-                    <span>100 Kanji N5 &amp; Urutan Goresan</span>
+                    <span>106 Kanji N5 &amp; Urutan Goresan</span>
                   </span>
                   <ArrowRight
                     className="h-3.5 w-3.5 text-nezumi"
@@ -676,34 +673,34 @@ export default function DashboardPage() {
               </div>
             </section>
 
-            {/* Compact Student Account Info */}
+            {/* Compact Local Storage Info */}
             <section className="rounded-[6px] border border-hai bg-kinari p-4 text-xs text-nezumi">
               <div className="flex items-center justify-between border-b border-hai pb-2">
                 <span className="font-semibold uppercase tracking-wider text-sumi">
-                  Identitas Buku Latihan
+                  Penyimpanan Buku Latihan
                 </span>
-                <span className="font-mono uppercase text-shu">
-                  {user?.role ?? "student"}
+                <span className="font-mono uppercase text-matcha">
+                  Lokal
                 </span>
               </div>
               <dl className="mt-2.5 mb-0 space-y-1.5">
                 <div className="flex justify-between gap-2">
-                  <dt className="text-nezumi">Nama</dt>
+                  <dt className="text-nezumi">Mode Penyimpanan</dt>
                   <dd className="m-0 font-medium text-sumi">
-                    {user?.displayName}
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-nezumi">Username</dt>
-                  <dd className="m-0 font-mono font-medium text-sumi">
-                    @{user?.username}
+                    Otomatis di browser ini (localStorage)
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2">
                   <dt className="text-nezumi">Preferensi Baca</dt>
                   <dd className="m-0 font-medium text-sumi">
-                    Furigana {user?.showFurigana ? "Aktif" : "Nonaktif"} ·
-                    Romaji {user?.showRomaji ? "Aktif" : "Nonaktif"}
+                    Furigana {showFurigana ? "Aktif" : "Nonaktif"} ·
+                    Romaji {showRomaji ? "Aktif" : "Nonaktif"}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-nezumi">Target Kartu Baru SRS</dt>
+                  <dd className="m-0 font-medium text-sumi tabular-nums">
+                    {dailyNewCards} kartu/hari
                   </dd>
                 </div>
               </dl>

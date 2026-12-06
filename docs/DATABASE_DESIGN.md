@@ -1,4 +1,19 @@
-# Desain Database: Samido
+# Desain Database & Penyimpanan Lokal: Samido
+
+> **Status Arsitektur Aktif (Keputusan [PRD.md D23](./PRD.md) — 6 Desember 2026):**
+> Proyek Samido telah beralih ke **100% Static Frontend-Only SPA tanpa login dan tanpa backend MySQL**.
+> - **Data Materi Statis (Read-Only):** Disimpan sebagai 6 file JSON di `apps/web/public/data/` (`kana.json`, `kana_words.json`, `grammar_lessons.json`, `grammar_questions.json`, `vocabulary.json`, `kanji.json`) + 106 file SVG KanjiVG di `apps/web/public/kanjivg/`, divalidasi oleh skema Zod `@samido/shared` melalui unit test `content-integrity.test.ts`.
+> - **Data Pengguna (Read-Write di Browser via Zustand `persist` → `localStorage`):**
+>   | Key `localStorage` | Store (`apps/web/src/stores/`) | Versi | Isi State |
+>   |---|---|---|---|
+>   | `samido_progress_v1` | `progress.store.ts` | `1` | `completedKanaRows` (`hiragana:<baris>`, `katakana:<baris>`), `completedGrammarChapters` (`1..25`) |
+>   | `samido_srs_v1` | `srs.store.ts` | `1` | `nextCardId`, `cards` (`Record<string, LocalSrsCard>` dengan kunci stabil `vocab:<id>` / `kanji:<char>`, `easeFactor`, `intervalDays`, `repetitions`, `dueAt`, `firstReviewedAt`, `lastReviewedAt`) |
+>   | `samido_quiz_history_v1` | `quiz-history.store.ts` | `1` | `nextSessionId`, `sessions` (maks. 200 sesi terakhir beserta soal, jawaban, durasi, dan skor) |
+>   | `samido_ui_preferences` | `preference.store.ts` | `1` | `showFurigana`, `showRomaji`, `dailyNewCards` (di-clamp `5..30`) |
+>
+> *Spesifikasi MySQL 8 di bawah ini dipertahankan sebagai arsip historis desain relasional awal (F0–F12).*
+
+---
 
 | Item | Nilai |
 |---|---|

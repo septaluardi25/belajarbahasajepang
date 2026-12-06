@@ -4,13 +4,12 @@ import {
   Check,
   Sparkles,
 } from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useParams } from "react-router";
 
 import { LoadingState } from "../../../components/common/LoadingState";
 import { Badge } from "../../../components/ui/badge";
 import { Button } from "../../../components/ui/button";
 import { cn } from "../../../lib/utils";
-import { useAuthStore } from "../../../stores/auth.store";
 import {
   useGrammarLessonDetail,
   useToggleGrammarChapter,
@@ -23,14 +22,16 @@ import {
 export default function GrammarDetailPage() {
   const { bab } = useParams<{ bab: string }>();
   const chapter = Number(bab);
-  const navigate = useNavigate();
-  const user = useAuthStore((s) => s.user);
 
   const { data, isLoading, isError } = useGrammarLessonDetail(chapter);
   const toggleChapterMutation = useToggleGrammarChapter(chapter);
 
   if (isLoading) {
-    return <LoadingState label={`Memuat materi Tata Bahasa Bab ${bab}...`} />;
+    return (
+      <div className="min-h-[60vh]">
+        <LoadingState label={`Memuat materi Tata Bahasa Bab ${bab}...`} />
+      </div>
+    );
   }
 
   if (isError || !data) {
@@ -51,10 +52,6 @@ export default function GrammarDetailPage() {
   }
 
   const handleToggleCompleted = () => {
-    if (!user) {
-      void navigate(`/masuk?next=/tata-bahasa/${data.chapter}`);
-      return;
-    }
     toggleChapterMutation.mutate(!data.isCompleted);
   };
 
@@ -98,11 +95,9 @@ export default function GrammarDetailPage() {
               )}
             >
               <Check className="h-3.5 w-3.5" />
-              {user
-                ? data.isCompleted
-                  ? "Bab selesai dipelajari"
-                  : "Tandai bab selesai"
-                : "Masuk untuk tandai selesai"}
+              {data.isCompleted
+                ? "Bab selesai dipelajari"
+                : "Tandai bab selesai"}
             </button>
 
             <Link to={`/tes/tata-bahasa?chapter=${data.chapter}`}>

@@ -15,7 +15,6 @@ import { HankoStamp } from "../../../components/japanese/HankoStamp";
 import { Badge } from "../../../components/ui/badge";
 import { Button } from "../../../components/ui/button";
 import { cn } from "../../../lib/utils";
-import { useAuthStore } from "../../../stores/auth.store";
 import {
   type KanaExampleDto,
   type KanaListItem,
@@ -82,7 +81,6 @@ function formatCodepoint(char: string, romaji: string): string {
 export default function KanaListPage() {
   const { script: rawScript } = useParams<{ script: string }>();
   const navigate = useNavigate();
-  const user = useAuthStore((s) => s.user);
 
   const isValidScript = rawScript === "hiragana" || rawScript === "katakana";
   const script: KanaScript = isValidScript ? rawScript : "hiragana";
@@ -134,10 +132,6 @@ export default function KanaListPage() {
     script === "hiragana" ? "katakana" : "hiragana";
 
   const handleToggleRow = (rowKey: string) => {
-    if (!user) {
-      void navigate("/masuk");
-      return;
-    }
     const currentlyCompleted = completedSet.has(rowKey);
     toggleRowMutation.mutate({
       rowKey,
@@ -186,11 +180,7 @@ export default function KanaListPage() {
             )}
           >
             <Check className="h-3.5 w-3.5" />
-            {user
-              ? isCompleted
-                ? "Baris selesai"
-                : "Tandai baris selesai"
-              : "Masuk untuk tandai selesai"}
+            {isCompleted ? "Baris selesai" : "Tandai baris selesai"}
           </button>
         </div>
 
@@ -355,7 +345,7 @@ export default function KanaListPage() {
         <LoadingState label="Memuat peta aksara Kana..." />
       ) : isError || !data ? (
         <div className="rounded-[6px] border border-benicha bg-kinari p-6 text-sm text-benicha">
-          Gagal memuat daftar aksara Kana. Pastikan server API berjalan.
+          Gagal memuat daftar aksara Kana. Muat ulang halaman untuk mencoba lagi.
         </div>
       ) : (
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">

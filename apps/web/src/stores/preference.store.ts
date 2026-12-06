@@ -10,9 +10,13 @@ export interface PreferenceState {
   setDailyNewCards: (count: number) => void;
 }
 
+function clampDailyNewCards(count: number): number {
+  if (!Number.isFinite(count)) return 10;
+  return Math.min(30, Math.max(5, Math.round(count)));
+}
+
 /**
- * Hanya menyimpan preferensi tampilan non-sensitif (furigana/romaji).
- * Tidak pernah menyimpan token atau data akun sensitif.
+ * Menyimpan preferensi tampilan & target belajar lokal di browser.
  */
 export const usePreferenceStore = create<PreferenceState>()(
   persist(
@@ -22,10 +26,12 @@ export const usePreferenceStore = create<PreferenceState>()(
       dailyNewCards: 10,
       setShowFurigana: (showFurigana) => set({ showFurigana }),
       setShowRomaji: (showRomaji) => set({ showRomaji }),
-      setDailyNewCards: (dailyNewCards) => set({ dailyNewCards }),
+      setDailyNewCards: (dailyNewCards) =>
+        set({ dailyNewCards: clampDailyNewCards(dailyNewCards) }),
     }),
     {
       name: "samido_ui_preferences",
+      version: 1,
     },
   ),
 );

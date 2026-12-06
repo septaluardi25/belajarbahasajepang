@@ -2,9 +2,9 @@
 
 | Item | Nilai |
 |---|---|
-| Versi | 0.4 |
-| Tanggal | 23 November 2026 |
-| Status | Disetujui sebagai acuan perencanaan |
+| Versi | 0.6 |
+| Tanggal | 6 Desember 2026 |
+| Status | Disetujui sebagai acuan aktif (Static SPA + `localStorage` Zustand `persist`) |
 | Pembaca | Junior programmer & model AI pelaksana |
 
 ## Cara membaca dokumen proyek ini
@@ -61,28 +61,20 @@ Samido adalah web untuk orang Indonesia yang ingin belajar bahasa Jepang dari no
 
 ## 4. Ruang Lingkup
 **Termasuk (MVP)**
-- Akun: daftar, masuk, keluar.
+- **Tanpa Login / Tanpa Akun:** Seluruh fitur langsung dapat dibuka dan digunakan tanpa registrasi maupun halaman masuk.
+- **Penyimpanan Lokal Otomatis:** Seluruh progres belajar, jadwal hafalan SRS SM-2, riwayat skor tes, dan preferensi baca disimpan otomatis di browser pengguna (`localStorage` via Zustand `persist`).
 - Fitur 1–5, dashboard progres, dan riwayat skor.
 - **Murni Aplikasi Website Responsif**: UI bahasa Indonesia, mendukung tampilan **website desktop (`1280px+`)** dan **website tampilan mobile di browser HP (`360px+`)**.
-- Hosting: **Vercel** (frontend + backend) dan **Railway** (database MySQL).
+- Hosting: **100% Static Frontend SPA di Vercel** (tanpa backend server maupun database Railway/MySQL).
 
 **Tidak termasuk (MVP)**
 - **Aplikasi Native Mobile (Android/iOS/React Native/Flutter)**: Tidak membuat aplikasi native mobile atau APK/IPA; proyek ini murni hanya **Website**.
-- Admin panel (konten diisi lewat file seed).
+- Sistem akun / login / sinkronisasi cloud lintas perangkat, ekspor/impor backup JSON, atau admin panel (konten disajikan dari JSON statis `apps/web/public/data/*.json`).
 - Level N4 ke atas, pengenalan tulisan tangan, fitur sosial/leaderboard, pembayaran.
-- Mode offline, dark mode.
-- Login Google dan reset password lewat email (backlog berikutnya).
+- Dark mode.
 
 ## 5. Fitur (gambaran besar)
-Detail skema database ada di [DATABASE_DESIGN.md](./DATABASE_DESIGN.md), kontrak endpoint ada di [API_DOCUMENTATION.md](./API_DOCUMENTATION.md), dan rincian task beserta acceptance criteria ada di [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md).
-
-### 5.0 Akun & Peran Pengguna (*Student* & *1 Akun Admin*)
-- Daftar dengan nama tampilan, **username** (`a-z`, `0-9`, `_`, 3–30 karakter), dan password (minimal 8 karakter); masuk; keluar.
-- Setiap pengguna yang mendaftar lewat halaman publik otomatis memiliki peran **`student`**.
-- **Penyediaan 1 Akun Admin (`admin`):** Sistem menyediakan **1 akun Admin** yang dibuat otomatis secara idempoten melalui script seeding (`db:seed`) menggunakan variabel environment (`ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_DISPLAY_NAME` di `.env` lokal/server) — **kredensial admin dilarang di-hardcode di kode atau file SQL/JSON**.
-- **Tamu** boleh membaca semua materi (Fitur 1, 3, 5).
-- **Wajib login** untuk tes, menyimpan progres, hafalan SRS, dan dashboard.
-- **Diterima jika:** pengguna tetap login setelah halaman di-refresh, percobaan login berulang yang mencurigakan dibatasi, dan 1 akun Admin dapat login dengan `role: "admin"` tanpa ada password admin yang tertulis di repository.
+Detail struktur data lokal ada di [DATABASE_DESIGN.md](./DATABASE_DESIGN.md), referensi kontrak & adapter data ada di [API_DOCUMENTATION.md](./API_DOCUMENTATION.md), dan rincian pengembangan ada di [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md). Seluruh fitur di bawah ini terbuka langsung tanpa login dengan progres tersimpan otomatis di `localStorage` melalui Zustand `persist` (keputusan **D23**).
 
 ### 5.1 Fitur 1: Belajar Hiragana & Katakana
 - Tabel huruf dasar (gojūon) dengan tab Hiragana/Katakana.
@@ -129,7 +121,7 @@ Detail skema database ada di [DATABASE_DESIGN.md](./DATABASE_DESIGN.md), kontrak
 ### 5.5 Fitur 5: Kosakata & Kanji Dasar
 - Kosakata per bab (kana, kanji, romaji, arti, suara).
 - **Hafalan bertahap (SRS):** pengguna menambahkan satu bab ke hafalan, lalu setiap hari mengulang kartu yang jatuh tempo + kartu baru (default 10 per hari). Penilaian: Lupa / Sulit / Ingat / Mudah.
-- **Kanji N5 (±100 kanji)**, dikelompokkan bertahap. Halaman detail berisi arti, jumlah goresan, **onyomi** (bacaan asal Tionghoa, ditulis katakana), **kunyomi** (bacaan asli Jepang, ditulis hiragana), contoh kata, dan **animasi urutan goresan**.
+- **Kanji N5 (106 kanji)**, dikelompokkan bertahap dalam 7 tema. Halaman detail berisi arti, jumlah goresan, **onyomi** (bacaan asal Tionghoa, ditulis katakana), **kunyomi** (bacaan asli Jepang, ditulis hiragana), contoh kata, dan **animasi urutan goresan**.
 - Halaman penjelasan "Apa itu Onyomi dan Kunyomi?".
 - **Diterima jika:** animasi goresan bisa diputar/dijeda/dijalankan per goresan, dan jadwal SRS berjalan benar.
 
@@ -142,51 +134,37 @@ Detail skema database ada di [DATABASE_DESIGN.md](./DATABASE_DESIGN.md), kontrak
 
 | Bagian | Library |
 |---|---|
-| Frontend | React, TypeScript, Vite, React Router, TanStack Query, TanStack Table, react-hook-form, @hookform/resolvers, zod, zustand, Tailwind CSS, shadcn/ui (beserta dependensi bawaannya) |
+| Frontend | React, TypeScript, Vite, React Router, TanStack Query, TanStack Table, react-hook-form, @hookform/resolvers, zod, zustand (`persist`), Tailwind CSS, shadcn/ui (beserta dependensi bawaannya) |
 | Frontend tambahan (disetujui) | wanakana, motion, @fontsource/noto-sans-jp, @fontsource/noto-serif-jp, lucide-react, sonner |
-| Backend | Express, TypeScript, mysql2, dotenv, jsonwebtoken, bcrypt, zod |
-| Backend tambahan (disetujui) | helmet, cors, express-rate-limit, cookie-parser |
 | Dev tools | typescript, tsx, @types/*, ESLint (bawaan template Vite) |
-| Testing | Test runner bawaan Node (`node:test` via `tsx --test`), hanya untuk logika murni |
-| Runtime | Node.js 24 LTS, MySQL 8.x (template Railway) |
+| Testing | Test runner bawaan Node (`node:test` via `tsx --test`), untuk logika murni client-side & validasi integritas materi JSON/SVG |
+| Runtime | Node.js 24 LTS (hanya untuk build, dev, dan unit test; runtime produksi 100% static browser SPA) |
 
-**Sengaja tidak dipakai:** axios (pakai `fetch`), Prettier, Vitest/Jest, pino, Knex/ORM, TanStack Router/Form, dotenv di frontend.
+**Sengaja tidak dipakai:** backend server (`Express`, `mysql2`, `bcrypt`, `jsonwebtoken`), axios (pakai `fetch`), Prettier, Vitest/Jest, pino, Knex/ORM, TanStack Router/Form, dotenv.
 
 ## 7. Arsitektur, Struktur Monorepo & Deployment
 ```mermaid
 flowchart LR
-  U["Browser pengguna"] -->|"https://samido.vercel.app"| V["Vercel"]
-  subgraph V["Vercel (satu project)"]
-    S["Frontend statis (React build)"]
-    F["Serverless Function: Express di /api/*"]
-  end
-  F -->|"mysql2, koneksi publik Railway"| R[("Railway: MySQL 8")]
+  U["Browser pengguna (React SPA + Zustand persist di localStorage)"] -->|"HTTPS Statis (HTML/JS/CSS + /data/*.json + /kanjivg/*.svg)"| V["Vercel Static Hosting"]
 ```
 
 ### 7.1 Struktur Monorepo Tingkat Tinggi
-Proyek menggunakan arsitektur **Monorepo (`npm workspaces`)** dengan pemisahan batas tanggung jawab (*separation of concerns*) yang tegas:
+Proyek menggunakan arsitektur **Monorepo (`npm workspaces`)** ringan yang 100% statis (*Frontend-Only SPA*):
 
 ```text
 samido/
-├─ api/                  # Entry point Vercel Serverless Function (/api/*)
 ├─ apps/
-│  ├─ web/               # Frontend SPA (Feature-Based Architecture: app/, components/, features/, lib/, stores/)
-│  └─ api/               # Backend REST API (Layered Modular Architecture: config/, db/, middleware/, modules/, lib/)
+│  └─ web/               # Frontend Static SPA (Feature-Based: app/, components/, features/, lib/, stores/, public/data/, public/kanjivg/)
 ├─ packages/
-│  └─ shared/            # Kontrak bersama (@samido/shared): schemas/ (Zod), types/ (DTO), constants/
-├─ docs/                 # Dokumentasi produk, desain, database, API, dan rencana kerja
-├─ vercel.json           # Konfigurasi routing & region Vercel
+│  └─ shared/            # Kontrak bersama (@samido/shared): schemas/ (Zod), constants/
+├─ docs/                 # Dokumentasi produk, desain, struktur data, dan rencana kerja
+├─ vercel.json           # Konfigurasi static build, SPA rewrite, CSP, & cache header
 └─ package.json          # Workspace orchestrator
 ```
-*(Rincian pohon direktori sampai level file dan aturan batas impor antar-folder ada di [DEVELOPMENT_PLAN.md §3.1](./DEVELOPMENT_PLAN.md)).*
 
-### 7.2 Prinsip Pengembangan Lokal (*Localhost-First*) & Deployment Akhir
-- **Database & Server Lokal Terlebih Dahulu (`F2`–`F12`):** Seluruh pembuatan fitur, migrasi, seeding, dan pengujian dikerjakan menggunakan **MySQL 8 di `localhost:3306`**, backend Express di `http://localhost:3000`, dan frontend Vite di `http://localhost:5173` (dengan proxy `/api`).
-- **Deployment Cloud di Tahap Terakhir (`F13`):** Setup dan deployment ke **Railway** (database MySQL) serta **Vercel** (frontend statis + Express sebagai Serverless Function) dikerjakan pada **urutan paling akhir (`F13`)** setelah seluruh fitur selesai dan teruji di `localhost`.
-- **Arsitektur Production (Saat Tahap `F13`):**
-  - **Satu project Vercel** berisi frontend dan backend. Semua request `/api/*` diteruskan ke Express. Karena domainnya sama, cookie login aman dan tidak perlu pengaturan CORS di production.
-  - **Railway** hanya untuk database MySQL production. Region Railway dan region Vercel Function harus berdekatan (keduanya Singapura).
-  - Desain kode sejak awal tetap *serverless-ready*: pool koneksi database dibuat kecil (`DB_POOL_LIMIT=3`) dan dipakai ulang (singleton), pembatas login (rate limit) disimpan di tabel MySQL, dan migrasi database selalu dijalankan lewat script CLI.
+### 7.2 Prinsip Pengembangan Lokal & Deployment Statis
+- **Pengembangan Lokal Tanpa Database:** Cukup jalankan `npm install` dan `npm run dev` (Vite di `http://localhost:5173`). Tidak memerlukan MySQL, server backend, maupun file `.env`.
+- **Deployment 1 Klik ke Vercel:** Hubungkan repositori ke Vercel; `vercel.json` otomatis menjalankan `npm run build -w apps/web` dan menyajikan `apps/web/dist` lengkap dengan SPA fallback, Content-Security-Policy (CSP), serta *immutable caching* untuk `/assets/` dan `/kanjivg/`.
 
 ## 8. Prinsip Keamanan & Kredensial
 1. **Tidak ada password, secret, atau URL database di repository.** File `.env` selalu di-ignore; yang di-commit hanya `.env.example` berisi nilai palsu.
@@ -242,7 +220,8 @@ Halaman `/atribusi` wajib ada dan ditautkan dari footer.
 | D19 | Pengembangan & pengujian seluruh fitur menggunakan database **MySQL di `localhost`** terlebih dahulu; setup & deployment ke **Railway dan Vercel** dikerjakan pada **tahap terakhir (`F13`)** |
 | D20 | Proyek murni berupa **Website Responsif** (tampilan website desktop & website tampilan mobile di browser); **tidak membuat aplikasi native mobile** (Android/iOS) |
 | D21 | Sistem menyediakan **1 akun Admin (`role = 'admin'`)** yang di-seed secara idempoten dari variabel environment (`ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_DISPLAY_NAME`) dengan hash bcrypt (tanpa hardcode kredensial di repo) |
-| D22 | Autentikasi (daftar & masuk) menggunakan `username` (`^[a-z0-9_]{3,30}$`, *case-insensitive* otomatis lowercase) menggantikan `email`; migrasi `008_username_auth.sql` & reset 1 akun admin lewat `db:seed` |
+| D22 | Autentikasi (daftar & masuk) menggunakan `username` (`^[a-z0-9_]{3,30}$`, *case-insensitive* otomatis lowercase) menggantikan `email`; migrasi `008_username_auth.sql` & reset 1 akun admin lewat `db:seed` *(digantikan oleh D23)* |
+| D23 | **Migrasi ke 100% Static Frontend-Only SPA tanpa login (6 Des 2026):** Seluruh autentikasi, backend `apps/api/`, dan MySQL/Railway dihapus. Seluruh 6 dataset materi dipindahkan ke `apps/web/public/data/*.json` (dimuat *on-demand* via `fetch` + cache TanStack Query), mesin logika (normalisasi romaji, kuis Kana/Tata Bahasa, SRS SM-2, ringkasan progres) dijalankan di client-side, dan seluruh data pengguna tersimpan otomatis di `localStorage` melalui Zustand `persist` (`samido_progress_v1`, `samido_srs_v1`, `samido_quiz_history_v1`, `samido_ui_preferences`) tanpa fitur ekspor/impor backup. Materi diperkaya hingga 106 kanji N5 + 388 soal tata bahasa + perbaikan bug level & duplikat. |
 
 ## 12. Glosarium
 | Istilah | Arti |
@@ -270,3 +249,4 @@ Halaman `/atribusi` wajib ada dan ditautkan dari footer.
 | 0.3 | 2026-11-23 | Konsolidasi dokumentasi teknis menjadi `DATABASE_DESIGN.md`, `API_DOCUMENTATION.md`, dan `DEVELOPMENT_PLAN.md` (menggantikan `TECH_SPEC.md` & `CHECKLIST.md`) |
 | 0.4 | 2026-11-23 | Urutan pengerjaan diubah menjadi *localhost-first* (MySQL `localhost` di awal) dan deployment Railway + Vercel dipindahkan ke tahap terakhir (`F13`) |
 | 0.5 | 2026-11-24 | Autentikasi diubah dari `email` menjadi `username` (`^[a-z0-9_]{3,30}$`, D22) dan `ADMIN_EMAIL` diganti menjadi `ADMIN_USERNAME` |
+| 0.6 | 2026-12-06 | Migrasi penuh ke 100% Static Frontend-Only SPA tanpa login dengan `localStorage` + Zustand `persist` (D23), penghapusan backend Express/MySQL, serta perbaikan & pengayaan 6 dataset materi (106 kanji N5, 388 soal tata bahasa, 0 duplikat kosakata murni) |

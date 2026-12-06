@@ -1,5 +1,4 @@
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
-import { useQuery } from "@tanstack/react-query";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 import {
   BookOpen,
   CheckSquare,
@@ -8,16 +7,9 @@ import {
   History,
   Home,
   Layers,
-  LogIn,
-  LogOut,
   Repeat,
   User,
 } from "lucide-react";
-import type { HealthResponse } from "@samido/shared";
-import { apiClient } from "../../lib/api-client";
-import { queryKeys } from "../../lib/query-keys";
-import { useAuthStore } from "../../stores/auth.store";
-import { Button } from "../../components/ui/button";
 
 interface NavItem {
   label: string;
@@ -110,7 +102,7 @@ const MOBILE_BOTTOM_ITEMS: readonly NavItem[] = [
     matchPrefix: "/kanji",
   },
   {
-    label: "Saya",
+    label: "Dasbor",
     to: "/dasbor",
     icon: User,
     matchPrefix: "/dasbor",
@@ -148,7 +140,7 @@ function getTopbarContext(pathname: string): { badge: string; title: string } {
     return { badge: "語彙", title: "Daftar Kosakata N5 (Bab 1–25)" };
   }
   if (pathname.startsWith("/kanji")) {
-    return { badge: "漢字", title: "Katalog 100 Kanji N5 & Urutan Goresan" };
+    return { badge: "漢字", title: "Katalog 106 Kanji N5 & Urutan Goresan" };
   }
   if (pathname.startsWith("/hafalan")) {
     return { badge: "復習", title: "Hafalan Terjadwal Harian (SRS SM-2)" };
@@ -167,40 +159,7 @@ function getTopbarContext(pathname: string): { badge: string; title: string } {
 
 export function AppLayout() {
   const location = useLocation();
-  const navigate = useNavigate();
-  const user = useAuthStore((state) => state.user);
-  const clearSession = useAuthStore((state) => state.clearSession);
-
-  const healthQuery = useQuery({
-    queryKey: queryKeys.health,
-    queryFn: async (): Promise<HealthResponse> => {
-      const raw = await apiClient<HealthResponse>("/health", {
-        skipAuthRefresh: true,
-      });
-      return raw;
-    },
-    staleTime: 30_000,
-    retry: 1,
-  });
-
-  const isApiHealthy = Boolean(healthQuery.data?.data.ok);
   const topbarContext = getTopbarContext(location.pathname);
-
-  const handleLogout = async () => {
-    try {
-      await apiClient("/auth/logout", {
-        method: "POST",
-        skipAuthRefresh: true,
-      });
-    } catch {
-      // Abaikan error jaringan saat logout, tetap hapus sesi klien
-    } finally {
-      clearSession();
-      const { toast } = await import("sonner");
-      toast.success("Anda telah keluar dari buku latihan.");
-      void navigate("/masuk", { replace: true });
-    }
-  };
 
   const isItemActive = (item: NavItem): boolean => {
     if (item.to === "/") {
@@ -320,68 +279,19 @@ export function AppLayout() {
           <div className="flex items-center gap-3">
             <div
               className="inline-flex items-center gap-1.5 rounded-[2px] border border-hai bg-washi px-2.5 py-1 text-xs font-medium text-sumi"
-              title="Status koneksi API /api/v1/health"
+              title="Seluruh progres belajar disimpan otomatis di browser ini (localStorage)"
             >
-              <span
-                className={`inline-block h-2 w-2 rounded-full ${
-                  isApiHealthy
-                    ? "bg-matcha"
-                    : healthQuery.isLoading
-                      ? "bg-hai"
-                      : "bg-kincha"
-                }`}
-              />
-              <span className="hidden sm:inline">
-                {isApiHealthy
-                  ? "Tersinkron"
-                  : healthQuery.isLoading
-                    ? "Memeriksa..."
-                    : "Lokal"}
-              </span>
+              <span className="inline-block h-2 w-2 rounded-full bg-matcha" />
+              <span>Tersimpan Lokal</span>
             </div>
 
-            {user ? (
-              <div className="flex items-center gap-2">
-                <Link
-                  to="/dasbor"
-                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-hai bg-washi px-3 py-1.5 text-xs font-medium text-sumi no-underline hover:border-sumi"
-                >
-                  <User className="h-3.5 w-3.5 text-shu" aria-hidden="true" />
-                  <span>{user.displayName}</span>
-                  {user.role === "admin" ? (
-                    <span className="rounded-[2px] bg-shu px-1.5 py-0.5 text-[10px] font-bold uppercase text-washi">
-                      Admin
-                    </span>
-                  ) : null}
-                </Link>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => void handleLogout()}
-                  aria-label="Keluar dari akun"
-                >
-                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Keluar</span>
-                </Button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link
-                  to="/masuk"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border border-sumi bg-transparent px-3 py-1.5 text-xs font-medium text-sumi no-underline hover:bg-surface-container-high"
-                >
-                  <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Masuk</span>
-                </Link>
-                <Link
-                  to="/daftar"
-                  className="inline-flex min-h-[36px] items-center rounded-[4px] border border-sumi bg-sumi px-3 py-1.5 text-xs font-medium text-washi no-underline hover:bg-black"
-                >
-                  <span>Daftar</span>
-                </Link>
-              </div>
-            )}
+            <Link
+              to="/dasbor"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border border-sumi bg-transparent px-3 py-1.5 text-xs font-medium text-sumi no-underline hover:bg-surface-container-high"
+            >
+              <User className="h-3.5 w-3.5 text-shu" aria-hidden="true" />
+              <span className="hidden sm:inline">Dasbor</span>
+            </Link>
           </div>
         </header>
 
@@ -390,7 +300,7 @@ export function AppLayout() {
           <div className="h-[2px] w-24 bg-shu" />
         </div>
 
-        {/* Route Content (ISS-02: standardisasi outer container & padding seragam untuk seluruh halaman) */}
+        {/* Route Content */}
         <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
           <Outlet />
         </main>

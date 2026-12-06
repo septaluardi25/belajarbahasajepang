@@ -1,21 +1,20 @@
 import type { KanjiGroup } from "@samido/shared";
 import { BookOpen, HelpCircle, Layers, Plus } from "lucide-react";
 import * as React from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { toast } from "sonner";
 
 import { LoadingState } from "../../../components/common/LoadingState";
 import { HankoStamp } from "../../../components/japanese/HankoStamp";
 import { Button } from "../../../components/ui/button";
 import { cn } from "../../../lib/utils";
-import { useAuthStore } from "../../../stores/auth.store";
 import {
   useAddSrsDeck,
   useKanjiList,
 } from "../../srs/api/vocab-kanji-srs.api";
 
 const GROUP_META: Array<{ key: "all" | KanjiGroup; label: string; jp: string }> = [
-  { key: "all", label: "Semua (100)", jp: "全部" },
+  { key: "all", label: "Semua (106)", jp: "全部" },
   { key: "angka", label: "Angka", jp: "数字" },
   { key: "waktu", label: "Waktu", jp: "時間" },
   { key: "orang_tubuh", label: "Orang & Tubuh", jp: "人・体" },
@@ -26,8 +25,6 @@ const GROUP_META: Array<{ key: "all" | KanjiGroup; label: string; jp: string }> 
 ];
 
 export default function KanjiListPage() {
-  const navigate = useNavigate();
-  const user = useAuthStore((s) => s.user);
   const [activeGroup, setActiveGroup] = React.useState<"all" | KanjiGroup>("all");
 
   const { data, isLoading, isError } = useKanjiList(
@@ -37,10 +34,6 @@ export default function KanjiListPage() {
 
   const handleAddGroupToSrs = async () => {
     if (activeGroup === "all") return;
-    if (!user) {
-      void navigate("/masuk?next=/kanji");
-      return;
-    }
     try {
       const res = await addDeckMutation.mutateAsync({
         source: "kanji_group",
@@ -66,7 +59,7 @@ export default function KanjiListPage() {
       <header className="flex flex-col justify-between gap-4 border-b border-hai pb-6 lg:flex-row lg:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-shu">
-            Fitur 5 • <span lang="ja">基礎漢字</span> (100 Kanji JLPT N5)
+            Fitur 5 • <span lang="ja">基礎漢字</span> (106 Kanji JLPT N5)
           </p>
           <h1 className="mt-1 font-serif text-2xl font-bold text-sumi sm:text-3xl">
             Katalog Kanji Dasar N5 & Animasi Urutan Goresan
@@ -160,7 +153,7 @@ export default function KanjiListPage() {
 
       {/* Kanji Grid */}
       {isLoading ? (
-        <LoadingState label="Memuat katalog 100 Kanji N5..." />
+        <LoadingState label="Memuat katalog 106 Kanji N5..." />
       ) : isError || !data ? (
         <div className="rounded-[6px] border border-benicha bg-kinari p-6 text-sm text-benicha">
           Gagal memuat data kanji.

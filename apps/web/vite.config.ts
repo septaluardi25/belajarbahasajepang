@@ -25,12 +25,6 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
-    proxy: {
-      "/api": {
-        target: "http://localhost:3000",
-        changeOrigin: true,
-      },
-    },
   },
   preview: {
     port: 4173,
@@ -40,12 +34,6 @@ export default defineConfig({
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "DENY",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-    },
-    proxy: {
-      "/api": {
-        target: "http://localhost:3000",
-        changeOrigin: true,
-      },
     },
   },
   build: {
@@ -62,7 +50,10 @@ export default defineConfig({
             ) {
               return "vendor-react";
             }
-            if (id.includes("@tanstack/react-query") || id.includes("@tanstack/query-core")) {
+            if (
+              id.includes("@tanstack/react-query") ||
+              id.includes("@tanstack/query-core")
+            ) {
               return "vendor-query";
             }
             if (id.includes("lucide-react")) {
