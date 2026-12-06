@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { lazy, Suspense, useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import { AppLayout } from "./layouts/AppLayout";
 import { LoadingState } from "../components/common/LoadingState";
 import HomePage from "../features/home/pages/HomePage";
@@ -62,9 +62,21 @@ const NotFoundPage = lazy(
   () => import("../features/home/pages/NotFoundPage"),
 );
 
+function ScrollToTop() {
+  const { pathname, search, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, search, hash]);
+
+  return null;
+}
+
 export function AppRouter() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Suspense fallback={<LoadingState />}>
         <Routes>
           <Route element={<AppLayout />}>
