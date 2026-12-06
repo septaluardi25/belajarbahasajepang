@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { safeLocalStorage } from "../lib/safe-storage";
 
 export interface PreferenceState {
   showFurigana: boolean;
@@ -32,6 +33,7 @@ export const usePreferenceStore = create<PreferenceState>()(
     {
       name: "samido_ui_preferences",
       version: 1,
+      storage: safeLocalStorage,
     },
   ),
 );

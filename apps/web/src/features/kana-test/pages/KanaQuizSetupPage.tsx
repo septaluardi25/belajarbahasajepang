@@ -11,7 +11,6 @@ import { toast } from "sonner";
 import { HankoStamp } from "../../../components/japanese/HankoStamp";
 import { Button } from "../../../components/ui/button";
 import { cn } from "../../../lib/utils";
-import { useQuizStore } from "../../../stores/quiz.store";
 import { useCreateQuiz } from "../api/quizzes.api";
 
 const MODE_OPTIONS: Array<{
@@ -98,7 +97,6 @@ const ANSWER_TYPE_OPTIONS: Array<{
 
 export default function KanaQuizSetupPage() {
   const navigate = useNavigate();
-  const setSessionId = useQuizStore((s) => s.setSessionId);
   const createQuizMutation = useCreateQuiz();
 
   const {
@@ -127,7 +125,6 @@ export default function KanaQuizSetupPage() {
         kind: "kana",
         config: values,
       });
-      setSessionId(created.sessionId);
       void navigate(`/tes/kana/${created.sessionId}`);
     } catch (err) {
       toast.error(

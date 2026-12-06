@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, HelpCircle } from "lucide-react";
+import { ArrowLeft, BookOpen, HelpCircle, Lightbulb } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router";
 
 import { LoadingState } from "../../../components/common/LoadingState";
@@ -156,6 +156,18 @@ export default function KanjiDetailPage() {
               </div>
             </div>
           </div>
+
+          {data.mnemonicId ? (
+            <div className="rounded-[6px] border border-kincha/60 bg-washi p-4">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sumi">
+                <Lightbulb className="h-4 w-4 shrink-0 text-kincha" />
+                <span>Cara Mengingat Bentuk Kanji</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-sumi/90 sm:text-sm">
+                {data.mnemonicId}
+              </p>
+            </div>
+          ) : null}
 
           <div className="rounded-[4px] border border-hai bg-washi p-3.5 text-xs text-nezumi">
             Ingin memahami kapan memakai Onyomi dan kapan memakai Kunyomi?{" "}

@@ -45,6 +45,15 @@ describe("content-integrity — Validasi 6 Dataset Materi Statis & 106 SVG Kanji
       "hiragana:は",
       "hiragana:へ",
       "hiragana:を",
+      "hiragana:ん",
+      "hiragana:ふ",
+      "hiragana:し",
+      "hiragana:つ",
+      "hiragana:り",
+      "hiragana:きゃ",
+      "hiragana:しゃ",
+      "hiragana:ちゃ",
+      "katakana:ヲ",
       "katakana:ク",
       "katakana:タ",
       "katakana:ケ",
@@ -134,6 +143,20 @@ describe("content-integrity — Validasi 6 Dataset Materi Statis & 106 SVG Kanji
           examples.length >= 3,
           `Bab ${lesson.chapter} (${point.title}) kurang dari 3 diagram contoh`,
         );
+        const textBlocks = point.content.filter((b) => b.type === "text");
+        const totalTextLen = textBlocks.reduce((acc, b) => acc + b.md.length, 0);
+        assert.ok(
+          totalTextLen >= 200,
+          `Bab ${lesson.chapter} (${point.title}) penjelasan terlalu singkat (${totalTextLen} < 200 karakter)`,
+        );
+        for (const tb of textBlocks) {
+          const stripped = tb.md.replace(/\{[^|{}]+\|[^|{}]+\}/g, "");
+          assert.equal(
+            /[\u4E00-\u9FFF]/.test(stripped),
+            false,
+            `Bab ${lesson.chapter} (${point.title}) memiliki kanji tanpa furigana {K|k} di blok text`,
+          );
+        }
         if (point.content.some((b) => b.type === "conjugation-table")) {
           chaptersWithConjTable.add(lesson.chapter);
         }
@@ -159,6 +182,10 @@ describe("content-integrity — Validasi 6 Dataset Materi Statis & 106 SVG Kanji
     for (const q of parsed) {
       perChapter.set(q.chapter, (perChapter.get(q.chapter) ?? 0) + 1);
       typesSeen.add(q.type);
+      assert.ok(
+        q.explanation.length >= 60,
+        `Penjelasan soal Bab ${q.chapter} [${q.type}] terlalu singkat (${q.explanation.length} < 60 karakter): ${q.explanation}`,
+      );
 
       const promptKey = `${q.chapter}:${q.type}:${JSON.stringify(q.prompt_json)}`;
       assert.equal(
@@ -245,6 +272,16 @@ describe("content-integrity — Validasi 6 Dataset Materi Statis & 106 SVG Kanji
     );
 
     for (const k of parsed) {
+      assert.ok(
+        typeof k.mnemonic_id === "string" && k.mnemonic_id.length >= 15,
+        `Kanji ${k.character} harus memiliki mnemonic_id minimal 15 karakter`,
+      );
+      if (k.onyomi.length > 0) {
+        assert.ok(
+          k.examples.some((e) => e.reading_type === "on"),
+          `Kanji ${k.character} memiliki onyomi tetapi belum memiliki contoh kata reading_type 'on'`,
+        );
+      }
       const svgPath = path.join(kanjivgDir, k.kanjivg_file);
       assert.ok(
         fs.existsSync(svgPath),

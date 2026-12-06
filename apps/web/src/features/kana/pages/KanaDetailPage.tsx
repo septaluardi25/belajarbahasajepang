@@ -167,7 +167,7 @@ export default function KanaDetailPage() {
             <div className="rounded-[4px] border border-kincha/60 bg-washi p-4">
               <div className="flex items-center gap-2 text-xs font-semibold text-sumi">
                 <AlertTriangle className="h-4 w-4 shrink-0 text-kincha" />
-                <span>Catatan Perbedaan Huruf Mirip</span>
+                <span>Catatan Huruf Mirip &amp; Pelafalan</span>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-sumi">
                 {data.confusionNote}

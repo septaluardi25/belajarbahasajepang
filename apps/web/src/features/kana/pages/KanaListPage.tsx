@@ -545,6 +545,75 @@ export default function KanaListPage() {
                 );
               })}
             </div>
+
+            {/* Panduan Aturan Baca Vokal Panjang & Ketukan Khusus (EXP-04) */}
+            <div className="space-y-3 rounded-[6px] border border-hai bg-kinari p-4 sm:p-5">
+              <h3 className="font-serif text-sm font-bold text-sumi">
+                Aturan Baca Vokal Panjang &amp; Mengapa Ketukan (Mora) Penting
+              </h3>
+              <div className="grid grid-cols-1 gap-3 text-xs leading-relaxed text-sumi/90 sm:grid-cols-2">
+                <div className="rounded-[4px] border border-hai bg-washi p-3.5">
+                  <p className="font-semibold text-shu">
+                    Vokal Panjang Hiragana
+                  </p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4">
+                    <li>
+                      Kolom <strong lang="ja">あ・い・う</strong> diperpanjang
+                      dengan vokal sama (<span lang="ja">おかあさん</span>,{" "}
+                      <span lang="ja">おにいさん</span>,{" "}
+                      <span lang="ja">くうき</span>).
+                    </li>
+                    <li>
+                      Kolom <strong lang="ja">え</strong> umumnya ditambah{" "}
+                      <strong lang="ja">い</strong> (<span lang="ja">せんせい</span>{" "}
+                      dibaca <em>sensē</em>).
+                    </li>
+                    <li>
+                      Kolom <strong lang="ja">お</strong> umumnya ditambah{" "}
+                      <strong lang="ja">う</strong> (<span lang="ja">ありがとう</span>{" "}
+                      dibaca <em>arigatō</em>; beberapa kata memakai{" "}
+                      <span lang="ja">お</span> seperti{" "}
+                      <span lang="ja">おおきい</span>).
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="rounded-[4px] border border-hai bg-washi p-3.5">
+                  <p className="font-semibold text-matcha">
+                    Vokal Panjang Katakana &amp; Beda Arti
+                  </p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4">
+                    <li>
+                      Katakana selalu memperpanjang vokal dengan tanda{" "}
+                      <strong lang="ja">ー</strong> (<span lang="ja">コーヒー</span>{" "}
+                      = kopi, <span lang="ja">ケーキ</span> = kue).
+                    </li>
+                    <li>
+                      Panjang-pendek vokal mengubah arti:{" "}
+                      <span lang="ja" className="font-serif font-semibold">
+                        おばさん
+                      </span>{" "}
+                      (bibi) vs{" "}
+                      <span lang="ja" className="font-serif font-semibold">
+                        おばあさん
+                      </span>{" "}
+                      (nenek).
+                    </li>
+                    <li>
+                      Jeda <strong lang="ja">っ</strong> juga mengubah arti:{" "}
+                      <span lang="ja" className="font-serif font-semibold">
+                        きて
+                      </span>{" "}
+                      (datanglah) vs{" "}
+                      <span lang="ja" className="font-serif font-semibold">
+                        きって
+                      </span>{" "}
+                      (perangko).
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </section>
         </div>
 
@@ -611,7 +680,7 @@ export default function KanaListPage() {
                   <div className="rounded-[4px] border border-kincha/50 bg-washi p-3.5">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-sumi">
                       <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-kincha" />
-                      <span>Catatan Huruf Mirip</span>
+                      <span>Catatan Huruf Mirip &amp; Pelafalan</span>
                     </div>
                     <p className="mt-1.5 text-xs leading-relaxed text-sumi">
                       {detailQuery.data.confusionNote}

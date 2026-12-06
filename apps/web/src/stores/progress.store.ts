@@ -1,6 +1,7 @@
 import type { KanaScript } from "@samido/shared";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { safeLocalStorage } from "../lib/safe-storage";
 
 export interface ProgressState {
   completedKanaRows: string[];
@@ -48,6 +49,7 @@ export const useProgressStore = create<ProgressState>()(
     {
       name: "samido_progress_v1",
       version: 1,
+      storage: safeLocalStorage,
     },
   ),
 );

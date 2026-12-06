@@ -270,7 +270,7 @@ export default function NotFoundPage() {
                 Katalog Kanji N5
               </h2>
               <p className="mt-1 text-xs text-nezumi">
-                Telusuri ±100 kanji N5 beserta Onyomi, Kunyomi, dan goresan.
+                Telusuri 106 kanji N5 beserta Onyomi, Kunyomi, dan goresan.
               </p>
             </div>
             <span className="mt-4 text-xs font-semibold text-sumi">

@@ -58,19 +58,29 @@ export function ReadingPreferenceControls() {
 }
 
 function renderInlineMarkdown(md: string): React.ReactNode {
-  const parts = md.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  const parts = md.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g);
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={idx} className="font-bold text-sumi">
-          <FuriganaText text={part.slice(2, -2)} />
+          {renderInlineMarkdown(part.slice(2, -2))}
         </strong>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code
+          key={idx}
+          className="rounded-[2px] border border-hai bg-washi px-1 py-0.5 font-serif text-[0.92em] text-sumi"
+        >
+          <FuriganaText text={part.slice(1, -1)} />
+        </code>
       );
     }
     if (part.startsWith("*") && part.endsWith("*")) {
       return (
         <em key={idx} className="italic text-sumi">
-          <FuriganaText text={part.slice(1, -1)} />
+          {renderInlineMarkdown(part.slice(1, -1))}
         </em>
       );
     }

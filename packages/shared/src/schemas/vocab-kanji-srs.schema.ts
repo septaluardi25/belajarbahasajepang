@@ -73,6 +73,7 @@ export const kanjiExampleSeedSchema = z.object({
 export const kanjiSeedItemSchema = z.object({
   character: z.string().length(1),
   meaning_id: z.string().min(1).max(255),
+  mnemonic_id: z.string().min(10).max(300).optional(),
   onyomi: z.array(z.string().min(1)),
   kunyomi: z.array(z.string().min(1)),
   stroke_count: z.number().int().min(1).max(30),
@@ -121,6 +122,7 @@ export interface KanjiExampleDto {
 }
 
 export interface KanjiDetailData extends KanjiSummaryDto {
+  mnemonicId?: string;
   examples: KanjiExampleDto[];
 }
 

@@ -20,6 +20,15 @@ export function AudioButton({
 }: AudioButtonProps) {
   const available = useJapaneseVoiceAvailable();
   const [playing, setPlaying] = React.useState(false);
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   if (!available) {
     return null;
@@ -27,9 +36,15 @@ export function AudioButton({
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
     setPlaying(true);
     speakJapanese(text);
-    window.setTimeout(() => setPlaying(false), 650);
+    timerRef.current = window.setTimeout(() => {
+      setPlaying(false);
+      timerRef.current = null;
+    }, 650);
   };
 
   const sizeClasses = {

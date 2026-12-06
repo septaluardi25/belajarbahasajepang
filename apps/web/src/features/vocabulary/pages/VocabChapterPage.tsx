@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Layers, Plus } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Check, Info, Layers, Plus } from "lucide-react";
 import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 
@@ -22,6 +22,29 @@ const POS_LABELS: Record<string, string> = {
   expression: "Ungkapan",
   particle: "Partikel",
 };
+
+const TRICKY_GROUP1_IRU_ERU = new Set([
+  "かえります",
+  "きります",
+  "はいります",
+  "しります",
+  "いります",
+  "はしります",
+  "へります",
+]);
+
+function getVocabExceptionNote(
+  kana: string,
+  partOfSpeech: string,
+): string | null {
+  if (partOfSpeech === "na_adj" && kana.endsWith("い")) {
+    return "Pengecualian: Kata Sifat-na meski berakhiran い (negatif: ～じゃありません)";
+  }
+  if (partOfSpeech === "verb_1" && TRICKY_GROUP1_IRU_ERU.has(kana)) {
+    return "Pengecualian: Verba Grup I meski berakhiran -iru/-eru (bentuk て: ～って)";
+  }
+  return null;
+}
 
 export default function VocabChapterPage() {
   const { bab } = useParams<{ bab: string }>();
@@ -134,10 +157,46 @@ export default function VocabChapterPage() {
         </Button>
       </header>
 
+      {/* Legenda Kelas Kata (EXP-06) */}
+      <details className="rounded-[6px] border border-hai bg-kinari px-4 py-3 text-xs text-sumi">
+        <summary className="flex cursor-pointer items-center gap-2 font-semibold text-sumi select-none">
+          <Info className="h-3.5 w-3.5 text-shu" aria-hidden="true" />
+          <span>Panduan Arti Label Kelas Kata (Verba I–III, KS-i, KS-na)</span>
+        </summary>
+        <div className="mt-3 grid grid-cols-1 gap-2 border-t border-hai pt-3 text-nezumi sm:grid-cols-2">
+          <p className="m-0">
+            <strong className="text-sumi">Verba I (Godan):</strong> konjugasi
+            mengikuti bunyi sebelum <span lang="ja">ます</span> (mis.{" "}
+            <span lang="ja">書きます → 書いて</span>).
+          </p>
+          <p className="m-0">
+            <strong className="text-sumi">Verba II (Ichidan):</strong> cukup
+            buang <span lang="ja">ます</span> lalu tambah{" "}
+            <span lang="ja">て / ない / た</span>.
+          </p>
+          <p className="m-0">
+            <strong className="text-sumi">Verba III (Tidak Beraturan):</strong>{" "}
+            hanya <span lang="ja">します</span> dan <span lang="ja">来ます</span>{" "}
+            beserta turunannya.
+          </p>
+          <p className="m-0">
+            <strong className="text-sumi">KS-i vs KS-na:</strong> KS-i berubah
+            jadi <span lang="ja">～くないです</span>; KS-na berubah jadi{" "}
+            <span lang="ja">～じゃありません</span> &amp; memakai{" "}
+            <span lang="ja">な</span> di depan kata benda.
+          </p>
+        </div>
+      </details>
+
       {/* Vocabulary Table/List */}
       <div className="overflow-hidden rounded-[6px] border border-hai bg-kinari shadow-paper">
         <div className="divide-y divide-hai">
-          {data.items.map((item, idx) => (
+          {data.items.map((item, idx) => {
+            const exceptionNote = getVocabExceptionNote(
+              item.kana,
+              item.partOfSpeech,
+            );
+            return (
             <div
               key={item.id}
               className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-washi/70 sm:px-6"
@@ -173,17 +232,27 @@ export default function VocabChapterPage() {
                   <p className="mt-0.5 text-sm font-medium text-sumi">
                     {item.meaningId}
                   </p>
+                  {exceptionNote ? (
+                    <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-shu">
+                      <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>{exceptionNote}</span>
+                    </p>
+                  ) : null}
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5">
+                {exceptionNote ? (
+                  <Badge variant="kincha">Pengecualian</Badge>
+                ) : null}
                 <Badge variant="outline">
                   {POS_LABELS[item.partOfSpeech] ?? item.partOfSpeech}
                 </Badge>
                 <AudioButton text={item.kana} size="sm" />
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

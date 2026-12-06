@@ -13,7 +13,6 @@ import { LoadingState } from "../../../components/common/LoadingState";
 import { HankoStamp } from "../../../components/japanese/HankoStamp";
 import { Button } from "../../../components/ui/button";
 import { cn } from "../../../lib/utils";
-import { useQuizStore } from "../../../stores/quiz.store";
 import { useGrammarLessons } from "../../grammar/api/grammar.api";
 import { useCreateQuiz } from "../../kana-test/api/quizzes.api";
 
@@ -26,14 +25,14 @@ const TOPIC_OPTIONS: Array<{
   {
     value: "particle",
     title: "Fokus Partikel",
-    jp: "助詞 (は・も・の・に・へ・で・と)",
+    jp: "助詞 (は・が・を・に・で・へ・も・の・と)",
     desc: "Latihan penempatan partikel fungsi kalimat secara tepat.",
   },
   {
     value: "verb",
     title: "Konjugasi Verba",
-    jp: "動詞 (ます・ません・ました)",
-    desc: "Latihan perubahan kata kerja bentuk sopan & struktur S-O-P.",
+    jp: "動詞 (ます・て・ない・辞書形・た)",
+    desc: "Latihan perubahan kata kerja bentuk sopan, sambung, kamus & lampau.",
   },
   {
     value: "adjective",
@@ -58,7 +57,6 @@ export default function GrammarQuizSetupPage() {
 
   const lessonsQuery = useGrammarLessons();
   const createQuizMutation = useCreateQuiz();
-  const setSessionId = useQuizStore((s) => s.setSessionId);
 
   const {
     control,
@@ -104,7 +102,6 @@ export default function GrammarQuizSetupPage() {
         kind: "grammar",
         config: values,
       });
-      setSessionId(created.sessionId);
       void navigate(`/tes/tata-bahasa/${created.sessionId}`);
     } catch (err) {
       toast.error(
@@ -125,7 +122,7 @@ export default function GrammarQuizSetupPage() {
       <header className="flex flex-col justify-between gap-4 border-b border-hai pb-6 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-shu">
-            Fitur 4 • 文法テスト (JLPT N5)
+            Fitur 4 • <span lang="ja">文法テスト</span> (JLPT N5)
           </p>
           <h1 className="mt-1 font-serif text-2xl font-bold text-sumi sm:text-3xl">
             Tes Tata Bahasa Dasar N5

@@ -50,11 +50,13 @@ export default function GrammarQuizSessionPage() {
   const submitAnswerMutation = useSubmitQuizAnswer(sessionId);
   const finishQuizMutation = useFinishQuiz(sessionId);
 
-  const questions: QuizQuestionClientDto[] =
-    cachedInit?.questions ?? detailQuery.data?.questions ?? [];
+  const questions: QuizQuestionClientDto[] = React.useMemo(
+    () => cachedInit?.questions ?? detailQuery.data?.questions ?? [],
+    [cachedInit?.questions, detailQuery.data?.questions],
+  );
   const total = cachedInit?.total ?? detailQuery.data?.total ?? questions.length;
 
-  const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [manualIndex, setManualIndex] = React.useState<number | null>(null);
   const [selectedOption, setSelectedOption] = React.useState<string | null>(
     null
   );
@@ -67,6 +69,27 @@ export default function GrammarQuizSessionPage() {
     React.useState<SubmitQuizAnswerResponseData | null>(null);
 
   const conjugationInputRef = React.useRef<HTMLInputElement | null>(null);
+
+  const firstUnansweredPos = React.useMemo(() => {
+    const answeredSet = new Set(detailQuery.data?.answeredIndexes ?? []);
+    return questions.findIndex((q) => !answeredSet.has(q.index));
+  }, [detailQuery.data?.answeredIndexes, questions]);
+
+  const currentIndex =
+    manualIndex !== null
+      ? manualIndex
+      : firstUnansweredPos >= 0
+        ? firstUnansweredPos
+        : 0;
+
+  const allAnsweredPendingFinish =
+    !feedback &&
+    manualIndex === null &&
+    detailQuery.data?.kind === "grammar" &&
+    detailQuery.data.finishedAt === null &&
+    questions.length > 0 &&
+    firstUnansweredPos === -1;
+
   const currentQuestion = questions[currentIndex] ?? null;
 
   // Bind wanakana live Hiragana conversion when on a conjugation question
@@ -120,7 +143,7 @@ export default function GrammarQuizSessionPage() {
     }
 
     if (currentIndex + 1 < questions.length) {
-      setCurrentIndex((prev) => prev + 1);
+      setManualIndex(currentIndex + 1);
       setSelectedOption(null);
       setConjugationInput("");
       setSelectedChipIndexes([]);
@@ -224,6 +247,25 @@ export default function GrammarQuizSessionPage() {
     return <LoadingState label="Memuat lembar soal Tata Bahasa..." />;
   }
 
+  if (detailQuery.data && detailQuery.data.kind !== "grammar") {
+    const targetPath = detailQuery.data.finishedAt
+      ? `/tes/kana/${sessionId}/hasil`
+      : `/tes/kana/${sessionId}`;
+    return (
+      <div className="mx-auto max-w-xl rounded-[6px] border border-hai bg-kinari p-6 text-center shadow-paper">
+        <p className="font-serif text-lg font-bold text-sumi">
+          Sesi #{sessionId} adalah Tes Kana, bukan Tes Tata Bahasa.
+        </p>
+        <Link
+          to={targetPath}
+          className="mt-4 inline-flex items-center gap-2 rounded-[4px] bg-shu px-4 py-2 text-xs font-medium text-kinari"
+        >
+          Buka Sesi Tes Kana →
+        </Link>
+      </div>
+    );
+  }
+
   if (detailQuery.data?.finishedAt) {
     return (
       <div className="mx-auto max-w-xl rounded-[6px] border border-hai bg-kinari p-6 text-center shadow-paper">
@@ -236,6 +278,42 @@ export default function GrammarQuizSessionPage() {
         >
           Lihat Hasil Evaluasi →
         </Link>
+      </div>
+    );
+  }
+
+  if (allAnsweredPendingFinish) {
+    return (
+      <div className="mx-auto max-w-xl space-y-4 rounded-[6px] border border-hai bg-kinari p-6 text-center shadow-paper">
+        <p className="font-serif text-lg font-bold text-sumi">
+          Seluruh soal pada sesi #{sessionId} sudah terjawab.
+        </p>
+        <p className="text-xs text-nezumi">
+          Klik tombol di bawah ini untuk menyelesaikan sesi dan menyimpan hasil
+          evaluasi ke riwayat skor Anda.
+        </p>
+        <Button
+          type="button"
+          disabled={finishQuizMutation.isPending}
+          onClick={async () => {
+            try {
+              await finishQuizMutation.mutateAsync();
+              void navigate(`/tes/tata-bahasa/${sessionId}/hasil`, {
+                replace: true,
+              });
+            } catch (err) {
+              toast.error(
+                err instanceof Error
+                  ? err.message
+                  : "Gagal menyelesaikan sesi tes.",
+              );
+            }
+          }}
+        >
+          {finishQuizMutation.isPending
+            ? "Menyimpan Skor..."
+            : "Selesaikan & Lihat Hasil →"}
+        </Button>
       </div>
     );
   }
@@ -618,7 +696,7 @@ export default function GrammarQuizSessionPage() {
                 )}
 
                 <p className="text-xs leading-relaxed text-sumi">
-                  {feedback.explanation}
+                  <FuriganaText text={feedback.explanation} />
                 </p>
 
                 {feedback.lessonChapter ? (

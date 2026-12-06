@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 import type { LocalQuizSession } from "../lib/quiz-engine";
+import { safeLocalStorage } from "../lib/safe-storage";
 
 const MAX_STORED_SESSIONS = 200;
 
@@ -137,6 +138,7 @@ export const useQuizHistoryStore = create<QuizHistoryState>()(
     {
       name: "samido_quiz_history_v1",
       version: 1,
+      storage: safeLocalStorage,
     },
   ),
 );

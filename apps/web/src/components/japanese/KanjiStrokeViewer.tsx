@@ -127,6 +127,7 @@ export function KanjiStrokeViewer({
   }, [kanjivgFile]);
 
   React.useLayoutEffect(() => {
+    pathRefs.current.length = strokes.length;
     if (strokes.length === 0) return;
     const measured = strokes.map((_, i) => {
       const el = pathRefs.current[i];
@@ -139,27 +140,33 @@ export function KanjiStrokeViewer({
     setPathLengths(measured);
   }, [strokes]);
 
+  // Stop playback cleanly outside state updater once final stroke is reached (DEP-02)
+  React.useEffect(() => {
+    if (isPlaying && strokes.length > 0 && visibleCount >= strokes.length) {
+      const finishTimer = window.setTimeout(() => {
+        setIsPlaying(false);
+      }, prefersReducedMotion ? 200 : 600);
+      return () => window.clearTimeout(finishTimer);
+    }
+  }, [isPlaying, strokes.length, visibleCount, prefersReducedMotion]);
+
   // Playback interval advancing 1 stroke at a time
   React.useEffect(() => {
-    if (!isPlaying || strokes.length === 0) return;
+    if (!isPlaying || strokes.length === 0 || visibleCount >= strokes.length) {
+      return;
+    }
 
     const intervalMs = prefersReducedMotion ? 450 : 750;
     const timer = window.setInterval(() => {
-      setVisibleCount((prev) => {
-        if (prev >= strokes.length) {
-          setIsPlaying(false);
-          return prev;
-        }
-        return prev + 1;
-      });
+      setVisibleCount((prev) => Math.min(prev + 1, strokes.length));
     }, intervalMs);
 
     return () => window.clearInterval(timer);
-  }, [isPlaying, strokes.length, prefersReducedMotion]);
+  }, [isPlaying, strokes.length, visibleCount, prefersReducedMotion]);
 
   const handlePlay = () => {
     if (strokes.length === 0) return;
-    if (visibleCount >= strokes.length) {
+    if (visibleCount === 0 || visibleCount >= strokes.length) {
       setVisibleCount(1);
     }
     setIsPlaying(true);

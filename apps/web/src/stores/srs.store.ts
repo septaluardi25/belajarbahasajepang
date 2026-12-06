@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 import { calculateSm2Schedule, isSameWibDay } from "../lib/sm2";
+import { safeLocalStorage } from "../lib/safe-storage";
 
 export type LocalSrsItemType = "vocab" | "kanji";
 
@@ -183,6 +184,7 @@ export const useSrsStore = create<SrsState>()(
     {
       name: "samido_srs_v1",
       version: 1,
+      storage: safeLocalStorage,
     },
   ),
 );

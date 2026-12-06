@@ -129,6 +129,7 @@ export function useKanjiDetail(char: string | null) {
       id: item.id,
       character: item.character,
       meaningId: item.meaning_id,
+      mnemonicId: item.mnemonic_id,
       onyomi: item.onyomi,
       kunyomi: item.kunyomi,
       strokeCount: item.stroke_count,

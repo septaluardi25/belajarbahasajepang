@@ -7,8 +7,8 @@ Baca dokumen:
 - `docs/API_DOCUMENTATION.md`
 
 
-cek materi, jika menurutmu masih ada kurang atau ada yang perlu diperbaiki berikan sugesti
-saya ingin megubah seluruh sistem menjadi tanpa login, data hanya tersimpan di local storage dengan zustand persist
+siapkan untuk deploy di vercel
+ review code, dan bug 
 
 
 

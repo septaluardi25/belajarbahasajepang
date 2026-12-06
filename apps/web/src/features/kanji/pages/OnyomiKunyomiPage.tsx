@@ -279,6 +279,69 @@ export default function OnyomiKunyomiPage() {
         </div>
       </section>
 
+      {/* Special Exceptions: Jukujikun & Rendaku (EXP-05) */}
+      <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article className="space-y-3 rounded-[6px] border border-hai bg-kinari p-6 shadow-paper">
+          <div className="flex items-center justify-between border-b border-hai pb-2.5">
+            <h2 className="font-serif text-lg font-bold text-sumi">
+              Pengecualian 1: Bacaan Khusus (<span lang="ja">熟字訓</span>)
+            </h2>
+            <Badge variant="kincha">Jukujikun</Badge>
+          </div>
+          <p className="text-xs leading-relaxed text-sumi/90">
+            Beberapa gabungan kanji dibaca sebagai <strong>satu kosakata asli Jepang yang utuh</strong> tanpa mengikuti Onyomi maupun Kunyomi tiap hurufnya. Kata-kata ini wajib dihafal sebagai satu kesatuan:
+          </p>
+          <ul className="space-y-1.5 rounded-[4px] border border-hai bg-washi p-3.5 text-xs text-sumi">
+            <li>
+              <strong lang="ja" className="font-serif text-sm">今日</strong> (
+              <span lang="ja">きょう</span> / <em>kyou</em>) = hari ini
+            </li>
+            <li>
+              <strong lang="ja" className="font-serif text-sm">明日</strong> (
+              <span lang="ja">あした</span> / <em>ashita</em>) = besok
+            </li>
+            <li>
+              <strong lang="ja" className="font-serif text-sm">大人</strong> (
+              <span lang="ja">おとな</span> / <em>otona</em>) = orang dewasa
+            </li>
+            <li>
+              <strong lang="ja" className="font-serif text-sm">一人・二人</strong> (
+              <span lang="ja">ひとり・ふたり</span>) = satu orang · dua orang
+            </li>
+          </ul>
+        </article>
+
+        <article className="space-y-3 rounded-[6px] border border-hai bg-kinari p-6 shadow-paper">
+          <div className="flex items-center justify-between border-b border-hai pb-2.5">
+            <h2 className="font-serif text-lg font-bold text-sumi">
+              Pengecualian 2: Perubahan Bunyi (<span lang="ja">連濁</span>)
+            </h2>
+            <Badge variant="outline">Rendaku</Badge>
+          </div>
+          <p className="text-xs leading-relaxed text-sumi/90">
+            Saat dua kanji bergabung menjadi kata majemuk, bunyi awal kanji kedua sering berubah menjadi bersuara (mendapat tanda <em>dakuten</em> <span lang="ja">゛</span>) agar lebih halus diucapkan:
+          </p>
+          <ul className="space-y-1.5 rounded-[4px] border border-hai bg-washi p-3.5 text-xs text-sumi">
+            <li>
+              <strong lang="ja" className="font-serif text-sm">花 + 火 → 花火</strong> (
+              <span lang="ja">はな + ひ → はなび</span> / <em>hanabi</em>) = kembang api
+            </li>
+            <li>
+              <strong lang="ja" className="font-serif text-sm">本 + 棚 → 本棚</strong> (
+              <span lang="ja">ほん + たな → ほんだな</span> / <em>hondana</em>) = rak buku
+            </li>
+            <li>
+              <strong lang="ja" className="font-serif text-sm">人 + 々 → 人々</strong> (
+              <span lang="ja">ひと + ひと → ひとびと</span> / <em>hitobito</em>) = orang-orang
+            </li>
+            <li>
+              <strong lang="ja" className="font-serif text-sm">青 + 空 → 青空</strong> (
+              <span lang="ja">あお + そら → あおぞら</span> / <em>aozora</em>) = langit biru
+            </li>
+          </ul>
+        </article>
+      </section>
+
       {/* Footer Tip */}
       <div className="flex flex-col justify-between gap-4 rounded-[6px] border border-hai bg-washi p-5 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3">
@@ -293,7 +356,7 @@ export default function OnyomiKunyomiPage() {
         </div>
         <Link to="/kanji">
           <Button size="sm" className="shrink-0">
-            Jelajahi 100 Kanji N5 →
+            Jelajahi 106 Kanji N5 →
           </Button>
         </Link>
       </div>

@@ -16,7 +16,6 @@ import { HankoStamp } from "../../../components/japanese/HankoStamp";
 import { Badge } from "../../../components/ui/badge";
 import { Button } from "../../../components/ui/button";
 import { cn } from "../../../lib/utils";
-import { useQuizStore } from "../../../stores/quiz.store";
 import {
   useCreateQuiz,
   useQuizDetail,
@@ -40,7 +39,6 @@ export default function GrammarQuizResultPage() {
   const { id: rawId } = useParams<{ id: string }>();
   const sessionId = Number(rawId);
   const navigate = useNavigate();
-  const setSessionId = useQuizStore((s) => s.setSessionId);
 
   const { data, isLoading, isError } = useQuizDetail(sessionId);
   const retryMutation = useCreateQuiz();
@@ -61,6 +59,22 @@ export default function GrammarQuizResultPage() {
     );
   }
 
+  if (data.kind !== "grammar") {
+    return (
+      <div className="mx-auto max-w-xl rounded-[6px] border border-hai bg-kinari p-6 text-center shadow-paper">
+        <p className="font-serif text-lg font-bold text-sumi">
+          Hasil sesi #{sessionId} adalah Tes Kana, bukan Tes Tata Bahasa.
+        </p>
+        <Link
+          to={`/tes/kana/${sessionId}/hasil`}
+          className="mt-4 inline-flex items-center gap-2 rounded-[4px] bg-shu px-4 py-2 text-xs font-medium text-kinari"
+        >
+          Buka Hasil Tes Kana →
+        </Link>
+      </div>
+    );
+  }
+
   const stampChar =
     data.scorePercent >= 80 ? "優" : data.scorePercent >= 60 ? "良" : "可";
 
@@ -70,7 +84,6 @@ export default function GrammarQuizResultPage() {
         kind: "grammar",
         config: { retryFromSessionId: data.sessionId },
       });
-      setSessionId(created.sessionId);
       void navigate(`/tes/tata-bahasa/${created.sessionId}`);
     } catch (err) {
       toast.error(
@@ -88,7 +101,7 @@ export default function GrammarQuizResultPage() {
         <div className="flex flex-col justify-between gap-6 border-b border-hai pb-6 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-shu">
-              Lembar Evaluasi Tata Bahasa • 成績表
+              Lembar Evaluasi Tata Bahasa • <span lang="ja">成績表</span>
             </p>
             <h1 className="mt-1 font-serif text-2xl font-bold text-sumi sm:text-3xl">
               Hasil Tes Tata Bahasa N5
@@ -297,7 +310,7 @@ export default function GrammarQuizResultPage() {
                 </div>
 
                 <p className="text-xs leading-relaxed text-sumi/90">
-                  {item.explanation}
+                  <FuriganaText text={item.explanation} />
                 </p>
               </div>
             ))}

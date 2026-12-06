@@ -36,11 +36,13 @@ export default function KanaQuizSessionPage() {
   const submitAnswerMutation = useSubmitQuizAnswer(sessionId);
   const finishQuizMutation = useFinishQuiz(sessionId);
 
-  const questions: QuizQuestionClientDto[] =
-    cachedInit?.questions ?? detailQuery.data?.questions ?? [];
+  const questions: QuizQuestionClientDto[] = React.useMemo(
+    () => cachedInit?.questions ?? detailQuery.data?.questions ?? [],
+    [cachedInit?.questions, detailQuery.data?.questions],
+  );
   const total = cachedInit?.total ?? detailQuery.data?.total ?? questions.length;
 
-  const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [manualIndex, setManualIndex] = React.useState<number | null>(null);
   const [typedAnswer, setTypedAnswer] = React.useState("");
   const [selectedOption, setSelectedOption] = React.useState<string | null>(
     null
@@ -49,6 +51,26 @@ export default function KanaQuizSessionPage() {
     React.useState<SubmitQuizAnswerResponseData | null>(null);
 
   const inputRef = React.useRef<HTMLInputElement | null>(null);
+
+  const firstUnansweredPos = React.useMemo(() => {
+    const answeredSet = new Set(detailQuery.data?.answeredIndexes ?? []);
+    return questions.findIndex((q) => !answeredSet.has(q.index));
+  }, [detailQuery.data?.answeredIndexes, questions]);
+
+  const currentIndex =
+    manualIndex !== null
+      ? manualIndex
+      : firstUnansweredPos >= 0
+        ? firstUnansweredPos
+        : 0;
+
+  const allAnsweredPendingFinish =
+    !feedback &&
+    manualIndex === null &&
+    detailQuery.data?.kind === "kana" &&
+    detailQuery.data.finishedAt === null &&
+    questions.length > 0 &&
+    firstUnansweredPos === -1;
 
   const currentQuestion = questions[currentIndex] ?? null;
 
@@ -91,7 +113,7 @@ export default function KanaQuizSessionPage() {
     }
 
     if (currentIndex + 1 < questions.length) {
-      setCurrentIndex((prev) => prev + 1);
+      setManualIndex(currentIndex + 1);
       setTypedAnswer("");
       setSelectedOption(null);
       setFeedback(null);
@@ -150,6 +172,25 @@ export default function KanaQuizSessionPage() {
     return <LoadingState label="Memuat lembar soal tes Kana..." />;
   }
 
+  if (detailQuery.data && detailQuery.data.kind !== "kana") {
+    const targetPath = detailQuery.data.finishedAt
+      ? `/tes/tata-bahasa/${sessionId}/hasil`
+      : `/tes/tata-bahasa/${sessionId}`;
+    return (
+      <div className="mx-auto max-w-xl rounded-[6px] border border-hai bg-kinari p-6 text-center shadow-paper">
+        <p className="font-serif text-lg font-bold text-sumi">
+          Sesi #{sessionId} adalah Tes Tata Bahasa, bukan Tes Kana.
+        </p>
+        <Link
+          to={targetPath}
+          className="mt-4 inline-flex items-center gap-2 rounded-[4px] bg-shu px-4 py-2 text-xs font-medium text-kinari"
+        >
+          Buka Sesi Tes Tata Bahasa →
+        </Link>
+      </div>
+    );
+  }
+
   if (detailQuery.data?.finishedAt) {
     return (
       <div className="mx-auto max-w-xl rounded-[6px] border border-hai bg-kinari p-6 text-center shadow-paper">
@@ -162,6 +203,40 @@ export default function KanaQuizSessionPage() {
         >
           Lihat Hasil Evaluasi →
         </Link>
+      </div>
+    );
+  }
+
+  if (allAnsweredPendingFinish) {
+    return (
+      <div className="mx-auto max-w-xl space-y-4 rounded-[6px] border border-hai bg-kinari p-6 text-center shadow-paper">
+        <p className="font-serif text-lg font-bold text-sumi">
+          Seluruh soal pada sesi #{sessionId} sudah terjawab.
+        </p>
+        <p className="text-xs text-nezumi">
+          Klik tombol di bawah ini untuk menyelesaikan sesi dan menyimpan hasil
+          akhir ke riwayat skor Anda.
+        </p>
+        <Button
+          type="button"
+          disabled={finishQuizMutation.isPending}
+          onClick={async () => {
+            try {
+              await finishQuizMutation.mutateAsync();
+              void navigate(`/tes/kana/${sessionId}/hasil`, { replace: true });
+            } catch (err) {
+              toast.error(
+                err instanceof Error
+                  ? err.message
+                  : "Gagal menyelesaikan sesi tes.",
+              );
+            }
+          }}
+        >
+          {finishQuizMutation.isPending
+            ? "Menyimpan Skor..."
+            : "Selesaikan & Lihat Hasil →"}
+        </Button>
       </div>
     );
   }

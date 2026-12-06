@@ -578,7 +578,7 @@ export default function DashboardPage() {
             )}
           </section>
 
-          {/* Right: Pintasan Materi & Latihan + Info Akun */}
+          {/* Right: Pintasan Materi & Latihan + Info Penyimpanan Lokal */}
           <aside className="flex flex-col gap-4 lg:col-span-5">
             <section className="rounded-[6px] border border-hai bg-kinari p-5 sm:p-6">
               <div className="mb-3 flex items-center justify-between border-b border-hai pb-2.5">
