@@ -5,7 +5,7 @@ import { persist } from "zustand/middleware";
 import { calculateSm2Schedule, isSameWibDay } from "../lib/sm2";
 import { safeLocalStorage } from "../lib/safe-storage";
 
-export type LocalSrsItemType = "vocab" | "kanji";
+export type LocalSrsItemType = "vocab" | "kanji" | "thematic";
 
 export interface LocalSrsCard {
   cardId: number;

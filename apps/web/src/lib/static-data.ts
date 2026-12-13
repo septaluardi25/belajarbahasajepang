@@ -4,6 +4,7 @@ import type {
   KanaSeedItem,
   KanaWordSeedItem,
   KanjiSeedItem,
+  ThematicLessonSeed,
   VocabularySeedItem,
 } from "@samido/shared";
 
@@ -109,4 +110,8 @@ export async function loadKanjiData(): Promise<StaticKanjiItem[]> {
     ...item,
     id: idx + 1,
   }));
+}
+
+export async function loadThematicLessonsData(): Promise<ThematicLessonSeed[]> {
+  return fetchStaticJson<ThematicLessonSeed[]>("/data/thematic_lessons.json");
 }

@@ -135,13 +135,13 @@ export interface KanjiListData {
 export const SRS_GRADES = ["again", "hard", "good", "easy"] as const;
 export type SrsGrade = (typeof SRS_GRADES)[number];
 
-export const SRS_DECK_SOURCES = ["lesson", "kanji_group"] as const;
+export const SRS_DECK_SOURCES = ["lesson", "kanji_group", "thematic"] as const;
 export type SrsDeckSource = (typeof SRS_DECK_SOURCES)[number];
 
 export const addSrsDeckSchema = z
   .object({
     source: z.enum(SRS_DECK_SOURCES),
-    ref: z.string().trim().min(1).max(32),
+    ref: z.string().trim().min(1).max(48),
   })
   .refine(
     (val) => {
@@ -149,11 +149,14 @@ export const addSrsDeckSchema = z
         const n = Number(val.ref);
         return Number.isInteger(n) && n >= 1 && n <= 25;
       }
-      return (KANJI_GROUPS as readonly string[]).includes(val.ref);
+      if (val.source === "kanji_group") {
+        return (KANJI_GROUPS as readonly string[]).includes(val.ref);
+      }
+      return /^[a-z0-9-]+$/.test(val.ref);
     },
     {
       message:
-        "Ref tidak valid (gunakan angka 1..25 untuk lesson atau group_key untuk kanji_group)",
+        "Ref tidak valid (gunakan angka 1..25 untuk lesson, group_key untuk kanji_group, atau slug untuk thematic)",
     }
   );
 
@@ -172,7 +175,7 @@ export interface AddSrsDeckResponseData {
 
 export interface SrsDueCardDto {
   cardId: number;
-  itemType: "vocab" | "kanji";
+  itemType: "vocab" | "kanji" | "thematic";
   isNew: boolean;
   front: {
     primary: string;

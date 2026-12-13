@@ -9,6 +9,8 @@ import {
   kanaSeedListSchema,
   kanaWordSeedListSchema,
   kanjiSeedListSchema,
+  THEMATIC_GROUPS,
+  thematicLessonSeedListSchema,
   vocabularySeedListSchema,
 } from "@samido/shared";
 
@@ -26,7 +28,7 @@ const DAKUTEN_HANDAKUTEN_RE =
 const YOON_RE = /[ゃゅょャュョ]/;
 const SOKUON_OR_LONG_RE = /[っッー]/;
 
-describe("content-integrity — Validasi 6 Dataset Materi Statis & 106 SVG KanjiVG", () => {
+describe("content-integrity — Validasi 7 Dataset Materi Statis & 106 SVG KanjiVG", () => {
   it("kana.json valid terhadap Zod, berjumlah 211 huruf, >= 2 contoh kata, dan catatan huruf mirip lengkap", () => {
     const parsed = kanaSeedListSchema.parse(loadJson("kana.json"));
     assert.equal(parsed.length, 211);
@@ -293,6 +295,74 @@ describe("content-integrity — Validasi 6 Dataset Materi Statis & 106 SVG Kanji
         pathCount,
         k.stroke_count,
         `Mismatch jumlah goresan untuk ${k.character} (${k.kanjivg_file}): JSON=${k.stroke_count} vs SVG=${pathCount}`,
+      );
+    }
+  });
+
+  it("thematic_lessons.json valid (13 modul, 5 kelompok, >= 220 entri, 0 duplikat ID, pengecualian kunci bertanda)", () => {
+    const parsed = thematicLessonSeedListSchema.parse(
+      loadJson("thematic_lessons.json"),
+    );
+    assert.equal(parsed.length, 13, `Jumlah modul tematik ${parsed.length} (!== 13)`);
+
+    const slugs = new Set<string>();
+    const groupsSeen = new Set<string>();
+    const itemIds = new Set<string>();
+    const allItemsByKana = new Map<string, boolean>();
+    let totalItems = 0;
+
+    for (const lesson of parsed) {
+      assert.equal(slugs.has(lesson.slug), false, `Slug tematik duplikat: ${lesson.slug}`);
+      slugs.add(lesson.slug);
+      groupsSeen.add(lesson.group_key);
+
+      for (const item of lesson.items) {
+        assert.equal(itemIds.has(item.id), false, `ID item tematik duplikat: ${item.id}`);
+        itemIds.add(item.id);
+        totalItems += 1;
+        if (item.is_exception) {
+          allItemsByKana.set(item.kana, true);
+        }
+      }
+    }
+
+    assert.ok(totalItems >= 220, `Total entri tematik hanya ${totalItems} (< 220)`);
+
+    for (const grp of THEMATIC_GROUPS) {
+      assert.ok(groupsSeen.has(grp), `Kelompok tematik ${grp} belum memiliki modul`);
+    }
+
+    const bySlug = new Map(parsed.map((l) => [l.slug, l]));
+    const requiredMinCounts: Array<[string, number]> = [
+      ["nama-hari", 8],
+      ["nama-bulan", 13],
+      ["tanggal", 31],
+      ["jam-dan-menit", 24],
+      ["waktu-relatif", 24],
+      ["warna", 12],
+    ];
+    for (const [reqSlug, minCount] of requiredMinCounts) {
+      const mod = bySlug.get(reqSlug);
+      assert.ok(mod, `Modul tematik wajib '${reqSlug}' tidak ditemukan`);
+      assert.ok(
+        mod.items.length >= minCount,
+        `Modul '${reqSlug}' hanya memiliki ${mod.items.length} entri (< ${minCount})`,
+      );
+    }
+
+    for (const keyExceptionKana of [
+      "しがつ",
+      "くがつ",
+      "よっか",
+      "はつか",
+      "よじ",
+      "いっぷん",
+      "さんびゃく",
+    ]) {
+      assert.equal(
+        allItemsByKana.get(keyExceptionKana),
+        true,
+        `Bacaan pengecualian '${keyExceptionKana}' wajib bertanda is_exception: true`,
       );
     }
   });

@@ -641,6 +641,23 @@ export default function DashboardPage() {
                 </Link>
 
                 <Link
+                  to="/kosakata?tab=tematik"
+                  className="flex items-center justify-between rounded-[4px] border border-hai bg-washi px-3.5 py-2.5 text-sm text-sumi no-underline transition-colors hover:border-sumi"
+                >
+                  <span className="flex items-center gap-2.5 font-medium">
+                    <Layers
+                      className="h-4 w-4 text-shu"
+                      aria-hidden="true"
+                    />
+                    <span>Pelajaran Tematik (Hari, Bulan, Jam, Warna)</span>
+                  </span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 text-nezumi"
+                    aria-hidden="true"
+                  />
+                </Link>
+
+                <Link
                   to="/kanji"
                   className="flex items-center justify-between rounded-[4px] border border-hai bg-washi px-3.5 py-2.5 text-sm text-sumi no-underline transition-colors hover:border-sumi"
                 >

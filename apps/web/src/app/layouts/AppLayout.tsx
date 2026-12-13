@@ -45,7 +45,7 @@ const DESKTOP_NAV_ITEMS: readonly NavItem[] = [
     matchPrefix: "/tes/tata-bahasa",
   },
   {
-    label: "Kosakata N5",
+    label: "Kosakata & Tematik N5",
     to: "/kosakata",
     icon: Layers,
     matchPrefix: "/kosakata",
@@ -129,6 +129,12 @@ function getTopbarContext(pathname: string): { badge: string; title: string } {
   if (pathname.startsWith("/tes/tata-bahasa")) {
     return { badge: "文試", title: "Tes Tata Bahasa Dasar N5" };
   }
+  if (pathname.startsWith("/kosakata/tematik")) {
+    return {
+      badge: "主題",
+      title: "Pelajaran Tematik & Referensi Harian N5",
+    };
+  }
   const vocabMatch = /^\/kosakata\/(\d+)/.exec(pathname);
   if (vocabMatch) {
     return {
@@ -137,7 +143,7 @@ function getTopbarContext(pathname: string): { badge: string; title: string } {
     };
   }
   if (pathname.startsWith("/kosakata")) {
-    return { badge: "語彙", title: "Daftar Kosakata N5 (Bab 1–25)" };
+    return { badge: "語彙", title: "Daftar Kosakata & Pelajaran Tematik N5" };
   }
   if (pathname.startsWith("/kanji")) {
     return { badge: "漢字", title: "Katalog 106 Kanji N5 & Urutan Goresan" };

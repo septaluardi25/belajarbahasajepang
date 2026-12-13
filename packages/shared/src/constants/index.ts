@@ -25,6 +25,15 @@ export const KANJI_GROUPS = [
 ] as const;
 export type KanjiGroup = (typeof KANJI_GROUPS)[number];
 
+export const THEMATIC_GROUPS = [
+  "waktu_kalender",
+  "angka_satuan",
+  "warna_alam",
+  "orang_tubuh",
+  "arah_ungkapan",
+] as const;
+export type ThematicGroup = (typeof THEMATIC_GROUPS)[number];
+
 export const QUIZ_KINDS = ["kana", "grammar"] as const;
 export type QuizKind = (typeof QUIZ_KINDS)[number];
 

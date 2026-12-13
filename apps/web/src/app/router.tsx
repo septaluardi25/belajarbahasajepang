@@ -34,6 +34,9 @@ const GrammarQuizResultPage = lazy(
 const VocabListPage = lazy(
   () => import("../features/vocabulary/pages/VocabListPage"),
 );
+const ThematicLessonPage = lazy(
+  () => import("../features/vocabulary/pages/ThematicLessonPage"),
+);
 const VocabChapterPage = lazy(
   () => import("../features/vocabulary/pages/VocabChapterPage"),
 );
@@ -86,6 +89,10 @@ export function AppRouter() {
             <Route path="tata-bahasa" element={<GrammarListPage />} />
             <Route path="tata-bahasa/:bab" element={<GrammarDetailPage />} />
             <Route path="kosakata" element={<VocabListPage />} />
+            <Route
+              path="kosakata/tematik/:slug"
+              element={<ThematicLessonPage />}
+            />
             <Route path="kosakata/:bab" element={<VocabChapterPage />} />
             <Route path="kanji" element={<KanjiListPage />} />
             <Route

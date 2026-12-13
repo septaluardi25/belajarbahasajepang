@@ -305,8 +305,20 @@ export default function SrsReviewPage() {
           <div className="rounded-[6px] border border-hai bg-kinari p-6 shadow-paper sm:p-10">
             <div className="flex items-center justify-between border-b border-hai pb-3">
               <div className="flex items-center gap-2">
-                <Badge variant={currentCard.itemType === "kanji" ? "shu" : "outline"}>
-                  {currentCard.itemType === "kanji" ? "Kanji N5" : "Kosakata"}
+                <Badge
+                  variant={
+                    currentCard.itemType === "kanji"
+                      ? "shu"
+                      : currentCard.itemType === "thematic"
+                        ? "kincha"
+                        : "outline"
+                  }
+                >
+                  {currentCard.itemType === "kanji"
+                    ? "Kanji N5"
+                    : currentCard.itemType === "thematic"
+                      ? "Tematik"
+                      : "Kosakata"}
                 </Badge>
                 <Badge variant={currentCard.isNew ? "kincha" : "matcha"}>
                   {currentCard.isNew ? "Kartu Baru" : "Ulangan"}
@@ -337,9 +349,11 @@ export default function SrsReviewPage() {
               <div className="mt-4 flex justify-center">
                 <AudioButton
                   text={
-                    currentCard.itemType === "vocab" &&
-                    currentCard.front.secondary &&
-                    !currentCard.front.secondary.startsWith("Bab")
+                    (currentCard.itemType === "vocab" &&
+                      currentCard.front.secondary &&
+                      !currentCard.front.secondary.startsWith("Bab")) ||
+                    (currentCard.itemType === "thematic" &&
+                      /[\u3040-\u30ff]/.test(currentCard.front.secondary))
                       ? currentCard.front.secondary
                       : currentCard.front.primary
                   }

@@ -8,6 +8,9 @@ import type {
   SrsDueResponseData,
   SubmitSrsReviewInput,
   SubmitSrsReviewResponseData,
+  ThematicGroup,
+  ThematicLessonDetailData,
+  ThematicLessonSummaryDto,
   VocabularyItemDto,
   VocabularyLessonData,
 } from "@samido/shared";
@@ -15,8 +18,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { queryKeys } from "../../../lib/query-keys";
-import { loadKanjiData, loadVocabularyData } from "../../../lib/static-data";
+import {
+  loadKanjiData,
+  loadThematicLessonsData,
+  loadVocabularyData,
+} from "../../../lib/static-data";
 import { usePreferenceStore } from "../../../stores/preference.store";
+import { useProgressStore } from "../../../stores/progress.store";
 import { type AddSrsCardEntry, useSrsStore } from "../../../stores/srs.store";
 
 export type {
@@ -28,6 +36,9 @@ export type {
   SrsDueResponseData,
   SubmitSrsReviewInput,
   SubmitSrsReviewResponseData,
+  ThematicGroup,
+  ThematicLessonDetailData,
+  ThematicLessonSummaryDto,
   VocabularyLessonData,
 };
 
@@ -155,6 +166,149 @@ export function useKanjiDetail(char: string | null) {
   };
 }
 
+export function useThematicLessons(group?: ThematicGroup) {
+  const completedSlugs = useProgressStore((s) => s.completedThematicSlugs);
+  const srsCards = useSrsStore((s) => s.cards);
+
+  const query = useQuery({
+    queryKey: queryKeys.thematic.all,
+    queryFn: loadThematicLessonsData,
+    staleTime: Infinity,
+  });
+
+  const data = useMemo<
+    | {
+        items: ThematicLessonSummaryDto[];
+        totalCount: number;
+        completedCount: number;
+      }
+    | undefined
+  >(() => {
+    if (!query.data) return undefined;
+
+    const completedSet = new Set(completedSlugs ?? []);
+    const allSorted = [...query.data].sort((a, b) => a.sort_order - b.sort_order);
+
+    const mappedAll: ThematicLessonSummaryDto[] = allSorted.map((lesson) => ({
+      slug: lesson.slug,
+      groupKey: lesson.group_key,
+      title: lesson.title,
+      jpTitle: lesson.jp_title,
+      summary: lesson.summary,
+      layout: lesson.layout,
+      grammarRefChapter: lesson.grammar_ref_chapter,
+      sortOrder: lesson.sort_order,
+      itemCount: lesson.items.length,
+      isCompleted: completedSet.has(lesson.slug),
+      inSrsDeck:
+        lesson.items.length > 0 &&
+        lesson.items.every((it) =>
+          Boolean(srsCards[`thematic:${lesson.slug}:${it.id}`]),
+        ),
+    }));
+
+    const items = group
+      ? mappedAll.filter((item) => item.groupKey === group)
+      : mappedAll;
+
+    return {
+      items,
+      totalCount: mappedAll.length,
+      completedCount: mappedAll.filter((m) => m.isCompleted).length,
+    };
+  }, [query.data, group, completedSlugs, srsCards]);
+
+  return {
+    ...query,
+    data,
+  };
+}
+
+export function useThematicLessonDetail(slug: string | null) {
+  const completedSlugs = useProgressStore((s) => s.completedThematicSlugs);
+  const srsCards = useSrsStore((s) => s.cards);
+
+  const query = useQuery({
+    queryKey: queryKeys.thematic.all,
+    queryFn: loadThematicLessonsData,
+    staleTime: Infinity,
+    enabled: Boolean(slug),
+  });
+
+  const data = useMemo<
+    | {
+        lesson: ThematicLessonDetailData;
+        prevLesson: { slug: string; title: string } | null;
+        nextLesson: { slug: string; title: string } | null;
+      }
+    | undefined
+  >(() => {
+    if (!query.data || !slug) return undefined;
+
+    const sorted = [...query.data].sort((a, b) => a.sort_order - b.sort_order);
+    const idx = sorted.findIndex((l) => l.slug === slug);
+    if (idx === -1) return undefined;
+
+    const lesson = sorted[idx];
+    if (!lesson) return undefined;
+    const prev = idx > 0 ? sorted[idx - 1] ?? null : null;
+    const next = idx < sorted.length - 1 ? sorted[idx + 1] ?? null : null;
+    const completedSet = new Set(completedSlugs ?? []);
+
+    return {
+      lesson: {
+        slug: lesson.slug,
+        groupKey: lesson.group_key,
+        title: lesson.title,
+        jpTitle: lesson.jp_title,
+        summary: lesson.summary,
+        layout: lesson.layout,
+        tipMd: lesson.tip_md,
+        grammarRefChapter: lesson.grammar_ref_chapter,
+        sortOrder: lesson.sort_order,
+        itemCount: lesson.items.length,
+        isCompleted: completedSet.has(lesson.slug),
+        inSrsDeck:
+          lesson.items.length > 0 &&
+          lesson.items.every((it) =>
+            Boolean(srsCards[`thematic:${lesson.slug}:${it.id}`]),
+          ),
+        items: lesson.items.map((it) => ({
+          id: it.id,
+          kana: it.kana,
+          kanji: it.kanji,
+          romaji: it.romaji,
+          meaningId: it.meaning_id,
+          subGroup: it.sub_group ?? null,
+          pairPolite: it.pair_polite ?? null,
+          noteId: it.note_id ?? null,
+          isException: Boolean(it.is_exception),
+        })),
+      },
+      prevLesson: prev ? { slug: prev.slug, title: prev.title } : null,
+      nextLesson: next ? { slug: next.slug, title: next.title } : null,
+    };
+  }, [query.data, slug, completedSlugs, srsCards]);
+
+  const isNotFound =
+    Boolean(slug) && !query.isLoading && !query.isError && !data;
+
+  return {
+    ...query,
+    data,
+    isError: query.isError || isNotFound,
+  };
+}
+
+export function useToggleThematicLesson(slug: string) {
+  return useMutation({
+    mutationFn: async (completed: boolean): Promise<boolean> => {
+      useProgressStore.getState().toggleThematicLesson(slug, completed);
+      return completed;
+    },
+  });
+}
+
 export function useAddSrsDeck() {
   const queryClient = useQueryClient();
 
@@ -178,7 +332,7 @@ export function useAddSrsDeck() {
             itemRef: String(item.id),
           });
         }
-      } else {
+      } else if (input.source === "kanji_group") {
         const kanjiList = await loadKanjiData();
         const items = kanjiList
           .filter((k) => k.group_key === input.ref)
@@ -190,6 +344,18 @@ export function useAddSrsDeck() {
             itemType: "kanji",
             itemRef: item.character,
           });
+        }
+      } else {
+        const thematicList = await loadThematicLessonsData();
+        const lesson = thematicList.find((l) => l.slug === input.ref);
+        if (lesson) {
+          for (const item of lesson.items) {
+            entries.push({
+              cardKey: `thematic:${lesson.slug}:${item.id}`,
+              itemType: "thematic",
+              itemRef: `${lesson.slug}:${item.id}`,
+            });
+          }
         }
       }
 
@@ -206,13 +372,29 @@ export function useSrsDue() {
   return useQuery<SrsDueResponseData>({
     queryKey: queryKeys.srs.due,
     queryFn: async () => {
-      const [vocabList, kanjiList] = await Promise.all([
+      const [vocabList, kanjiList, thematicList] = await Promise.all([
         loadVocabularyData(),
         loadKanjiData(),
+        loadThematicLessonsData(),
       ]);
 
       const vocabById = new Map(vocabList.map((v) => [String(v.id), v]));
       const kanjiByChar = new Map(kanjiList.map((k) => [k.character, k]));
+      const thematicItemByRef = new Map<
+        string,
+        {
+          lessonTitle: string;
+          item: (typeof thematicList)[number]["items"][number];
+        }
+      >();
+      for (const lesson of thematicList) {
+        for (const item of lesson.items) {
+          thematicItemByRef.set(`${lesson.slug}:${item.id}`, {
+            lessonTitle: lesson.title,
+            item,
+          });
+        }
+      }
 
       const dailyLimit = usePreferenceStore.getState().dailyNewCards;
       const dueQueue = useSrsStore.getState().getDueQueue(dailyLimit);
@@ -237,7 +419,7 @@ export function useSrsDue() {
               detail: `Bab ${item.chapter} • ${item.part_of_speech}`,
             },
           });
-        } else {
+        } else if (card.itemType === "kanji") {
           const item = kanjiByChar.get(card.itemRef);
           if (!item) continue;
           const onText = item.onyomi.length > 0 ? item.onyomi.join("・") : "—";
@@ -260,6 +442,28 @@ export function useSrsDue() {
               meaningId: item.meaning_id,
               romaji: `On: ${onText} | Kun: ${kunText}`,
               detail: exSummary,
+            },
+          });
+        } else {
+          const found = thematicItemByRef.get(card.itemRef);
+          if (!found) continue;
+          const { lessonTitle, item } = found;
+          const detailParts = [lessonTitle];
+          if (item.pair_polite) detailParts.push(item.pair_polite);
+          if (item.note_id) detailParts.push(item.note_id);
+
+          cards.push({
+            cardId: card.cardId,
+            itemType: "thematic",
+            isNew: card.firstReviewedAt === null,
+            front: {
+              primary: item.kanji ?? item.kana,
+              secondary: item.kanji ? item.kana : lessonTitle,
+            },
+            back: {
+              meaningId: item.meaning_id,
+              romaji: item.romaji,
+              detail: detailParts.join(" • "),
             },
           });
         }

@@ -1,4 +1,9 @@
-import type { GrammarTopic, KanaScript, KanjiGroup } from "@samido/shared";
+import type {
+  GrammarTopic,
+  KanaScript,
+  KanjiGroup,
+  ThematicGroup,
+} from "@samido/shared";
 
 export const queryKeys = {
   kana: {
@@ -16,6 +21,11 @@ export const queryKeys = {
   vocabulary: {
     all: ["vocabulary", "static"] as const,
     chapter: (lesson: number) => ["vocabulary", lesson] as const,
+  },
+  thematic: {
+    all: ["thematic", "static"] as const,
+    list: (group?: ThematicGroup) => ["thematic", group ?? "all"] as const,
+    detail: (slug: string) => ["thematic", "detail", slug] as const,
   },
   kanji: {
     all: ["kanji", "static"] as const,

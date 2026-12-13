@@ -20,9 +20,10 @@ Seluruh fitur dapat digunakan langsung **tanpa login** — progres belajar, jadw
 4. **Tes Tata Bahasa (`/tes/tata-bahasa`)**
    - ≥ 15 soal per bab (total 388 soal) dalam 4 tipe: **Pilih Partikel**, **Konjugasi Live Hiragana** (`wanakana`), **Susun Kalimat S-O-P**, dan **Pilihan Ganda** — seluruhnya dapat dioperasikan penuh dengan keyboard.
    - Evaluasi skor per topik dan rekomendasi bab untuk akurasi `< 60%`.
-5. **Kosakata, 106 Kanji N5, Animasi KanjiVG & Hafalan SRS (`/kosakata`, `/kanji`, `/hafalan`)**
-   - 650 kosakata inti (Bab 1–25, ≥ 25 kata/bab, 0 duplikat murni) dan **106 kanji N5** dalam 7 kelompok bertahap lengkap dengan **Onyomi** (katakana), **Kunyomi** (hiragana bertitik okurigana), halaman konsep [Onyomi & Kunyomi](/kanji/onyomi-kunyomi), serta animasi urutan goresan SVG **KanjiVG** (Putar, Jeda, Maju 1 Goresan, Ulang, `prefers-reduced-motion`).
-   - Hafalan **Spaced Repetition System (SM-2)** harian dengan kuota kartu baru zona WIB (`UTC+7`, dapat diatur `5..30` kartu/hari) dan shortcut keyboard (`Spasi` balik kartu, `1`–`4` nilai).
+5. **Kosakata, Pelajaran Tematik, 106 Kanji N5, Animasi KanjiVG & Hafalan SRS (`/kosakata`, `/kosakata?tab=tematik`, `/kanji`, `/hafalan`)**
+   - 650 kosakata inti (Bab 1–25, ≥ 25 kata/bab, 0 duplikat murni) serta **Tab Pelajaran Tematik (5 kelompok, 13 modul, 253 entri)** mencakup nama hari, bulan, tanggal 1–31, jam & menit, matriks waktu relatif (*minggu lalu/minggu ini/minggu depan*, dll.), angka dasar, kata bantu bilangan, warna (KS-i vs kata benda), musim & cuaca, anggota keluarga (`うち` vs `そと`), bagian tubuh, arah & posisi, serta sapaan harian.
+   - **106 kanji N5** dalam 7 kelompok bertahap lengkap dengan **Onyomi** (katakana), **Kunyomi** (hiragana bertitik okurigana), halaman konsep [Onyomi & Kunyomi](/kanji/onyomi-kunyomi), serta animasi urutan goresan SVG **KanjiVG** (Putar, Jeda, Maju 1 Goresan, Ulang, `prefers-reduced-motion`).
+   - Hafalan **Spaced Repetition System (SM-2)** harian untuk kartu kosakata, modul tematik, dan kanji dengan kuota kartu baru zona WIB (`UTC+7`, dapat diatur `5..30` kartu/hari) dan shortcut keyboard (`Spasi` balik kartu, `1`–`4` nilai).
 6. **Dasbor Progres & Riwayat Skor (`/dasbor`, `/riwayat`)**
    - Ringkasan progres real-time seluruh fitur, mesin rekomendasi langkah berikutnya (`nextAction`), dan tabel riwayat skor dengan sorting & pagination (`@tanstack/react-table`).
 
@@ -35,7 +36,7 @@ samido/
 ├─ apps/
 │  └─ web/                    # React + TypeScript + Vite + Tailwind CSS Static SPA
 │     ├─ public/
-│     │  ├─ data/             # 6 dataset materi JSON statis (lazy-fetched + cached)
+│     │  ├─ data/             # 7 dataset materi JSON statis (lazy-fetched + cached)
 │     │  └─ kanjivg/          # 106 file SVG urutan goresan KanjiVG
 │     └─ src/
 │        ├─ app/              # Router, Providers, AppLayout
@@ -54,8 +55,8 @@ samido/
 
 | Key `localStorage` | Kegunaan |
 |---|---|
-| `samido_progress_v1` | Baris Hiragana/Katakana selesai & Bab Tata Bahasa (1–25) selesai |
-| `samido_srs_v1` | Dek & jadwal SM-2 kartu kosakata & kanji |
+| `samido_progress_v1` | Baris Hiragana/Katakana selesai, Bab Tata Bahasa (1–25) selesai, & Modul Pelajaran Tematik selesai |
+| `samido_srs_v1` | Dek & jadwal SM-2 kartu kosakata, modul tematik, & kanji |
 | `samido_quiz_history_v1` | Riwayat hingga 200 sesi tes terakhir beserta soal & jawaban |
 | `samido_ui_preferences` | Preferensi Furigana, Romaji, dan batas kartu baru harian (`5..30`) |
 
@@ -95,7 +96,7 @@ npm run lint
 # Build produksi statis ke apps/web/dist/
 npm run build
 
-# Unit test logika murni & integritas 6 dataset JSON + 106 SVG KanjiVG (node:test via tsx)
+# Unit test logika murni & integritas 7 dataset JSON + 106 SVG KanjiVG (node:test via tsx)
 npm test
 
 # Pratinjau hasil build produksi (dengan header CSP ketat)
