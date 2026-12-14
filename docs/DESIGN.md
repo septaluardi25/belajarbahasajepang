@@ -83,7 +83,7 @@ Skala (px): 12 · 14 · 16 (isi) · 20 · 24 · 32 · 48 · **96–160** (karakt
 | Tombol teks/tautan | Sumi dengan garis bawah 1px Shu, bukan biru |
 | Pilihan jawaban | Baris penuh, border Hai, nomor `1–4` di kiri; terpilih → border Sumi 2px |
 | Progress tes | Batang tipis 2px di atas, Sumi di atas Hai; teks "7 / 20" |
-| Navigasi | Website Desktop: rail kiri (`256px`) berlabel teks + ikon lucide + toggle Dark Mode di header. Website Tampilan Mobile (`< 768px`): bar bawah (`Kana · Bahasa · Kanji · Kosakata · Hafalan · Dasbor`) dengan akses Tes terpadu di Dasbor |
+| Navigasi | Website Desktop: rail kiri (`256px`) berisi 6 menu inti (`Beranda · Kana · Tata Bahasa · Kosakata · Kanji · Dasbor`) + toggle Dark Mode di header. Website Tampilan Mobile (`< 768px`): bar bawah tepat 5 tab (`Kana · Bahasa · Kanji · Kosakata · Dasbor`). Menu Tes, Hafalan SRS, dan Riwayat Skor diakses terpusat dari **Dasbor** |
 | Animasi | `motion`, durasi 150–250 ms, *ease-out*. Hormati `prefers-reduced-motion` |
 
 ### 7.1 Pemetaan Komponen Desain ke Struktur Folder Frontend (`apps/web/src/`)

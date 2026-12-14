@@ -5,9 +5,9 @@
 > - Seluruh 5 adapter frontend (`apps/web/src/features/*/api/*.api.ts`) tetap mempertahankan tipe DTO dari `@samido/shared`, namun membaca materi langsung dari 7 JSON statis (`apps/web/public/data/*.json` termasuk `thematic_lessons.json` via `apps/web/src/lib/static-data.ts` + TanStack Query `staleTime: Infinity`) dan menyimpan seluruh state pengguna secara lokal ke `localStorage` melalui Zustand `persist`:
 >   - `samido_progress_v1` (`progress.store.ts`) — progres baris Kana, Bab Tata Bahasa, & Modul Pelajaran Tematik (`completedThematicSlugs`).
 >   - `samido_srs_v1` (`srs.store.ts`) — dek & jadwal SM-2 SRS untuk `vocab`, `kanji`, dan `thematic` (kuota harian WIB `UTC+7`).
->   - `samido_quiz_history_v1` (`quiz-history.store.ts`) — sesi, jawaban, evaluasi, & riwayat kuis (maks. 200 sesi).
->   - `samido_ui_preferences` (`preference.store.ts`) — `showFurigana`, `showRomaji`, `dailyNewCards` (`5..30`).
-> - Seluruh mesin logika murni berjalan di client-side (`apps/web/src/lib/romaji-normalize.ts`, `sm2.ts`, `quiz-engine.ts`, `progress-summary.ts`).
+>   - `samido_quiz_history_v1` (`quiz-history.store.ts`) — sesi, jawaban, evaluasi, & riwayat kuis untuk 3 jenis `QuizKind` (`kana | grammar | vocabulary`, maks. 200 sesi). Tes Kosakata (`vocabQuizConfigSchema`: `scope: "chapters" | "thematic"`, `chapters`, `thematicSlugs`, `direction: "jp_to_id" | "id_to_jp"`, `count: 10 | 15 | 20`) berjalan di `/tes/kosakata/:id` & `/tes/kosakata/:id/hasil`, dan `RecentQuizSummaryDto.kind` menerima ketiga nilai `QuizKind`.
+>   - `samido_ui_preferences` (`preference.store.ts`) — `showFurigana`, `showRomaji`, `dailyNewCards` (`5..30`), dan `theme` (`light | dark`, diinisialisasi anti-FOUC via `public/theme-init.js`).
+> - Seluruh mesin logika murni berjalan di client-side (`apps/web/src/lib/romaji-normalize.ts`, `sm2.ts`, `quiz-engine.ts`, `progress-summary.ts`). *(Catatan D25/D26: field `nextAction` pada `progress-summary.ts` / §8.2 tetap dihitung dan diuji untuk kompatibilitas kontrak, namun kartu rekomendasinya tidak lagi ditampilkan di UI Dasbor.)*
 >
 > *Kontrak endpoint REST `/api/v1` di bawah ini dipertahankan sebagai arsip historis & acuan struktur DTO respons.*
 

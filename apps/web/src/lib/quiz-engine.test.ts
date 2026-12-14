@@ -3,12 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 
-import type {
-  GrammarQuestionSeedItem,
-  KanaWordSeedItem,
-  StoredQuizQuestion,
-  ThematicLessonSeed,
-  VocabularySeedItem,
+import {
+  type GrammarQuestionSeedItem,
+  type KanaWordSeedItem,
+  type StoredQuizQuestion,
+  type ThematicLessonSeed,
+  type VocabularySeedItem,
+  grammarQuizConfigSchema,
+  vocabQuizConfigSchema,
 } from "@samido/shared";
 
 import {
@@ -332,6 +334,65 @@ describe("quiz-engine — Tes Kosakata (Bab & Tematik)", () => {
     for (const q of byThematic) {
       assert.equal(q.options?.length, 4);
       assert.ok(q.options?.includes(q.correctAnswer));
+    }
+  });
+
+  it("B1: skema validasi menempatkan error pada path field spesifik (chapters/topic/thematicSlugs)", () => {
+    const emptyGrammarChapters = grammarQuizConfigSchema.safeParse({
+      scope: "chapters",
+      chapters: [],
+      count: 10,
+    });
+    assert.equal(emptyGrammarChapters.success, false);
+    assert.equal(emptyGrammarChapters.error.issues[0]?.path[0], "chapters");
+
+    const emptyGrammarTopic = grammarQuizConfigSchema.safeParse({
+      scope: "topic",
+      topic: null,
+      count: 10,
+    });
+    assert.equal(emptyGrammarTopic.success, false);
+    assert.equal(emptyGrammarTopic.error.issues[0]?.path[0], "topic");
+
+    const emptyVocabThematic = vocabQuizConfigSchema.safeParse({
+      scope: "thematic",
+      thematicSlugs: [],
+      direction: "jp_to_id",
+      count: 10,
+    });
+    assert.equal(emptyVocabThematic.success, false);
+    assert.equal(emptyVocabThematic.error.issues[0]?.path[0], "thematicSlugs");
+  });
+
+  it("B2: distraktor Tes Kosakata (id_to_jp) tidak pernah memiliki arti yang sama dengan soal", () => {
+    const meaningByJpDisplay = new Map<string, Set<string>>();
+    for (const v of vocabItems) {
+      const jpDisplay = v.kanji ? `${v.kanji} (${v.kana})` : v.kana;
+      const set = meaningByJpDisplay.get(jpDisplay) ?? new Set<string>();
+      set.add(v.meaning_id.trim().toLowerCase());
+      meaningByJpDisplay.set(jpDisplay, set);
+    }
+
+    const allChapters = Array.from({ length: 25 }, (_, i) => i + 1);
+    for (let run = 0; run < 20; run++) {
+      const qs = generateVocabularyQuizQuestions(vocabItems, thematicLessons, {
+        scope: "chapters",
+        chapters: allChapters,
+        direction: "id_to_jp",
+        count: 20,
+      });
+      for (const q of qs) {
+        const promptMeaning = q.prompt.trim().toLowerCase();
+        for (const opt of q.options ?? []) {
+          if (opt === q.correctAnswer) continue;
+          const optMeanings = meaningByJpDisplay.get(opt);
+          assert.equal(
+            optMeanings?.has(promptMeaning) ?? false,
+            false,
+            `Distraktor ambigu ditemukan: soal "${q.prompt}" memiliki distraktor "${opt}" dengan arti yang sama`,
+          );
+        }
+      }
     }
   });
 });

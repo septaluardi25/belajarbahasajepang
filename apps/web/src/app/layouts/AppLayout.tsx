@@ -1,12 +1,10 @@
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import {
   BookOpen,
-  CheckSquare,
   Grid,
   Home,
   Layers,
   Moon,
-  Repeat,
   Sun,
   User,
 } from "lucide-react";
@@ -18,6 +16,7 @@ interface NavItem {
   to: string;
   icon: typeof Home;
   matchPrefix?: string;
+  extraMatchPrefixes?: readonly string[];
 }
 
 const DESKTOP_NAV_ITEMS: readonly NavItem[] = [
@@ -47,22 +46,11 @@ const DESKTOP_NAV_ITEMS: readonly NavItem[] = [
     matchPrefix: "/kanji",
   },
   {
-    label: "Tes & Latihan N5",
-    to: "/tes",
-    icon: CheckSquare,
-    matchPrefix: "/tes",
-  },
-  {
-    label: "Hafalan SRS",
-    to: "/hafalan",
-    icon: Repeat,
-    matchPrefix: "/hafalan",
-  },
-  {
     label: "Dasbor Progres",
     to: "/dasbor",
     icon: User,
     matchPrefix: "/dasbor",
+    extraMatchPrefixes: ["/hafalan", "/riwayat", "/tes"],
   },
 ];
 
@@ -92,16 +80,11 @@ const MOBILE_BOTTOM_ITEMS: readonly NavItem[] = [
     matchPrefix: "/kosakata",
   },
   {
-    label: "Hafalan",
-    to: "/hafalan",
-    icon: Repeat,
-    matchPrefix: "/hafalan",
-  },
-  {
     label: "Dasbor",
     to: "/dasbor",
     icon: User,
     matchPrefix: "/dasbor",
+    extraMatchPrefixes: ["/hafalan", "/riwayat", "/tes"],
   },
 ];
 
@@ -178,8 +161,15 @@ export function AppLayout() {
     if (item.to === "/") {
       return location.pathname === "/";
     }
-    if (item.matchPrefix) {
-      return location.pathname.startsWith(item.matchPrefix);
+    if (item.matchPrefix && location.pathname.startsWith(item.matchPrefix)) {
+      return true;
+    }
+    if (
+      item.extraMatchPrefixes?.some((prefix) =>
+        location.pathname.startsWith(prefix),
+      )
+    ) {
+      return true;
     }
     return location.pathname === item.to;
   };
@@ -358,7 +348,7 @@ export function AppLayout() {
 
       {/* Mobile Web Bottom Navigation Bar (< 768px) */}
       <nav
-        className="fixed right-0 bottom-0 left-0 z-50 grid h-15 grid-cols-6 border-t border-hai bg-kinari md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-50 grid h-15 grid-cols-5 border-t border-hai bg-kinari md:hidden"
         aria-label="Navigasi Utama Mobile Web"
       >
         {MOBILE_BOTTOM_ITEMS.map((item) => {
@@ -369,7 +359,7 @@ export function AppLayout() {
               key={item.to}
               to={item.to}
               aria-current={active ? "page" : undefined}
-              className={`flex min-w-0 flex-col items-center justify-center gap-0.5 border-t-2 px-0.5 text-[10px] leading-tight no-underline ${
+              className={`flex min-w-0 flex-col items-center justify-center gap-0.5 border-t-2 px-1 text-[11px] leading-tight no-underline ${
                 active
                   ? "border-shu font-bold text-sumi"
                   : "border-transparent font-medium text-nezumi"

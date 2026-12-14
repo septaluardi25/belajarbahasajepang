@@ -182,7 +182,7 @@ export default function KanaQuizResultPage() {
           </div>
 
           <Link
-            to="/riwayat"
+            to="/dasbor#riwayat"
             className="inline-flex items-center gap-1.5 text-xs font-medium text-nezumi transition-colors hover:text-shu"
           >
             <History className="h-4 w-4" />

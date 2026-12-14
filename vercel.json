@@ -6,7 +6,7 @@
   "outputDirectory": "apps/web/dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|data/|kanjivg/|favicon\\.svg|robots\\.txt).*)",
+      "source": "/((?!assets/|data/|kanjivg/|favicon\\.svg|robots\\.txt|theme-init\\.js).*)",
       "destination": "/index.html"
     }
   ],

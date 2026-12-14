@@ -1,11 +1,11 @@
-import { BookOpen, CheckSquare, FileText, Layers } from "lucide-react";
-import { useSearchParams } from "react-router";
+import { ArrowLeft, BookOpen, CheckSquare, FileText, Layers } from "lucide-react";
+import { Link, useSearchParams } from "react-router";
 
 import { HankoStamp } from "../../../components/japanese/HankoStamp";
 import { cn } from "../../../lib/utils";
-import GrammarQuizSetupPage from "../../grammar-test/pages/GrammarQuizSetupPage";
-import KanaQuizSetupPage from "../../kana-test/pages/KanaQuizSetupPage";
-import VocabQuizSetupPage from "../../vocab-test/pages/VocabQuizSetupPage";
+import { GrammarQuizSetupForm } from "../../grammar-test/components/GrammarQuizSetupForm";
+import { KanaQuizSetupForm } from "../../kana-test/components/KanaQuizSetupForm";
+import { VocabQuizSetupForm } from "../../vocab-test/components/VocabQuizSetupForm";
 
 export type QuizHubCategory = "kana" | "tata-bahasa" | "kosakata";
 
@@ -64,10 +64,18 @@ export default function QuizHubPage({
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
+      <Link
+        to="/dasbor"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-nezumi hover:text-shu"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        <span>Kembali ke Dasbor Progres</span>
+      </Link>
+
       <header className="flex flex-col justify-between gap-4 border-b border-hai pb-5 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-shu">
-            Pusat Evaluasi • <span lang="ja">試験センター</span> (JLPT N5)
+            Tes &amp; Latihan • <span lang="ja">試験</span> (JLPT N5)
           </p>
           <h1 className="mt-1 font-serif text-2xl font-bold text-sumi sm:text-3xl">
             Tes &amp; Latihan Terpadu N5
@@ -125,11 +133,9 @@ export default function QuizHubPage({
       </div>
 
       {/* Active Category Setup Form */}
-      {activeCategory === "kana" ? <KanaQuizSetupPage embedded /> : null}
-      {activeCategory === "kosakata" ? <VocabQuizSetupPage embedded /> : null}
-      {activeCategory === "tata-bahasa" ? (
-        <GrammarQuizSetupPage embedded />
-      ) : null}
+      {activeCategory === "kana" ? <KanaQuizSetupForm /> : null}
+      {activeCategory === "kosakata" ? <VocabQuizSetupForm /> : null}
+      {activeCategory === "tata-bahasa" ? <GrammarQuizSetupForm /> : null}
 
       <p className="flex items-center gap-1.5 text-xs text-nezumi">
         <BookOpen className="h-3.5 w-3.5 shrink-0 text-shu" />

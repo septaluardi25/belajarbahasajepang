@@ -421,11 +421,25 @@ export function generateVocabularyQuizQuestions(
     const prompt = isJpToId ? entry.jpDisplay : entry.meaningId;
     const correctAnswer = isJpToId ? entry.meaningId : entry.jpDisplay;
 
+    const targetMeaningNorm = entry.meaningId.trim().toLowerCase();
+    const targetKanaNorm = entry.kana.trim();
+
+    const filteredCandidates = distractorSource.filter((d) => {
+      if (isJpToId) {
+        return (
+          d.kana.trim() !== targetKanaNorm &&
+          d.meaningId.trim().toLowerCase() !== targetMeaningNorm
+        );
+      }
+      return (
+        d.meaningId.trim().toLowerCase() !== targetMeaningNorm &&
+        d.jpDisplay.toLowerCase() !== correctAnswer.toLowerCase()
+      );
+    });
+
     const distractors = Array.from(
       new Set(
-        distractorSource
-          .map((d) => (isJpToId ? d.meaningId : d.jpDisplay))
-          .filter((val) => val.toLowerCase() !== correctAnswer.toLowerCase()),
+        filteredCandidates.map((d) => (isJpToId ? d.meaningId : d.jpDisplay)),
       ),
     );
     const options = shuffleArray(

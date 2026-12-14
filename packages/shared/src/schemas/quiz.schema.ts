@@ -137,16 +137,23 @@ export const grammarQuizConfigSchema = z
     topic: z.enum(GRAMMAR_TOPICS).nullable().optional(),
     count: z.union([z.literal(10), z.literal(15), z.literal(20)]),
   })
-  .refine(
-    (val) =>
-      val.scope === "chapters"
-        ? Array.isArray(val.chapters) && val.chapters.length > 0
-        : Boolean(val.topic),
-    {
-      message:
-        "Pilih minimal 1 bab untuk cakupan bab, atau pilih topik untuk cakupan topik",
+  .superRefine((val, ctx) => {
+    if (val.scope === "chapters") {
+      if (!Array.isArray(val.chapters) || val.chapters.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["chapters"],
+          message: "Pilih minimal 1 bab untuk cakupan bab",
+        });
+      }
+    } else if (!val.topic) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["topic"],
+        message: "Pilih 1 topik untuk cakupan topik",
+      });
     }
-  );
+  });
 
 export type GrammarQuizConfigInput = z.infer<typeof grammarQuizConfigSchema>;
 
@@ -158,16 +165,26 @@ export const vocabQuizConfigSchema = z
     direction: z.enum(["jp_to_id", "id_to_jp"]),
     count: z.union([z.literal(10), z.literal(15), z.literal(20)]),
   })
-  .refine(
-    (val) =>
-      val.scope === "chapters"
-        ? Array.isArray(val.chapters) && val.chapters.length > 0
-        : Array.isArray(val.thematicSlugs) && val.thematicSlugs.length > 0,
-    {
-      message:
-        "Pilih minimal 1 bab kosakata atau minimal 1 modul pelajaran tematik",
-    },
-  );
+  .superRefine((val, ctx) => {
+    if (val.scope === "chapters") {
+      if (!Array.isArray(val.chapters) || val.chapters.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["chapters"],
+          message: "Pilih minimal 1 bab kosakata",
+        });
+      }
+    } else if (
+      !Array.isArray(val.thematicSlugs) ||
+      val.thematicSlugs.length === 0
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["thematicSlugs"],
+        message: "Pilih minimal 1 modul pelajaran tematik",
+      });
+    }
+  });
 
 export type VocabQuizConfigInput = z.infer<typeof vocabQuizConfigSchema>;
 

@@ -72,7 +72,13 @@ function ScrollToTop() {
   const { pathname, search, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) return;
+    if (hash) {
+      const targetId = hash.slice(1);
+      window.requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView();
+      });
+      return;
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname, search, hash]);
 

@@ -1,6 +1,7 @@
 import type { SrsGrade } from "@samido/shared";
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  ArrowLeft,
   BookMarked,
   CheckCircle2,
   Eye,
@@ -178,6 +179,14 @@ export default function SrsReviewPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
+      <Link
+        to="/dasbor"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-nezumi hover:text-shu"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        <span>Kembali ke Dasbor Progres</span>
+      </Link>
+
       {/* Header & Daily New Cards Setting */}
       <header className="flex flex-col justify-between gap-4 border-b border-hai pb-5 sm:flex-row sm:items-end">
         <div>

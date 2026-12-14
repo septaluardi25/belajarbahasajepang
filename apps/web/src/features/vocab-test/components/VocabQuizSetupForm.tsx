@@ -17,11 +17,7 @@ import { useThematicLessons } from "../../srs/api/vocab-kanji-srs.api";
 
 const COUNT_OPTIONS: Array<VocabQuizConfigInput["count"]> = [10, 15, 20];
 
-export default function VocabQuizSetupPage({
-  embedded = false,
-}: {
-  embedded?: boolean;
-} = {}) {
+export function VocabQuizSetupForm() {
   const navigate = useNavigate();
   const lessonsQuery = useGrammarLessons();
   const thematicQuery = useThematicLessons();
@@ -89,7 +85,7 @@ export default function VocabQuizSetupPage({
   }
 
   return (
-    <div className={embedded ? "space-y-6" : "mx-auto max-w-4xl space-y-8"}>
+    <div className="space-y-6">
       <form
         onSubmit={(e) => void handleSubmit(onSubmit)(e)}
         className="space-y-7 rounded-[6px] border border-hai bg-kinari p-5 shadow-paper sm:p-8"
@@ -264,9 +260,9 @@ export default function VocabQuizSetupPage({
           </section>
         )}
 
-        {errors.root?.message || errors.chapters?.message ? (
+        {errors.chapters?.message || errors.thematicSlugs?.message ? (
           <p className="text-xs font-medium text-benicha">
-            {errors.root?.message ?? errors.chapters?.message}
+            {errors.chapters?.message ?? errors.thematicSlugs?.message}
           </p>
         ) : null}
 

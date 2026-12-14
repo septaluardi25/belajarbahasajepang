@@ -8,8 +8,8 @@
 >   |---|---|---|---|
 >   | `samido_progress_v1` | `progress.store.ts` | `1` | `completedKanaRows` (`hiragana:<baris>`, `katakana:<baris>`), `completedGrammarChapters` (`1..25`), `completedThematicSlugs` (slug modul tematik selesai) |
 >   | `samido_srs_v1` | `srs.store.ts` | `1` | `nextCardId`, `cards` (`Record<string, LocalSrsCard>` dengan kunci stabil `vocab:<id>` / `kanji:<char>` / `thematic:<slug>:<id>`, `easeFactor`, `intervalDays`, `repetitions`, `dueAt`, `firstReviewedAt`, `lastReviewedAt`) |
->   | `samido_quiz_history_v1` | `quiz-history.store.ts` | `1` | `nextSessionId`, `sessions` (maks. 200 sesi terakhir beserta soal, jawaban, durasi, dan skor) |
->   | `samido_ui_preferences` | `preference.store.ts` | `1` | `showFurigana`, `showRomaji`, `dailyNewCards` (di-clamp `5..30`) |
+>   | `samido_quiz_history_v1` | `quiz-history.store.ts` | `1` | `nextSessionId`, `sessions` (maks. 200 sesi terakhir untuk `kind`: `kana | grammar | vocabulary` beserta soal, jawaban, durasi, dan skor) |
+>   | `samido_ui_preferences` | `preference.store.ts` | `1` | `showFurigana`, `showRomaji`, `dailyNewCards` (di-clamp `5..30`), `theme` (`light | dark`) |
 >
 > *Spesifikasi MySQL 8 di bawah ini dipertahankan sebagai arsip historis desain relasional awal (F0–F12).*
 

@@ -4,13 +4,12 @@ import {
   type GrammarTopic,
   grammarQuizConfigSchema,
 } from "@samido/shared";
-import { BookCheck, Check, Layers, Sparkles } from "lucide-react";
+import { Check, Layers, Sparkles } from "lucide-react";
 import { useForm, useWatch } from "react-hook-form";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
 import { LoadingState } from "../../../components/common/LoadingState";
-import { HankoStamp } from "../../../components/japanese/HankoStamp";
 import { Button } from "../../../components/ui/button";
 import { cn } from "../../../lib/utils";
 import { useGrammarLessons } from "../../grammar/api/grammar.api";
@@ -44,11 +43,7 @@ const TOPIC_OPTIONS: Array<{
 
 const COUNT_OPTIONS: Array<GrammarQuizConfigInput["count"]> = [10, 15, 20];
 
-export default function GrammarQuizSetupPage({
-  embedded = false,
-}: {
-  embedded?: boolean;
-} = {}) {
+export function GrammarQuizSetupForm() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialChapterParam = Number(searchParams.get("chapter"));
@@ -121,34 +116,7 @@ export default function GrammarQuizSetupPage({
   }
 
   return (
-    <div className={embedded ? "space-y-6" : "mx-auto max-w-4xl space-y-8"}>
-      {!embedded ? (
-        <header className="flex flex-col justify-between gap-4 border-b border-hai pb-6 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-shu">
-              Fitur 4 • <span lang="ja">文法テスト</span> (JLPT N5)
-            </p>
-            <h1 className="mt-1 font-serif text-2xl font-bold text-sumi sm:text-3xl">
-              Tes Tata Bahasa Dasar N5
-            </h1>
-            <p className="mt-1 text-sm text-nezumi">
-              Latihan 4 tipe soal interaktif: Pilih Partikel, Konjugasi Verba/Kata
-              Sifat (ketik live Hiragana), Susun Kalimat S-O-P, dan Pilihan Ganda.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link
-              to="/dasbor#riwayat"
-              className="inline-flex items-center gap-1.5 rounded-[4px] border border-hai bg-kinari px-3 py-2 text-xs font-medium text-sumi transition-colors hover:border-shu hover:text-shu"
-            >
-              <BookCheck className="h-3.5 w-3.5 text-shu" />
-              <span>Riwayat Skor</span>
-            </Link>
-            <HankoStamp character="文" />
-          </div>
-        </header>
-      ) : null}
+    <div className="space-y-6">
 
       <form
         onSubmit={(e) => void handleSubmit(onSubmit)(e)}
@@ -317,8 +285,10 @@ export default function GrammarQuizSetupPage({
           </section>
         )}
 
-        {errors.root ? (
-          <p className="text-xs text-benicha">{errors.root.message}</p>
+        {errors.chapters?.message || errors.topic?.message ? (
+          <p className="text-xs font-medium text-benicha">
+            {errors.chapters?.message ?? errors.topic?.message}
+          </p>
         ) : null}
 
         {/* 3. Jumlah Soal */}

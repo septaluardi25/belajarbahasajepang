@@ -24,8 +24,8 @@ Seluruh fitur dapat digunakan langsung **tanpa login** — progres belajar, jadw
    - 650 kosakata inti (Bab 1–25, ≥ 25 kata/bab, 0 duplikat murni) serta **Tab Pelajaran Tematik (5 kelompok, 13 modul, 253 entri)** mencakup nama hari, bulan, tanggal 1–31, jam & menit, matriks waktu relatif (*minggu lalu/minggu ini/minggu depan*, dll.), angka dasar, kata bantu bilangan, warna (KS-i vs kata benda), musim & cuaca, anggota keluarga (`うち` vs `そと`), bagian tubuh, arah & posisi, serta sapaan harian.
    - **106 kanji N5** dalam 7 kelompok bertahap lengkap dengan **Onyomi** (katakana), **Kunyomi** (hiragana bertitik okurigana), halaman konsep [Onyomi & Kunyomi](/kanji/onyomi-kunyomi), serta animasi urutan goresan SVG **KanjiVG** (Putar, Jeda, Maju 1 Goresan, Ulang, `prefers-reduced-motion`).
    - Hafalan **Spaced Repetition System (SM-2)** harian untuk kartu kosakata, modul tematik, dan kanji dengan kuota kartu baru zona WIB (`UTC+7`, dapat diatur `5..30` kartu/hari) dan shortcut keyboard (`Spasi` balik kartu, `1`–`4` nilai).
-6. **Dasbor Progres, Riwayat Skor Full-Width & Dark Mode (`/dasbor`)**
-   - Indikator progres **Silabus N5**, menu kategori Tes terpadu, antrean Hafalan SRS harian, tabel/kartu **Riwayat Skor** full-width dengan sorting & pagination (`@tanstack/react-table`), serta dukungan **Dark Mode (*Sumi & Washi Malam*)** di header.
+6. **Dasbor Progres, Pusat Tes, Hafalan SRS, Riwayat Skor Full-Width & Dark Mode (`/dasbor`)**
+   - Indikator progres **Silabus N5**, akses terpusat **Menu Tes & Latihan (3 kategori)** dan **Hafalan SRS** (baik di desktop maupun mobile 5-tab `Kana · Bahasa · Kanji · Kosakata · Dasbor`), tabel/kartu **Riwayat Skor** full-width (`@tanstack/react-table`), serta dukungan **Dark Mode (*Sumi & Washi Malam*)** anti-FOUC di header.
 
 ---
 

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { LoadingState } from "../../../components/common/LoadingState";
 import { cn } from "../../../lib/utils";
+import { usePreferenceStore } from "../../../stores/preference.store";
 import { useProgressSummary } from "../api/dashboard.api";
 import { QuizHistorySection } from "../components/QuizHistorySection";
 
@@ -20,6 +21,7 @@ function toPercent(completed: number, total: number): number {
 }
 
 export default function DashboardPage() {
+  const dailyNewCards = usePreferenceStore((s) => s.dailyNewCards);
   const { data, isLoading, isError, refetch } = useProgressSummary();
 
   if (isLoading) {
@@ -113,23 +115,18 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      {/* 2-Column Top Grid: Menu Tes Terkategori & Hafalan SRS Hari Ini */}
+      {/* 2-Column Top Grid: Menu Tes Terkategori & Hafalan SRS */}
       <section
-        aria-label="Pusat Tes dan Hafalan Harian"
+        aria-label="Menu Tes dan Hafalan Harian"
         className="grid grid-cols-1 gap-4 md:grid-cols-2"
       >
         {/* Card 1: Menu Tes Terpadu dengan Kategori */}
         <article className="flex flex-col justify-between rounded-[6px] border border-hai bg-kinari p-5 shadow-paper">
           <div>
             <div className="flex items-center justify-between gap-2 border-b border-hai pb-2.5">
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-shu">
-                  Pusat Evaluasi N5
-                </span>
-                <h2 className="mt-0.5 mb-0 font-serif text-lg font-bold text-sumi">
-                  Menu Tes &amp; Latihan
-                </h2>
-              </div>
+              <h2 className="m-0 font-serif text-lg font-bold text-sumi">
+                Menu Tes &amp; Latihan
+              </h2>
               <span lang="ja" className="font-serif text-sm text-nezumi">
                 試験
               </span>
@@ -190,38 +187,63 @@ export default function DashboardPage() {
           </div>
         </article>
 
-        {/* Card 2: Antrean SRS Hari Ini */}
+        {/* Card 2: Hafalan SRS (Pintu Utama — Tampil Pertama di HP) */}
         <article
           className={cn(
-            "flex flex-col justify-between rounded-[6px] bg-kinari p-5",
+            "order-first flex flex-col justify-between rounded-[6px] bg-kinari p-5 md:order-none",
             data.srsDueCount > 0
               ? "border-2 border-sumi shadow-paper"
               : "border border-hai",
           )}
         >
           <div>
-            <div className="flex items-start justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-shu">
-                Hafalan SRS Hari Ini
+            <div className="flex items-center justify-between gap-2 border-b border-hai pb-2.5">
+              <div className="flex items-center gap-2">
+                <h2 className="m-0 font-serif text-lg font-bold text-sumi">
+                  Hafalan SRS
+                </h2>
+                <span
+                  className={cn(
+                    "h-2 w-2 rounded-full",
+                    data.srsDueCount > 0 ? "bg-shu" : "bg-matcha",
+                  )}
+                />
+              </div>
+              <span lang="ja" className="font-serif text-sm text-nezumi">
+                復習
               </span>
-              <span
-                className={cn(
-                  "h-2 w-2 rounded-full",
-                  data.srsDueCount > 0 ? "bg-shu" : "bg-matcha",
-                )}
-              />
             </div>
 
-            <div className="mt-3 flex items-baseline gap-1.5">
-              <span className="font-serif text-4xl font-semibold leading-none text-sumi tabular-nums">
-                {data.srsDueCount}
-              </span>
-              <span className="text-xs text-nezumi">kartu jatuh tempo</span>
+            <div className="mt-3.5 grid grid-cols-3 gap-2 rounded-[4px] border border-hai bg-washi p-3 text-center">
+              <div>
+                <span className="block font-serif text-2xl font-bold leading-none text-sumi tabular-nums">
+                  {data.srsDueCount}
+                </span>
+                <span className="mt-1 block text-[11px] text-nezumi">
+                  Jatuh tempo
+                </span>
+              </div>
+              <div className="border-x border-hai px-1">
+                <span className="block font-serif text-2xl font-bold leading-none text-sumi tabular-nums">
+                  {data.srsTotalCards}
+                </span>
+                <span className="mt-1 block text-[11px] text-nezumi">
+                  Total kartu
+                </span>
+              </div>
+              <div>
+                <span className="block font-serif text-2xl font-bold leading-none text-sumi tabular-nums">
+                  {dailyNewCards}
+                </span>
+                <span className="mt-1 block text-[11px] text-nezumi">
+                  Baru/hari
+                </span>
+              </div>
             </div>
 
-            <p className="mt-2 mb-0 text-xs text-nezumi tabular-nums">
+            <p className="mt-2.5 mb-0 text-xs text-nezumi">
               {data.srsTotalCards > 0
-                ? `Total ${data.srsTotalCards} kartu aktif di dek hafalan Anda.`
+                ? "Ulangi kartu jatuh tempo hari ini dengan jadwal otomatis SM-2."
                 : "Belum ada kartu di dek. Tambahkan dari Kosakata, Pelajaran Tematik, atau Kanji."}
             </p>
           </div>
@@ -233,9 +255,7 @@ export default function DashboardPage() {
                 className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[4px] border border-sumi bg-sumi px-3 py-2 text-xs font-medium text-washi no-underline transition-opacity hover:opacity-90"
               >
                 <span>
-                  {data.srsDueCount > 0
-                    ? "Mulai Sesi Hafalan"
-                    : "Lihat Status Hafalan"}
+                  {data.srsDueCount > 0 ? "Mulai Hafalan" : "Buka Hafalan"}
                 </span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
@@ -244,7 +264,7 @@ export default function DashboardPage() {
                 to="/kosakata"
                 className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[4px] border border-sumi bg-transparent px-3 py-2 text-xs font-medium text-sumi no-underline hover:bg-surface-container-high"
               >
-                <span>Tambah Dek Kosakata</span>
+                <span>Tambah Kartu dari Kosakata</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             )}
