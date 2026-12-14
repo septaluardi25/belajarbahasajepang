@@ -37,7 +37,22 @@ Kata kunci: *tenang, tegas, tipografis, bertekstur kertas, banyak ruang kosong, 
 | `--highlight` | Kincha | `#B07A1E` | Sorotan, penanda Predikat di diagram (**hanya untuk latar/garis, bukan teks kecil**) |
 | `--destructive` | Beni-cha | `#8E2F25` | Error, jawaban salah (selalu disertai ikon + teks) |
 
-Kontras Shu & Matcha terhadap Washi ≈ 4.8:1 (lolos AA). Tidak ada dark mode di MVP.
+Kontras Shu & Matcha terhadap Washi ≈ 4.8:1 (lolos AA).
+
+### 3.1 Palet Dark Mode — "Sumi & Washi Malam" (Keputusan PRD D25)
+Seluruh warna gelap tetap mematuhi aturan Anti-AI-Slop (hangat, tanpa biru/ungu/neon/gradien) dan diaktifkan lewat kelas `.dark` pada `<html>`:
+| Token | Hex (Dark) | Pemakaian |
+|---|---|---|
+| `--washi` (`--background`) | `#171411` | Latar halaman gelap hangat (tinta arang) |
+| `--kinari` (`--surface`) | `#211D18` | Kartu, sidebar, topbar, input |
+| `--sumi` (`--foreground`) | `#EFE9DD` | Teks utama, tombol primer |
+| `--nezumi` (`--muted`) | `#A89F93` | Teks sekunder, romaji, furigana |
+| `--hai` (`--border`) | `#3A332B` | Garis pemisah & grid *genkō yōshi* |
+| `--shu` (`--accent`) | `#D9684E` | Aksen merek, fokus, penanda Subjek `[S]` |
+| `--matcha` (`--success`) | `#8FA85B` | Benar, tuntas, penanda Objek `[O]` |
+| `--kincha` (`--highlight`) | `#D69F3E` | Sorotan pengecualian, penanda Predikat `[P]` |
+| `--beni-cha` (`--destructive`) | `#DC6B5E` | Error / jawaban salah |
+| `--on-accent` | `#171411` | Teks kontras tinggi di atas elemen berlatar `bg-shu` |
 
 ## 4. Tipografi
 | Peran | Font | Catatan |
@@ -68,7 +83,7 @@ Skala (px): 12 · 14 · 16 (isi) · 20 · 24 · 32 · 48 · **96–160** (karakt
 | Tombol teks/tautan | Sumi dengan garis bawah 1px Shu, bukan biru |
 | Pilihan jawaban | Baris penuh, border Hai, nomor `1–4` di kiri; terpilih → border Sumi 2px |
 | Progress tes | Batang tipis 2px di atas, Sumi di atas Hai; teks "7 / 20" |
-| Navigasi | Website Desktop: rail kiri (`256px`) berlabel teks + ikon lucide. Website Tampilan Mobile (`< 768px`): bar bawah 5 item (Kana · Tes · Tata Bahasa · Kanji · Saya) |
+| Navigasi | Website Desktop: rail kiri (`256px`) berlabel teks + ikon lucide + toggle Dark Mode di header. Website Tampilan Mobile (`< 768px`): bar bawah (`Kana · Bahasa · Kanji · Kosakata · Hafalan · Dasbor`) dengan akses Tes terpadu di Dasbor |
 | Animasi | `motion`, durasi 150–250 ms, *ease-out*. Hormati `prefers-reduced-motion` |
 
 ### 7.1 Pemetaan Komponen Desain ke Struktur Folder Frontend (`apps/web/src/`)

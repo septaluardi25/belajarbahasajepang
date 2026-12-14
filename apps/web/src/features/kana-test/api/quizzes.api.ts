@@ -4,6 +4,7 @@ import type {
   QuizHistoryItemDto,
   QuizHistoryQueryInput,
   QuizHistoryResponseData,
+  QuizKind,
   QuizQuestionClientDto,
   QuizSessionResultData,
   SubmitQuizAnswerInput,
@@ -19,11 +20,14 @@ import {
   generateGrammarQuizQuestions,
   generateKanaQuizQuestions,
   generateRetryQuizQuestions,
+  generateVocabularyQuizQuestions,
   stripQuizQuestionSecrets,
 } from "../../../lib/quiz-engine";
 import {
   loadGrammarQuestionsData,
   loadKanaWordsData,
+  loadThematicLessonsData,
+  loadVocabularyData,
 } from "../../../lib/static-data";
 import { useQuizHistoryStore } from "../../../stores/quiz-history.store";
 
@@ -86,6 +90,30 @@ export function useCreateQuiz() {
         return {
           sessionId,
           kind: "kana",
+          total: questions.length,
+          questions: questions.map(stripQuizQuestionSecrets),
+        };
+      }
+
+      if (input.kind === "vocabulary") {
+        const [vocabItems, thematicLessons] = await Promise.all([
+          loadVocabularyData(),
+          loadThematicLessonsData(),
+        ]);
+        const questions = generateVocabularyQuizQuestions(
+          vocabItems,
+          thematicLessons,
+          input.config,
+        );
+        const sessionId = historyStore.createSession(
+          "vocabulary",
+          input.config as Record<string, unknown>,
+          questions,
+        );
+
+        return {
+          sessionId,
+          kind: "vocabulary",
           total: questions.length,
           questions: questions.map(stripQuizQuestionSecrets),
         };
@@ -190,7 +218,7 @@ export function useQuizDetail(sessionId: number) {
 }
 
 export function useQuizHistory(params: {
-  kind?: "kana" | "grammar";
+  kind?: QuizKind;
   page: number;
   pageSize: 10 | 20 | 50;
   sort: "date_desc" | "date_asc" | "score_desc" | "score_asc";

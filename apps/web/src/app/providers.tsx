@@ -1,5 +1,7 @@
-import { lazy, Suspense, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { applyThemeToDocument } from "../lib/theme";
+import { usePreferenceStore } from "../stores/preference.store";
 
 const LazyToaster = lazy(() =>
   import("sonner").then((mod) => ({ default: mod.Toaster })),
@@ -10,6 +12,12 @@ export interface AppProvidersProps {
 }
 
 export function AppProviders({ children }: AppProvidersProps) {
+  const theme = usePreferenceStore((s) => s.theme);
+
+  useEffect(() => {
+    applyThemeToDocument(theme);
+  }, [theme]);
+
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -31,9 +39,9 @@ export function AppProviders({ children }: AppProvidersProps) {
           position="top-right"
           toastOptions={{
             style: {
-              background: "#FBF8F2",
-              color: "#1F1B16",
-              border: "1px solid #D9D0C1",
+              background: "var(--kinari)",
+              color: "var(--sumi)",
+              border: "1px solid var(--hai)",
               borderRadius: "6px",
               fontFamily: '"Noto Sans JP", system-ui, sans-serif',
             },

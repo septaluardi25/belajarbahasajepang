@@ -1,50 +1,26 @@
-# Issue Backlog: Tab Pelajaran Tematik & Referensi Harian JLPT N5 (Hari, Bulan, Tanggal, Jam, Warna, dll.)
+# Issue Backlog: Penyederhanaan UI Web & Mobile, Penyatuan Menu Tes, Fix Overflow Mobile, & Dark Mode
 
 | Item | Nilai |
 |---|---|
 | Proyek | **Samido (`紙道`)** — Web Belajar Bahasa Jepang (Nol s.d. JLPT N5, 100% Static SPA) |
-| Tanggal | 13 Desember 2026 |
-| Penyusun | Senior Engineer (Desain Kurikulum Tematik & Arsitektur Fitur) |
+| Tanggal | 14 Desember 2026 |
+| Penyusun | Senior Engineer (Audit UI/UX Mobile & Desktop + Arsitektur Tema) |
 | Target Pelaksana | Junior Programmer / Model AI Pelaksana |
-| Dokumen Acuan | [PRD.md](./PRD.md) · [DESIGN.md](./DESIGN.md) · [DATABASE_DESIGN.md](./DATABASE_DESIGN.md) · [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) · [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md) |
+| Dokumen Acuan | [PRD.md](./PRD.md) · [DESIGN.md](./DESIGN.md) · [DATABASE_DESIGN.md](./DATABASE_DESIGN.md) · [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) |
 
 ---
 
-## 0. Rekomendasi Pengelompokan Kurikulum & Keputusan Arsitektur
+## 0. Catatan Keputusan & Poin Klarifikasi Sebelum Implementasi
 
-Agar materi seperti **nama hari, bulan, tanggal, jam, menit, waktu relatif (*minggu ini/minggu depan*), dan warna** tidak menumpuk menjadi daftar panjang yang membingungkan pemula, materi dikelompokkan secara pedagogis ke dalam **5 Kelompok Utama (13 Modul Tematik)** — berurutan dari yang paling sering dipakai setiap hari hingga pendamping inti JLPT N5:
-
-### Peta 5 Kelompok & 13 Modul Pelajaran Tematik yang Direkomendasikan
-
-| # | Kelompok (`group_key`) | Modul (`slug`) | Isi Materi & Fokus Pengajaran |
-|---|---|---|---|
-| **1** | **Waktu & Kalender** (`waktu_kalender`) | `nama-hari` | Senin–Minggu (`月曜日`–`日曜日`) + `何曜日`, lengkap dengan mnemonik 7 unsur alam (Bulan, Api, Air, Pohon, Emas, Tanah, Matahari). |
-| **2** | **Waktu & Kalender** (`waktu_kalender`) | `nama-bulan` | Januari–Desember (`一月`–`十二月`) + `何月`, menyorot 3 pengecualian baca: **`4月 しがつ`**, **`7月 しちがつ`**, **`9月 くがつ`**. |
-| **3** | **Waktu & Kalender** (`waktu_kalender`) | `tanggal` | Tanggal 1–31 (`ついたち` s.d. `さんじゅういちにち`) + `何日`, menyorot tanggal 1–10 bacaan asli Jepang + **`14日 じゅうよっか`**, **`20日 はつか`**, **`24日 にじゅうよっか`**. |
-| **4** | **Waktu & Kalender** (`waktu_kalender`) | `jam-dan-menit` | Pukul 1–12 (`一時`–`十二時`), `午前/午後`, `～半`, & Menit (`1–10, 15, 20, 30, 45`), menyorot pengecualian jam (**`よじ / しちじ / くじ`**) dan perubahan bunyi menit (**`いっぷん / さんぷん / ろっぷん / はっぷん / じゅっぷん`** vs **`ふん`**). |
-| **5** | **Waktu & Kalender** (`waktu_kalender`) | `waktu-relatif` | **Matriks 5 Kolom (2 Lalu · Lalu · Ini · Depan · 2 Depan)** untuk **Hari** (`おととい/きのう/きょう/あした/あさって`), **Minggu** (`せんせんしゅう/せんしゅう/こんしゅう/らいしゅう/さらいしゅう`), **Bulan** (`せんげつ/こんげつ/らいげつ`), **Tahun** (`きょねん/ことし/らいねん`), + bagian hari (`あさ/ひる/よる`) & frekuensi (`まいにち/まいしゅう/まいつき/まいとし`). |
-| **6** | **Angka & Satuan** (`angka_satuan`) | `angka-dasar` | `0`–`10`, puluhan (`20–90`), ratusan (`100–900`: sorot **`300 さんびゃく`**, **`600 ろっぴゃく`**, **`800 はっぴゃく`**), ribuan (`1.000–9.000`: sorot **`3.000 さんぜん`**, **`8.000 はっせん`**), dan konsep pengelompokan 4 digit **`万` (10.000)**. |
-| **7** | **Angka & Satuan** (`angka_satuan`) | `kata-bantu-bilangan` | 6 *counter* inti JLPT N5: benda umum (`ひとつ`–`とお`), orang (`ひとり/ふたり/よにん`), benda panjang (`～ほん/ぼん/ぽん`), benda tipis (`～まい`), mesin/kendaraan (`～だい`), umur (`いっさい/はたち`), & lantai (`いっかい/さんがい`). |
-| **8** | **Warna & Alam** (`warna_alam`) | `warna` | 12+ warna inti yang **dipisah jelas**: 6 warna berkategori Kata Sifat-i (`赤い/青い/白い/黒い/黄色い/茶色い`) vs warna Kata Benda (`緑/ピンク/オレンジ/紫/灰色/金色/銀色` yang memakai **`の`** di depan kata benda, bukan akhiran `-i`). |
-| **9** | **Warna & Alam** (`warna_alam`) | `musim-dan-cuaca` | 4 musim Jepang (`春/夏/秋/冬`), cuaca (`晴れ/曇り/雨/雪/風/台風`), & suhu (`暑い/寒い/暖かい/涼しい`). |
-| **10** | **Orang & Tubuh** (`orang_tubuh`) | `anggota-keluarga` | **Tabel Perbandingan Keluarga Sendiri (`うち`) vs Keluarga Orang Lain (`そと`)**: `ちち/おとうさん`, `はは/おかあさん`, `あに/おにいさん`, `あね/おねえさん`, `おとうと/おとうとさん`, `いもうと/いもうとさん`, `そふ/おじいさん`, `そぼ/おばあさん`, `しゅじん/ごしゅじん`, `かない/おくさん`. |
-| **11** | **Orang & Tubuh** (`orang_tubuh`) | `bagian-tubuh` | 14+ anggota tubuh inti N5 (`あたま`, `かお`, `め`, `みみ`, `はな`, `くち`, `は`, `くび`, `かた`, `て`, `ゆび`, `おなか`, `せなか`, `あし`). |
-| **12** | **Arah & Ungkapan** (`arah_ungkapan`) | `arah-dan-posisi` | 4 mata angin (`北/南/東/西`) & 11 kata posisi (`うえ/した/まえ/うしろ/みぎ/ひだり/なか/そと/となり/ちかく/あいだ`) + pola `[A] の [Posisi] に`. |
-| **13** | **Arah & Ungkapan** (`arah_ungkapan`) | `sapaan-harian` | 15+ ungkapan sehari-hari wajib (`おはようございます`, `こんにちは`, `こんばんは`, `おやすみなさい`, `ありがとうございます`, `すみません`, `いただきます`, `ごちそうさまでした`, `いってきます/いってらっしゃい`, `ただいま/おかえりなさい`, `はじめまして`, `よろしくお願いします`). |
-
-### Keputusan Penempatan UI & Penyimpanan (Selaras Arsitektur Static SPA)
-1. **Penempatan Tab:** Menambahkan sistem **2 Tab** di halaman `/kosakata` (`VocabListPage.tsx`, konsisten dengan pola tab di `/tata-bahasa` `GrammarListPage.tsx`):
-   - **Tab 1:** `Per Bab (Bab 1–25)` (tetap seperti sekarang).
-   - **Tab 2:** `Pelajaran Tematik` (terbuka juga via `/kosakata?tab=tematik`), lengkap dengan filter 5 Kelompok Utama + kartu 13 modul.
-   - Setiap modul membuka halaman detail **`/kosakata/tematik/:slug`** (`ThematicLessonPage.tsx`) agar mudah dipelajari fokus dan bisa dibagikan/di-bookmark.
-2. **Data Statis & Persistensi Lokal:**
-   - Seluruh 13 modul disimpan dalam 1 file JSON statis ter-minifikasi **`apps/web/public/data/thematic_lessons.json`** (lazy-fetched + cached via TanStack Query `staleTime: Infinity`).
-   - Progres modul selesai disimpan otomatis di `localStorage` (`samido_progress_v1`) dan setiap modul tematik **dapat langsung ditambahkan ke antrean Hafalan SRS SM-2** (`samido_srs_v1`) tanpa login!
-3. **Batasan Wajib Pelaksana:**
-   - **Dilarang menambah library npm baru** di luar [PRD.md §6](./PRD.md).
-   - **Patuhi [DESIGN.md](./DESIGN.md) ("Kertas & Tinta"):** hanya gunakan token warna `Washi`, `Kinari`, `Sumi`, `Nezumi`, `Hai`, `Shu`, `Matcha`, `Kincha`, `Beni-cha` (0 biru/ungu/neon/gradien; semua teks Jepang wajib `lang="ja"`).
-   - **Murni Website Responsif** (`1280px+` desktop & `360px+` mobile web browser — tabel matriks wajib nyaman di `360px` tanpa *layout break*).
-   - **Kompatibilitas mundur `localStorage`:** perubahan pada `progress.store.ts` & `srs.store.ts` tidak boleh merusak data pengguna yang sudah tersimpan di browser sebelumnya.
+1. **Pengecualian PRD / DESIGN.md (Perlu Catatan D25 di `PRD.md` & pembaruan `DESIGN.md`):**
+   - [DESIGN.md §3](./DESIGN.md) sebelumnya menetapkan *"Tidak ada dark mode di MVP"*. Permintaan pengguna menambahkan **Dark Mode** secara eksplisit memperluas desain menjadi **2 mode tema** (*Kertas & Tinta Siang* dan *Sumi & Washi Malam*), **tetap mematuhi aturan Anti-AI-Slop** (0 biru/ungu/neon/gradien/glassmorphism, kontras WCAG AA ≥ 4.5:1).
+2. **Klarifikasi Cakupan "Tes Kana & Kosakata" pada Menu Tes Terpadu (`UIX-02`):**
+   - Saat ini aplikasi memiliki 2 mesin tes aktif: **Tes Membaca Kana** (`/tes/kana`) dan **Tes Tata Bahasa** (`/tes/tata-bahasa`) — belum ada mesin khusus *Tes Kosakata*.
+   - Backlog `UIX-02` di bawah menggabungkan **seluruh menu Tes yang ada (`Tes Kana` & `Tes Tata Bahasa`) ke dalam 1 halaman terpadu `/tes` dengan tab kategori**. *(Bila pengguna juga menginginkan kategori ke-3 **Tes Kosakata**, konfirmasi dulu sebelum mengeksekusi `UIX-02` agar dapat ditambahkan generator soal kosakata dari `vocabulary.json`.)*
+3. **Akar Masalah Bug Terpotong / Lebar Berubah di Mobile (`360px`):**
+   - Ditemukan **root cause utama di `apps/web/src/app/layouts/AppLayout.tsx` baris 251**: kontainer utama `<div className="flex min-h-screen flex-1 flex-col ...">` **tidak memiliki `min-w-0`**! Di CSS Flexbox, `flex-1` tanpa `min-w-0` memiliki `min-width: auto`, sehingga ketika ada `<table>` lebar di **Tab Verba & Kata Sifat** (`ConjugationOverviewModule.tsx`) atau di **Riwayat Skor** (`QuizHistoryPage.tsx`), seluruh halaman ikut melebar melebihi viewport dan tampak berubah ukuran/terpotong di HP.
+4. **Aturan Keamanan CSP untuk Dark Mode:**
+   - [vercel.json](../vercel.json) dan [vite.config.ts](../apps/web/vite.config.ts) menerapkan CSP ketat **`script-src 'self'`** (tanpa `'unsafe-inline'`). **DILARANG** menaruh `<script>` inline di `index.html` untuk inisialisasi dark mode; lakukan inisialisasi tema secara sinkron di awal `apps/web/src/main.tsx` sebelum `createRoot(...).render(...)`.
 
 ---
 
@@ -52,199 +28,224 @@ Agar materi seperti **nama hari, bulan, tanggal, jam, menit, waktu relatif (*min
 
 | ID | Judul | Prioritas | Dependensi |
 |---|---|---|---|
-| **THM-01** | Skema Zod Tematik di `@samido/shared` & Ekstensi Sumber SRS | P0 | — |
-| **THM-02** | Susun Dataset Statis `apps/web/public/data/thematic_lessons.json` (5 Kelompok, 13 Modul) | P0 | THM-01 |
-| **THM-03** | Loader Statis, Adapter Query, & Integrasi Progres + SRS Lokal | P0 | THM-01, THM-02 |
-| **THM-04** | UI Tab "Pelajaran Tematik" di `/kosakata` & Halaman Detail `/kosakata/tematik/:slug` | P0 | THM-03 |
-| **THM-05** | Pintasan Navigasi di `AppLayout`, `DashboardPage`, & `HomePage` | P1 | THM-04 |
-| **THM-06** | Unit Test Integritas Materi Tematik, Kompatibilitas Store & QA Akhir | P0 | THM-01 s.d. THM-05 |
+| **UIX-01** | Bersihkan `HomePage` & Perbarui Navigasi `AppLayout` (Desktop, Mobile 5-Tab, Header) | P0 | — |
+| **UIX-02** | Buat Halaman Terpadu `/tes` dengan Tab Kategori (`Tes Kana` & `Tes Tata Bahasa`) | P0 | UIX-01 |
+| **UIX-03** | Rampingkan `DashboardPage`: Hapus Card Berlebih, Tambah Menu Tes Terkategori & Embed Riwayat Full-Width | P0 | UIX-01, UIX-02 |
+| **UIX-04** | Ekstrak Komponen `QuizHistorySection` Full-Width & Responsif Mobile (Anti-Terpotong) | P0 | UIX-01 |
+| **UIX-05** | Fix Bug Overflow & Layout Mobile (`AppLayout` `min-w-0` + Tab `Verba & Kata Sifat`) | P0 | UIX-01 |
+| **UIX-06** | Implementasi Dark Mode ("Sumi & Washi Malam") + Toggle Header & Audit Hardcoded Color | P0 | UIX-01 |
+| **UIX-07** | Sinkronisasi Dokumen (`PRD.md`, `DESIGN.md`, `README.md`) & Gerbang QA Akhir | P0 | UIX-01 s.d. UIX-06 |
 
 ---
 
-## THM-01 — Skema Zod Tematik di `@samido/shared` & Ekstensi Sumber SRS
+## UIX-01 — Bersihkan `HomePage` & Perbarui Navigasi `AppLayout`
 
 ### Tujuan
-Menetapkan kontrak data tunggal (*Single Source of Truth*) untuk pelajaran tematik dan memperluas tipe SRS agar kartu tematik dapat dihafal lewat algoritma SM-2.
+Menghilangkan elemen redundan di Beranda dan Header atas, merapikan navigasi Desktop, serta menata ulang 5 tab Bottom Bar Mobile sesuai permintaan.
 
 ### Daftar Pekerjaan
-1. **`packages/shared/src/constants/index.ts`:**
-   - Tambahkan konstanta `THEMATIC_GROUPS`:
-     ```ts
-     export const THEMATIC_GROUPS = [
-       "waktu_kalender",
-       "angka_satuan",
-       "warna_alam",
-       "orang_tubuh",
-       "arah_ungkapan",
-     ] as const;
-     export type ThematicGroup = (typeof THEMATIC_GROUPS)[number];
+1. **`apps/web/src/features/home/pages/HomePage.tsx`:**
+   - **Hapus** blok ringkasan 3 statistik (`46 × 2 Karakter Dasar Kana`, `14 Hari Target Penguasaan Kana`, `0% Slop Fokus Murni Teks` — sekitar baris 125–150).
+   - **Hapus** seluruh section **"Membaca Struktur S-O-P, Bukan Sekadar Menghafal (Metode Diagram Sintaksis)"** beserta salah satu garis pembatas `<div className="my-10 h-px w-full bg-hai" />` agar tidak ada garis ganda (sekitar baris 162–258).
+   - Perbarui tautan `LEARNING_STAGES`: tahap `02` → `/tes?kategori=kana` dan tahap `04` → `/tes?kategori=tata-bahasa`.
+2. **`apps/web/src/app/layouts/AppLayout.tsx`:**
+   - **Header Pojok Kanan Atas:** **Hapus** badge indikator `"Tersimpan Lokal"` (sekitar baris 280–286). Sisakan ruang bersih untuk tombol **Toggle Dark Mode** (`UIX-06`) dan tombol `Dasbor`.
+   - **Desktop Sidebar (`DESKTOP_NAV_ITEMS`):**
+     - Gabungkan 2 item (`Tes Membaca Kana` + `Tes Tata Bahasa`) menjadi **1 item**: `{ label: "Tes & Latihan", to: "/tes", icon: CheckSquare, matchPrefix: "/tes" }`.
+     - **Hapus** item `Riwayat Skor` (`/riwayat`) dari sidebar (karena dipindahkan ke dalam Dasbor Progres).
+   - **Mobile Bottom Navigation (`MOBILE_BOTTOM_ITEMS` — tepat 5 tab):**
+     - **Hapus** tab `Tes`, dan **tambahkan tab `Hafalan`** tepat setelah `Kanji` sehingga urutan final menjadi tepat **5 item**:
+       1. `Kana` (`/kana/hiragana`, `matchPrefix: "/kana"`)
+       2. `Tata Bahasa` (`/tata-bahasa`, `matchPrefix: "/tata-bahasa"`)
+       3. `Kanji` (`/kanji`, `matchPrefix: "/kanji"`)
+       4. `Hafalan` (`/hafalan`, `matchPrefix: "/hafalan"`, ikon `Repeat`)
+       5. `Dasbor` (`/dasbor`, `matchPrefix: "/dasbor"`)
+   - **Topbar Context (`getTopbarContext`):** Tambahkan konteks untuk rute `/tes` (`badge: "試験"`, `title: "Pusat Tes & Latihan N5"`).
+
+### Kriteria Selesai (`UIX-01`)
+- [ ] Beranda tidak lagi menampilkan kartu 3-stat (`46 × 2 / 14 Hari / 0% Slop`) maupun section diagram S-O-P.
+- [ ] Header pojok kanan atas bersih dari keterangan `"Tersimpan Lokal"`.
+- [ ] Sidebar desktop tidak lagi memiliki tab `Riwayat Skor` dan hanya memiliki 1 menu `Tes & Latihan`.
+- [ ] Bottom bar mobile menampilkan tepat 5 tab: `Kana · Tata Bahasa · Kanji · Hafalan · Dasbor`.
+
+---
+
+## UIX-02 — Halaman Terpadu `/tes` dengan Tab Kategori
+
+### Tujuan
+Menyatukan seluruh pengaturan tes ke dalam satu halaman `/tes` dengan pemilih kategori yang jelas, sekaligus tetap mempertahankan backward-compatibility rute `/tes/kana` dan `/tes/tata-bahasa` (serta rute sesi & hasil tes).
+
+### Daftar Pekerjaan
+1. **Buat halaman `apps/web/src/features/home/pages/QuizHubPage.tsx` (atau `apps/web/src/features/quiz-hub/pages/QuizHubPage.tsx`):**
+   - Membaca query `?kategori=kana | tata-bahasa` (default `"kana"`), tersinkronisasi lewat `useSearchParams`.
+   - Menampilkan header editorial ringkas + bar **Kategori Tes** (`role="tablist"`):
+     - Tab 1: **`Tes Membaca Kana`** (Hiragana, Katakana, Campuran · Level 1–4)
+     - Tab 2: **`Tes Tata Bahasa N5`** (Per Bab 1–25 / Per Topik · 4 Tipe Soal)
+     - *(Opsional bila dikonfirmasi user: Tab 3 `Tes Kosakata N5`.)*
+   - Merender komponen form setup masing-masing kategori secara langsung di bawah tab (ekstrak isi form dari `KanaQuizSetupPage.tsx` & `GrammarQuizSetupPage.tsx` menjadi komponen reusable `KanaQuizSetupForm` & `GrammarQuizSetupForm` agar tidak ada duplikasi kode dan tidak ada header ganda).
+2. **Daftarkan rute di `apps/web/src/app/router.tsx`:**
+   - Tambahkan `<Route path="tes" element={<QuizHubPage />} />`.
+   - Arahkan `/tes/kana` → `<QuizHubPage initialCategory="kana" />` (atau `<Navigate to="/tes?kategori=kana" replace />`) dan `/tes/tata-bahasa` → `<QuizHubPage initialCategory="tata-bahasa" />` (pertahankan query `?chapter=` bila datang dari halaman bab tata bahasa!).
+   - Pertahankan seluruh rute sesi & hasil yang sudah ada (`/tes/kana/:id`, `/tes/kana/:id/hasil`, `/tes/tata-bahasa/:id`, `/tes/tata-bahasa/:id/hasil`).
+
+### Kriteria Selesai (`UIX-02`)
+- [ ] Mengakses `/tes` di web maupun dari Dasbor di HP menampilkan pemilih kategori tes yang langsung bisa dipakai memulai sesi.
+- [ ] Link lama `/tes/kana` dan `/tes/tata-bahasa?chapter=5` tetap berfungsi tanpa 404.
+
+---
+
+## UIX-03 — Rampingkan `DashboardPage` (Menu Tes Terkategori & Riwayat Full-Width)
+
+### Tujuan
+Menyederhanakan Dasbor Progres sesuai instruksi pengguna: membuang 6 blok yang tidak diperlukan, mempertahankan indikator **Silabus N5 Progress**, memindahkan akses **Menu Tes** (untuk pengguna HP & desktop) ke dalam Dasbor, serta menyematkan **Riwayat Skor full-width (`w-full`)**.
+
+### Daftar Pekerjaan
+1. **Hapus 6 elemen berikut di `apps/web/src/features/dashboard/pages/DashboardPage.tsx`:**
+   - ❌ Pill **"Batas Kartu Baru"** di header (`dailyNewCards`).
+   - ❌ Tombol tautan **"Riwayat Skor"** di header (karena riwayat sekarang langsung tampil di bawah).
+   - ❌ Section **"Rekomendasi Langkah Berikutnya"** (`nextAction`).
+   - ❌ 3 kartu **"Silabus 01 (Hiragana)"**, **"Silabus 02 (Katakana)"**, dan **"Silabus 03 (Tata Bahasa N5)"**.
+   - ❌ Panel **"Pintasan Belajar"** (kolom kanan bawah).
+   - ❌ Panel **"Penyimpanan Buku Latihan"** (kolom kanan bawah).
+2. **Pertahankan & Tata Ulang Isi `DashboardPage.tsx` menjadi 3 Bagian Bersih:**
+   - **Bagian 1 — Header Dasbor + Pill `Silabus N5` Progress:**
+     - Pertahankan judul sapaan, ringkasan singkat, dan pill **`Silabus N5 — X% Selesai`** (`overallPct`, dilengkapi progress bar tipis di bawah atau di dalam pill agar progres keseluruhan tetap terbaca jelas).
+   - **Bagian 2 — Grid 2 Kolom Seimbang (`grid-cols-1 gap-4 md:grid-cols-2`):**
+     - **Kartu Kiri — Pusat Menu Tes (dengan Kategori):** Menggantikan tab `Tes` yang dihapus dari bottom bar HP. Menampilkan pemilih/daftar kategori tes ringkas:
+       - Kategori **Tes Membaca Kana** (tautan ke `/tes?kategori=kana`)
+       - Kategori **Tes Tata Bahasa N5** (tautan ke `/tes?kategori=tata-bahasa`)
+       - Tombol utama **"Buka Pusat Tes"** (`/tes`)
+     - **Kartu Kanan — Antrean Hafalan SRS Hari Ini** (kartu Metric 4 yang sudah ada: jumlah kartu jatuh tempo + tombol menuju `/hafalan` / `/kosakata`).
+   - **Bagian 3 — Riwayat Skor Full-Width (`w-full`, `#riwayat`):**
+     - Hapus grid 12-kolom (`lg:col-span-7` / `lg:col-span-5`) dan tampilkan komponen **`<QuizHistorySection />`** (`UIX-04`) membentang **penuh (`w-full`)** dari kiri ke kanan di bagian bawah Dasbor.
+
+### Kriteria Selesai (`UIX-03`)
+- [ ] Seluruh 6 elemen yang diminta dihapus benar-benar hilang dari Dasbor baik di desktop maupun mobile.
+- [ ] Pill progres **Silabus N5** tetap tampil akurat.
+- [ ] Pengguna HP dapat mengakses semua kategori tes dengan 1 ketukan dari dalam Dasbor.
+- [ ] Bagian Riwayat Skor tampil penuh (`w-full`) di dalam Dasbor Progres.
+
+---
+
+## UIX-04 — Komponen `QuizHistorySection` Full-Width & Responsif Mobile (Anti-Terpotong)
+
+### Tujuan
+Menyelesaikan masalah lebar halaman Riwayat Skor yang berubah dan terpotong di tampilan mobile (`360px` pada `/riwayat`), sekaligus menjadikan tabel riwayat komponen reusable yang dapat ditampilkan penuh (`w-full`) di dalam Dasbor.
+
+### Daftar Pekerjaan
+1. **Buat komponen `apps/web/src/features/dashboard/components/QuizHistorySection.tsx`:**
+   - Pindahkan seluruh logika filter jenis (`Semua`, `Tes Kana`, `Tes Tata Bahasa`), urutkan (`Tanggal` / `Skor`), jumlah per halaman (`10 / 20 / 50`), dan pagination dari `QuizHistoryPage.tsx`.
+   - Bungkus kontainer dengan `w-full min-w-0`.
+   - **Tata Letak Ganda Responsif (Solusi Anti-Terpotong):**
+     - **Mobile (`< md`, kelas `md:hidden`):** Render setiap baris riwayat sebagai **kartu vertikal rapi** (`rounded-[6px] border border-hai bg-kinari p-4`) berisi baris atas (Badge Jenis Tes + Tanggal), baris tengah (Cakupan Materi + Durasi), dan baris bawah (Skor `%` + link `Detail →`). **0 scroll horizontal, 0 teks terpotong di lebar `360px`!**
+     - **Desktop (`>= md`, kelas `hidden md:block`):** Render tabel `@tanstack/react-table` membentang `w-full` di dalam `overflow-x-auto`.
+   - Kontrol filter & select dropdown menggunakan `w-full sm:w-auto` dan `flex-wrap` agar tidak pernah meluap dari kotak di layar `360px`.
+2. **Perbarui `apps/web/src/features/dashboard/pages/QuizHistoryPage.tsx` & `router.tsx`:**
+   - Jadikan `QuizHistoryPage.tsx` sebagai pembungkus tipis yang merender `<QuizHistorySection />` (atau redirect `/riwayat` ke `/dasbor#riwayat` — disarankan tetap merender `<QuizHistorySection />` di `/riwayat` + link kembali ke `/dasbor` agar URL langsung `https://samido-web.vercel.app/riwayat` tetap menampilkan halaman yang tidak terpotong!).
+
+### Kriteria Selesai (`UIX-04`)
+- [ ] Di `360px` mobile, baik `/dasbor` maupun `/riwayat` memiliki `document.documentElement.scrollWidth <= window.innerWidth` (0 horizontal overflow, 0 elemen terpotong).
+- [ ] Di desktop `1280px+`, Riwayat Skor di dalam Dasbor tampil penuh (`w-full`) dengan filter, sort, dan pagination berfungsi penuh.
+
+---
+
+## UIX-05 — Fix Bug Overflow & Layout Mobile (`AppLayout` & Tab `Verba & Kata Sifat`)
+
+### Tujuan
+Memperbaiki akar masalah halaman yang berubah ukuran dan terpotong pada tampilan HP, khususnya saat membuka **Tab Tata Bahasa → Verba & Kata Sifat** (`GrammarListPage.tsx` & `ConjugationOverviewModule.tsx`).
+
+### Daftar Pekerjaan
+1. **Perbaikan Root Cause Global di `apps/web/src/app/layouts/AppLayout.tsx`:**
+   - Pada kontainer kolom kanan utama (baris 251), tambahkan **`min-w-0 max-w-full overflow-x-clip`**:
+     ```tsx
+     <div className="flex min-h-screen min-w-0 flex-1 flex-col pb-16 md:pl-64 md:pb-0">
      ```
-2. **Buat `packages/shared/src/schemas/thematic.schema.ts`:**
-   - Definisikan `thematicItemSeedSchema`:
-     - `id`: string stabil unik (mis. `"hari-01"`, `"waktu-minggu-03"`),
-     - `kana`: string (wajib, teks hiragana/katakana),
-     - `kanji`: `string | null`,
-     - `romaji`: string,
-     - `meaning_id`: string,
-     - `sub_group`: `string | null` (untuk mengelompokkan bagian di dalam modul, mis. `"Minggu"`, `"Tanggal 1–10"`, `"Warna Kata Sifat-i"`, `"Keluarga Sendiri vs Orang Lain"`),
-     - `pair_polite`: `string | null` (opsional, untuk tampilan tabel pasangan seperti *Keluarga Sendiri vs Orang Lain* atau *Bentuk Kata Benda vs KS-i*),
-     - `note_id`: `string | null` (catatan singkat bacaan/pemakaian),
-     - `is_exception`: `boolean` (default `false` — menandai bacaan pengecualian agar disorot visual).
-   - Definisikan `thematicLessonSeedSchema`:
-     - `slug`: `^[a-z0-9-]+$`,
-     - `group_key`: `z.enum(THEMATIC_GROUPS)`,
-     - `title`: string,
-     - `jp_title`: string (judul Jepang singkat, mis. `"曜日"`, `"色"`, `"時間"`),
-     - `summary`: string (ringkasan 1–2 kalimat),
-     - `layout`: `z.enum(["list", "matrix", "pair-table"])` (menentukan tata letak tampilan paling mudah dibaca untuk modul tersebut),
-     - `tip_md`: string (penjelasan kaidah/tips hafalan khusus modul ini dalam Bahasa Indonesia),
-     - `grammar_ref_chapter`: `z.number().int().min(1).max(25).nullable()`,
-     - `sort_order`: positive int,
-     - `items`: `z.array(thematicItemSeedSchema).min(4)`.
-   - Ekspor `thematicLessonSeedListSchema` (`.min(13)`) beserta tipe DTO (`ThematicLessonSummaryDto`, `ThematicLessonDetailData`, `ThematicItemDto`).
-   - Ekspor ulang dari `packages/shared/src/index.ts`.
-3. **Perluas Sumber SRS di `packages/shared/src/schemas/vocab-kanji-srs.schema.ts`:**
-   - Tambahkan `"thematic"` pada `SRS_DECK_SOURCES` (`["lesson", "kanji_group", "thematic"]`) dan `SrsDueCardDto.itemType` (`"vocab" | "kanji" | "thematic"`).
-   - Perbarui validasi `.refine(...)` pada `addSrsDeckSchema` agar `source === "thematic"` menerima `ref` berupa `slug` valid (`^[a-z0-9-]+$`).
+   - Pada `<main>` (baris 304), pastikan memiliki **`min-w-0 w-full`** agar tidak ada child tabel/flex yang bisa memaksa lebar dokumen melar melewati viewport.
+2. **Perbaikan Tab `Verba & Kata Sifat` di `apps/web/src/features/grammar/components/ConjugationOverviewModule.tsx`:**
+   - Ubah padding kartu utama dari `p-6` → `p-4 sm:p-6`.
+   - Pada **Peta 3 Golongan Kata Kerja**: pastikan pembungkus judul & rule (`flex-wrap`) memakai `min-w-0`, serta grid 5 bentuk (`grid-cols-2 sm:grid-cols-5`) memakai `break-words` agar teks panjang (`{食|た}べません`) tidak meluap di layar `360px`.
+   - Pada **Tabel 4 Kuadran Kata Sifat** (baris 164–202):
+     - **Mobile (`< sm`, kelas `sm:hidden`):** Render sebagai **3 kartu vertikal** (1 kartu per jenis kata sifat: Reguler `い`, Pengecualian `いい`, Kata Sifat `な`) dengan grid 2×2 untuk `Sekarang (+)`, `Sekarang (−)`, `Lampau (+)`, `Lampau (−)`. Jauh lebih mudah dibaca di HP dan 100% bebas terpotong!
+     - **Tablet/Desktop (`>= sm`, kelas `hidden sm:block overflow-x-auto`):** Pertahankan tabel 5 kolom lengkap dengan `min-w-[560px]`.
+3. **Perbaikan `apps/web/src/features/grammar/pages/GrammarListPage.tsx` & `GrammarContentRenderer.tsx`:**
+   - Di header `GrammarListPage.tsx` (baris 84–98): ubah progress bar `w-48` → `w-full sm:w-48` dan kontainer pembungkus `w-full lg:w-auto`.
+   - Di `role="tablist"` (baris 105–159): ubah `inline-flex` → `flex w-full sm:w-auto flex-wrap gap-1` dan tombol tab `px-3 py-2 text-xs sm:px-4 sm:text-sm` agar tidak terpotong di kanan pada layar `360px`.
+   - Di artikel poin tata bahasa (`p-6` → `p-4 sm:p-6`, `min-w-0`), serta di `GrammarContentRenderer.tsx` tambahkan `min-w-0 break-words` pada blok `pattern`, `comparison`, dan `conjugation-table`.
 
-### Kriteria Selesai (`THM-01`)
-- [ ] `npm run typecheck -w packages/shared` dan `npm run lint -w packages/shared` lulus tanpa error.
+### Kriteria Selesai (`UIX-05`)
+- [ ] Membuka `/tata-bahasa` lalu berpindah ke tab **Verba & Kata Sifat** (serta tab **Fokus Partikel**) di lebar `360px` tidak mengubah lebar viewport (`scrollWidth === innerWidth`) dan seluruh teks, furigana, serta tombol terbaca utuh tanpa terpotong.
 
 ---
 
-## THM-02 — Susun Dataset Statis `apps/web/public/data/thematic_lessons.json`
+## UIX-06 — Implementasi Dark Mode ("Sumi & Washi Malam")
 
 ### Tujuan
-Menyediakan konten orisinal, akurat, dan terstruktur rapi untuk seluruh **13 modul tematik** dalam **5 kelompok** sesuai peta §0.
+Menghadirkan mode gelap editorial yang nyaman untuk mata saat belajar malam hari, konsisten dengan identitas "Kertas & Tinta" (hangat, tanpa biru/ungu/neon/gradien), tersimpan otomatis di `localStorage`, dan 100% aman terhadap CSP `script-src 'self'`.
+
+### Palet Warna Dark Mode (Token `.dark`)
+| Token | Light Mode (*Kertas & Tinta*) | Dark Mode (*Sumi & Washi Malam*) | Pemakaian |
+|---|---|---|---|
+| `--washi` (`--background`) | `#F5F0E6` | `#171411` | Latar halaman gelap hangat (tinta arang) |
+| `--kinari` (`--surface`) | `#FBF8F2` | `#211D18` | Kartu, sidebar, topbar, input |
+| `--surface-container-low` | `#F8F3E9` | `#1C1814` | Permukaan sekunder rendah |
+| `--surface-container` | `#F2EDE3` | `#27221D` | Latar blok ringkas / chip |
+| `--surface-container-high` | `#EDE8DE` | `#302A24` | State hover permukaan |
+| `--sumi` (`--foreground`) | `#1F1B16` | `#EFE9DD` | Teks utama & tombol primer |
+| `--nezumi` (`--muted`) | `#6B635A` | `#A89F93` | Teks sekunder, romaji, furigana |
+| `--hai` (`--border`) | `#D9D0C1` | `#3A332B` | Garis pemisah & grid *genkō yōshi* |
+| `--shu` (`--accent`) | `#B5432A` | `#D9684E` | Aksen merek, fokus, Subjek `[S]` |
+| `--matcha` (`--success`) | `#5E6E3A` | `#8FA85B` | Benar, tuntas, Objek `[O]` |
+| `--kincha` (`--highlight`) | `#B07A1E` | `#D69F3E` | Pengecualian, Predikat `[P]` |
+| `--beni-cha` (`--destructive`) | `#8E2F25` | `#DC6B5E` | Salah / error |
+| `--on-accent` *(token baru)* | `#FBF8F2` | `#171411` *(atau `#FBF8F2` bila `--shu-bg` `#B5432A`)* | Teks kontras tinggi di atas tombol/stempel `bg-shu` & `bg-benicha` (pastikan kontras ≥ 4.5:1!) |
 
 ### Daftar Pekerjaan
-1. Buat `apps/web/public/data/thematic_lessons.json` (format ter-minifikasi) yang mencakup seluruh **13 modul**:
-   - **Kelompok `waktu_kalender` (5 modul):**
-     1. `nama-hari` (`layout: "list"`, 8 entri: Senin–Minggu + `何曜日`, `grammar_ref_chapter: 4`).
-     2. `nama-bulan` (`layout: "list"`, 13 entri: Jan–Des + `何月`, tandai `is_exception: true` pada `4月 しがつ`, `7月 しちがつ`, `9月 くがつ`, `grammar_ref_chapter: 5`).
-     3. `tanggal` (`layout: "list"`, 32 entri: tgl 1–31 + `何日`, bagi `sub_group`: `"Tanggal 1–10 (Bacaan Khusus)"`, `"Tanggal 11–20"`, `"Tanggal 21–31"`, tandai `is_exception: true` pada tgl 1–10, 14, 20, 24, `grammar_ref_chapter: 5`).
-     4. `jam-dan-menit` (`layout: "list"`, ≥ 26 entri: jam 1–12 + `午前/午後/半/何時`, menit 1–10, 15, 20, 30, 45 + `何分`, tandai `is_exception: true` pada `よじ`, `しちじ`, `くじ`, `いっぷん`, `さんぷん`, `よんぷん`, `ろっぷん`, `はっぷん`, `じゅっぷん`, `grammar_ref_chapter: 4`).
-     5. `waktu-relatif` (`layout: "matrix"`, ≥ 26 entri, bagi `sub_group`: `"Hari (Kemarin – Besok)"`, `"Minggu (Minggu Lalu – Minggu Depan)"`, `"Bulan (Bulan Lalu – Bulan Depan)"`, `"Tahun (Tahun Lalu – Tahun Depan)"`, `"Bagian Hari & Rutinitas"`, `grammar_ref_chapter: 5`).
-   - **Kelompok `angka_satuan` (2 modul):**
-     6. `angka-dasar` (`layout: "list"`, ≥ 28 entri: 0–10, 20–90, 100–900, 1.000–9.000, `10.000 一万`, `100.000 十万`; sorot `300/600/800` & `3.000/8.000`).
-     7. `kata-bantu-bilangan` (`layout: "list"`, ≥ 24 entri: `～つ`, `～人`, `～本`, `～枚`, `～台`, `～歳`, `～階`, `grammar_ref_chapter: 11`).
-   - **Kelompok `warna_alam` (2 modul):**
-     8. `warna` (`layout: "pair-table"`, ≥ 13 entri: bagi jelas `sub_group` `"Warna dengan Bentuk Kata Sifat-i (い)"` vs `"Warna Kata Benda (Pakai の)"`, tandai `is_exception: true` pada warna non-`i` seperti `緑 みどり` sebagai pengingat agar tidak dijadikan `みどりい`, `grammar_ref_chapter: 8`).
-     9. `musim-dan-cuaca` (`layout: "list"`, ≥ 14 entri: 4 musim + cuaca & suhu inti N5).
-   - **Kelompok `orang_tubuh` (2 modul):**
-     10. `anggota-keluarga` (`layout: "pair-table"`, ≥ 11 entri pasangan `Keluarga Sendiri (うち)` vs `Keluarga Orang Lain (そと)` via `pair_polite`, mis. `ちち (父)` ↔ `おとうさん (お父さん)`).
-     11. `bagian-tubuh` (`layout: "list"`, ≥ 14 entri anggota tubuh inti N5).
-   - **Kelompok `arah_ungkapan` (2 modul):**
-     12. `arah-dan-posisi` (`layout: "list"`, 15 entri: 4 mata angin + 11 kata posisi, `grammar_ref_chapter: 10`).
-     13. `sapaan-harian` (`layout: "list"`, ≥ 15 entri sapaan & ungkapan sopan harian lengkap dengan pasangan respons seperti `いってきます` ↔ `いってらっしゃい`, `ただいま` ↔ `おかえりなさい`).
-2. Pastikan setiap modul memiliki `tip_md` yang kaya, ringkas, dan benar-benar membantu pemula Indonesia menghafal pola & pengecualiannya (0 teks salinan buku cetak).
+1. **`apps/web/src/styles/globals.css`:**
+   - Ubah deklarasi `@theme` menjadi **`@theme inline`** yang mereferensikan CSS variable (`--color-washi: var(--washi); --color-kinari: var(--kinari); --color-sumi: var(--sumi); ... --color-on-accent: var(--on-accent); --shadow-paper: 2px 2px 0px var(--shadow-ink);`) agar seluruh utility Tailwind (`bg-washi`, `text-sumi`, `border-hai`, `shadow-paper`, dll.) otomatis berubah saat kelas `.dark` aktif di `<html>`.
+   - Definisikan nilai default Light pada `:root` dan override seluruh token di blok **`:root.dark`** (termasuk `color-scheme: dark;` dan `--shadow-ink: #0B0907;`).
+   - Perbarui `.paper-shadow` agar memakai `var(--shadow-ink)` (bukan hardcoded `#1F1B16`), dan `.hanko-stamp` agar memakai `color: var(--on-accent)`.
+2. **`apps/web/src/stores/preference.store.ts`:**
+   - Tambahkan state `theme: "light" | "dark"` (default `"light"`) dan aksi `setTheme(theme)` serta `toggleTheme()`.
+   - Tambahkan fungsi `merge` pada opsi `persist` agar pengguna lama yang sudah memiliki `samido_ui_preferences` tanpa field `theme` tetap *backward-compatible*.
+3. **Sinkronisasi Kelas `.dark` Aman CSP (Tanpa Inline Script!):**
+   - Buat utilitas kecil `apps/web/src/lib/theme.ts` dengan fungsi `applyThemeToDocument(theme)` yang:
+     - Mengatur `document.documentElement.classList.toggle("dark", theme === "dark")`,
+     - Memperbarui `<meta name="theme-color">` (`#171411` untuk dark, `#F5F0E6` untuk light).
+   - Panggil `initThemeFromStorage()` secara sinkron di **`apps/web/src/main.tsx`** sebelum `createRoot(...).render(...)` (membaca `samido_ui_preferences` dari `localStorage` dengan `try/catch` aman).
+   - Pasang `useEffect` di **`apps/web/src/app/providers.tsx`** yang menyinkronkan `usePreferenceStore((s) => s.theme)` ke `applyThemeToDocument(theme)`.
+4. **Tombol Toggle Tema di Header (`apps/web/src/app/layouts/AppLayout.tsx`):**
+   - Tambahkan tombol ikon + label ringkas (`Sun` / `Moon` dari `lucide-react`, `aria-label="Ubah mode gelap/terang"`, `min-h-[36px]`) di pojok kanan atas header menggantikan tempat badge `"Tersimpan Lokal"` yang dihapus.
+5. **Audit & Ganti Seluruh Warna Hardcoded (Hasil Scan Codebase):**
+   - `apps/web/src/app/providers.tsx`: ganti style Sonner toast `#FBF8F2` / `#1F1B16` / `#D9D0C1` → `var(--kinari)` / `var(--sumi)` / `var(--hai)`.
+   - `apps/web/src/components/japanese/KanjiStrokeViewer.tsx`: ganti SVG `stroke="#D9D0C1"` → `var(--hai)`, `stroke={isCurrent ? "#B5432A" : "#1F1B16"}` → `isCurrent ? "var(--shu)" : "var(--sumi)"`, `fill="#B5432A"` → `var(--shu)`.
+   - `apps/web/src/components/ui/input.tsx`: ganti `focus-visible:bg-white` → `focus-visible:bg-washi`.
+   - `apps/web/src/components/ui/button.tsx`, `HomePage.tsx`, `DashboardPage.tsx`, `AppErrorBoundary.tsx`: ganti **`hover:bg-black`** pada tombol `bg-sumi text-washi` → **`hover:opacity-90`** (mencegah tombol gelap berubah hitam dengan teks gelap saat di-hover di Dark Mode!).
+   - `AppLayout.tsx` & `NotFoundPage.tsx`: ganti `shadow-[1px_1px_0px_#1F1B16]` → `shadow-[1px_1px_0px_var(--shadow-ink)]` dan pakai `text-on-accent` pada elemen berlatar `bg-shu`.
 
-### Kriteria Selesai (`THM-02`)
-- [ ] `apps/web/public/data/thematic_lessons.json` valid 100% terhadap `thematicLessonSeedListSchema` (`13` modul, `≥ 220` entri total, 0 ID duplikat).
+### Kriteria Selesai (`UIX-06`)
+- [ ] Klik toggle tema di header langsung mengubah seluruh halaman (Beranda, Kana, Tata Bahasa, Tes, Kosakata, Kanji + SVG goresan, Hafalan SRS, Dasbor, Toast) ke Dark Mode maupun kembali ke Light Mode tanpa warna putih/hitam nyasar.
+- [ ] Pilihan tema bertahan setelah `F5` (tersimpan di `samido_ui_preferences`).
+- [ ] Tidak ada pelanggaran CSP di console browser (`npm run preview -w apps/web`).
 
 ---
 
-## THM-03 — Loader Statis, Adapter Query, & Integrasi Progres + SRS Lokal
-
-### Tujuan
-Menghubungkan dataset `thematic_lessons.json` ke TanStack Query, penyimpanan progres lokal (`useProgressStore`), dan mesin Hafalan SRS SM-2 (`useSrsStore`).
+## UIX-07 — Sinkronisasi Dokumentasi & Gerbang QA Akhir
 
 ### Daftar Pekerjaan
-1. **`apps/web/src/lib/static-data.ts` & `apps/web/src/lib/query-keys.ts`:**
-   - Tambahkan `loadThematicLessonsData()` (mengambil `/data/thematic_lessons.json` dengan cache Promise in-memory).
-   - Tambahkan `queryKeys.thematic` (`all`, `list(group?)`, `detail(slug)`).
-2. **`apps/web/src/stores/progress.store.ts`:**
-   - Tambahkan state `completedThematicSlugs: string[]` (default `[]`) dan aksi `toggleThematicLesson(slug: string, completed: boolean)`.
-   - Pastikan **backward-compatible** saat membaca `samido_progress_v1` lama yang belum memiliki field `completedThematicSlugs` (gunakan `completedThematicSlugs ?? []` atau `merge` pada opsi `persist`).
-3. **`apps/web/src/stores/srs.store.ts`:**
-   - Perluas `LocalSrsItemType` menjadi `"vocab" | "kanji" | "thematic"`.
-4. **`apps/web/src/features/srs/api/vocab-kanji-srs.api.ts`:**
-   - Tambahkan hooks:
-     - `useThematicLessons(group?: ThematicGroup)`: kembalikan daftar ringkasan 13 modul beserta `isCompleted`, `itemCount`, dan `inSrsDeck`.
-     - `useThematicLessonDetail(slug: string)`: kembalikan detail 1 modul tematik beserta `isCompleted` dan `inSrsDeck`.
-     - `useToggleThematicLesson(slug: string)`: panggil `useProgressStore.getState().toggleThematicLesson(slug, completed)`.
-   - Perluas `useAddSrsDeck()` untuk menangani `source === "thematic"` (menambahkan semua item modul dengan kunci stabil `thematic:${slug}:${item.id}` secara idempoten).
-   - Perluas `useSrsDue()` untuk merender kartu `itemType === "thematic"` (`front.primary`: `kanji ?? kana`, `front.secondary`: `kanji ? kana : lesson.title`, `back.meaningId`, `back.romaji`, `back.detail`: `lesson.title + note_id`).
-   - Pastikan badge di `SrsReviewPage.tsx` menampilkan `"Tematik"` (bukan `"Kosakata"`) bila `currentCard.itemType === "thematic"`.
-
-### Kriteria Selesai (`THM-03`)
-- [ ] Menandai modul tematik selesai dan menambah modul tematik ke SRS tersimpan utuh di `localStorage` setelah `F5`.
-- [ ] Kartu tematik muncul dan dapat direview mulus di `/hafalan` (tombol `Spasi` & `1–4`), serta audio pelafalan berbunyi dengan bacaan kana yang benar.
-
----
-
-## THM-04 — UI Tab "Pelajaran Tematik" di `/kosakata` & Halaman Detail `/kosakata/tematik/:slug`
-
-### Tujuan
-Menyajikan antarmuka tab yang bersih, terkelompok, dan nyaman dipelajari di desktop (`1280px+`) maupun mobile (`360px+`) sesuai gaya **"Kertas & Tinta"**.
-
-### Daftar Pekerjaan
-1. **Refactor `apps/web/src/features/vocabulary/pages/VocabListPage.tsx`:**
-   - Tambahkan kontrol **2 Tab** (`role="tablist"`, selaras dengan `GrammarListPage.tsx`) yang tersinkronisasi dengan URL query (`?tab=tematik` atau default `bab`):
-     - Tab 1: **`Per Bab (1–25)`** — daftar 25 bab kosakata *Minna no Nihongo I* yang sudah ada.
-     - Tab 2: **`Pelajaran Tematik (13 Modul)`** — menampilkan:
-       - Bar filter pil **5 Kelompok Utama** (`Semua`, `Waktu & Kalender`, `Angka & Satuan`, `Warna & Alam`, `Orang & Tubuh`, `Arah & Ungkapan`),
-       - Indikator progres modul selesai (`X / 13 Modul Selesai`),
-       - Grid kartu modul tematik dengan lencana kanji (`jp_title`, `lang="ja"`), judul, ringkasan singkat, jumlah entri, badge `Selesai` (jika tuntas), dan tautan ke `/kosakata/tematik/:slug`.
-2. **Buat `apps/web/src/features/vocabulary/pages/ThematicLessonPage.tsx`:**
-   - Breadcrumb kembali ke `/kosakata?tab=tematik` + tombol toggle **Tampilkan/Sembunyikan Romaji** (terhubung ke `usePreferenceStore`).
-   - Header modul: badge kelompok, judul + judul Jepang (`lang="ja"`), tombol **"Tandai Modul Selesai"**, tombol **"Tambahkan ke Hafalan SRS"** (berubah menjadi `"Sudah di Deck SRS"` bila sudah masuk), dan tautan ke Bab Tata Bahasa terkait jika `grammar_ref_chapter !== null`.
-   - **Kotak Panduan & Tips Hafalan (`tip_md`):** menggunakan gaya blok editorial `bg-washi border-l-4 border-shu` (memakai `<FuriganaText>` / inline markdown agar rapi).
-   - **3 Mode Tampilan Isi Modul (otomatis sesuai `layout`):**
-     - `list`: dikelompokkan per `sub_group` (jika ada), menampilkan Kanji + Kana (`lang="ja"`), Romaji (mengikuti toggle), Arti Indonesia, catatan `note_id`, badge **`Pengecualian`** (`variant="kincha"`) bila `is_exception === true`, dan tombol `AudioButton` (`text={item.kana}`).
-     - `matrix` (khusus `waktu-relatif`): menampilkan setiap baris (`Hari`, `Minggu`, `Bulan`, `Tahun`) secara horizontal/grid yang membandingkan **Lampau → Sekarang → Depan** (dengan highlight lembut `border-shu` pada kolom *"Sekarang"* seperti `きょう`, `こんしゅう`, `こんげつ`, `ことし`) dan tetap rapi bertumpuk di layar mobile `360px`.
-     - `pair-table` (khusus `anggota-keluarga` & `warna`): menampilkan tabel 2 kolom berdampingan (`Keluarga Sendiri` vs `Keluarga Orang Lain`, atau `Warna KS-i` vs `Bentuk Kata Benda / Pemakaian`) lengkap dengan tombol audio di tiap entri.
-   - Footer navigasi **Modul Sebelumnya** ↔ **Modul Berikutnya** agar siswa dapat belajar berurutan.
-3. **Daftarkan Rute di `apps/web/src/app/router.tsx`:**
-   - Tambahkan lazy route `<Route path="kosakata/tematik/:slug" element={<ThematicLessonPage />} />` **sebelum** `<Route path="kosakata/:bab" ... />` agar rute spesifik selalu tertangkap lebih dulu!
-
-### Kriteria Selesai (`THM-04`)
-- [ ] Membuka `/kosakata` menampilkan 2 tab bersih; `/kosakata?tab=tematik` langsung membuka tab Pelajaran Tematik.
-- [ ] Seluruh 13 modul dapat dibuka di `/kosakata/tematik/:slug`, tombol audio berjalan, badge `Pengecualian` terlihat jelas, dan tidak ada overflow horizontal pada lebar layar `360px`.
-
----
-
-## THM-05 — Pintasan Navigasi di `AppLayout`, `DashboardPage`, & `HomePage`
-
-### Tujuan
-Memastikan pengguna dapat menemukan pelajaran tematik dalam 1 klik dari navigasi utama maupun Dasbor.
-
-### Daftar Pekerjaan
-1. **`apps/web/src/app/layouts/AppLayout.tsx`:**
-   - Tambahkan konteks topbar khusus untuk `/kosakata/tematik/*` (`badge: "主題"`, `title: "Pelajaran Tematik & Referensi Harian N5"`).
-   - Perbarui label menu sidebar desktop `/kosakata` menjadi **`Kosakata & Tematik N5`** (atau tambahkan sub-pintasan langsung ke `/kosakata?tab=tematik` tanpa merusak struktur 5-tab mobile bottom bar).
-2. **`apps/web/src/features/dashboard/pages/DashboardPage.tsx`:**
-   - Tambahkan 1 baris pintasan cepat di panel **"Pintasan Belajar"** menuju `/kosakata?tab=tematik` dengan label **`Pelajaran Tematik (Hari, Bulan, Jam, Warna)`**.
-
-### Kriteria Selesai (`THM-05`)
-- [ ] Topbar menampilkan judul kontekstual saat membuka `/kosakata/tematik/:slug`.
-- [ ] Pintasan di `/dasbor` langsung membuka tab Pelajaran Tematik di `/kosakata?tab=tematik`.
-
----
-
-## THM-06 — Unit Test Integritas Materi Tematik, Kompatibilitas Store & QA Akhir
-
-### Tujuan
-Mengunci kualitas data 13 modul tematik dan integrasi store secara otomatis lewat `npm test`.
-
-### Daftar Pekerjaan
-1. **Perluas `apps/web/src/lib/content-integrity.test.ts`:**
-   - Validasi `apps/web/public/data/thematic_lessons.json` terhadap `thematicLessonSeedListSchema`.
-   - Pastikan:
-     - Terdapat tepat **13 modul** yang mencakup seluruh **5 `THEMATIC_GROUPS`**.
-     - Seluruh `slug` unik dan seluruh `item.id` unik global.
-     - Modul wajib (`nama-hari`, `nama-bulan`, `tanggal`, `jam-dan-menit`, `waktu-relatif`, `warna`) hadir dengan jumlah entri minimum yang sesuai (`nama-hari` ≥ 8, `nama-bulan` ≥ 13, `tanggal` ≥ 31, `jam-dan-menit` ≥ 24, `waktu-relatif` ≥ 24, `warna` ≥ 12).
-     - Bacaan pengecualian kunci (`しがつ`, `くがつ`, `よっか`, `はつか`, `よじ`, `いっぷん`, `さんびゃく`) ditandai `is_exception === true`.
-2. **Uji Kompatibilitas Store & Build Produksi:**
-   - Pastikan `apps/web/dist/data/thematic_lessons.json` ter-copy ke hasil build produksi (`7` file JSON di `apps/web/dist/data/`).
-
-### Gerbang Verifikasi Akhir (Wajib Lulus Semua)
-Jalankan berurutan di PowerShell 5.1 (gunakan `;`, bukan `&&`):
-
-```powershell
-npm run typecheck; if ($?) { npm run lint }; if ($?) { npm run build }; if ($?) { npm test }; if ($?) { npm audit --omit=dev }
-```
-
-- [ ] `npm run typecheck`, `npm run lint`, `npm run build`, dan `npm test` lulus **100% (0 error, 0 warning)**.
-- [ ] `npm audit --omit=dev` melaporkan **0** kerentanan *high* atau *critical*.
-- [ ] Uji manual di browser (`1280px` & `360px`): buka `/kosakata?tab=tematik`, filter ke-5 kelompok, buka modul `nama-hari`, `tanggal`, `jam-dan-menit`, `waktu-relatif`, `warna`, `anggota-keluarga`, tandai selesai + tambahkan ke SRS, lalu cek kartu muncul di `/hafalan` dan tetap tersimpan setelah `F5`.
+1. **Perbarui Dokumentasi:**
+   - [docs/PRD.md](./PRD.md): tambahkan keputusan **D25** & revisi `0.8` (penyatuan menu Tes `/tes`, perampingan Beranda & Dasbor, 5-tab mobile bottom nav dengan `Hafalan`, Riwayat Skor full-width di Dasbor, serta dukungan Dark Mode *Sumi & Washi Malam*).
+   - [docs/DESIGN.md](./DESIGN.md): tambahkan tabel palet Dark Mode (*Sumi & Washi Malam*) di §3 dan perbarui daftar 5 tab mobile di §7.
+   - [README.md](../README.md): perbarui deskripsi fitur Dasbor, `/tes`, dan preferensi tema lokal (`samido_ui_preferences`).
+2. **Gerbang Verifikasi Akhir (PowerShell 5.1 — gunakan `;`, bukan `&&`):**
+   ```powershell
+   npm run typecheck; if ($?) { npm run lint }; if ($?) { npm run build }; if ($?) { npm test }; if ($?) { npm audit --omit=dev }
+   ```
+3. **Checklist Uji Manual Browser (`1280px` Desktop & `360px` Mobile Web — Light & Dark Mode):**
+   - [ ] Beranda (`/`): kartu 3-stat & section S-O-P hilang; tampilan rapi di Light & Dark.
+   - [ ] Header: tidak ada badge `"Tersimpan Lokal"`, tombol toggle Dark Mode bekerja mulus.
+   - [ ] Desktop sidebar: 1 menu `Tes & Latihan` (`/tes`), tanpa `Riwayat Skor`.
+   - [ ] Mobile bottom bar (`360px`): tepat 5 tab (`Kana · Tata Bahasa · Kanji · Hafalan · Dasbor`).
+   - [ ] `/tes`: berpindah kategori tab lancar dan dapat memulai & menyelesaikan tes.
+   - [ ] `/tata-bahasa` → tab **Verba & Kata Sifat** (`360px`): tidak ada overflow horizontal (`scrollWidth <= innerWidth`) dan tidak ada teks terpotong.
+   - [ ] `/dasbor` & `/riwayat` (`360px` & `1280px`): hanya pill `Silabus N5`, kartu Menu Tes berkategori, kartu SRS, dan **Riwayat Skor `w-full`** tanpa terpotong.
+   - [ ] `/kanji/山` di Dark Mode: goresan SVG KanjiVG terlihat jelas (kontras terang di atas latar gelap).

@@ -103,7 +103,7 @@ export function GrammarContentBlockRenderer({
 
   if (block.type === "pattern") {
     return (
-      <div className="rounded-[4px] border-l-4 border-shu bg-washi px-4 py-3">
+      <div className="min-w-0 break-words rounded-[4px] border-l-4 border-shu bg-washi px-4 py-3">
         <span className="text-[10px] font-bold uppercase tracking-widest text-shu">
           Rumus Pola Kalimat
         </span>
@@ -126,7 +126,7 @@ export function GrammarContentBlockRenderer({
 
   if (block.type === "comparison") {
     return (
-      <div className="overflow-hidden rounded-[6px] border border-hai bg-washi">
+      <div className="min-w-0 overflow-hidden rounded-[6px] border border-hai bg-washi">
         <div className="border-b border-hai bg-kinari px-4 py-2.5">
           <h4 className="font-serif text-sm font-bold text-sumi">
             {block.title}
@@ -196,7 +196,7 @@ export function GrammarContentBlockRenderer({
     ].filter((e) => Boolean(e.value));
 
     return (
-      <div className="overflow-hidden rounded-[6px] border border-hai bg-washi">
+      <div className="min-w-0 overflow-hidden rounded-[6px] border border-hai bg-washi">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hai bg-kinari px-4 py-3">
           <div className="flex items-center gap-2.5">
             <span className="font-serif text-lg font-bold text-sumi">

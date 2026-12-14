@@ -72,9 +72,9 @@ const ADJECTIVE_QUADRANTS = [
 
 export function ConjugationOverviewModule() {
   return (
-    <section className="space-y-6">
+    <section className="min-w-0 space-y-6">
       {/* Master Table 1: 3 Golongan Verba */}
-      <div className="space-y-4 rounded-[6px] border border-hai bg-kinari p-6 shadow-paper">
+      <div className="min-w-0 space-y-4 rounded-[6px] border border-hai bg-kinari p-4 shadow-paper sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-hai pb-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-shu">
@@ -105,14 +105,14 @@ export function ConjugationOverviewModule() {
               key={vg.group}
               className="overflow-hidden rounded-[6px] border border-hai bg-washi"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hai bg-kinari/70 px-4 py-2.5">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hai bg-kinari/70 px-3.5 py-2.5 sm:px-4">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <Badge variant="kincha">{vg.group}</Badge>
                   <span className="text-xs text-nezumi">{vg.rule}</span>
                 </div>
                 <Link
                   to={`/tata-bahasa/${vg.chapter}`}
-                  className="text-xs font-semibold text-shu hover:underline"
+                  className="shrink-0 text-xs font-semibold text-shu hover:underline"
                 >
                   Bab {vg.chapter}
                 </Link>
@@ -126,11 +126,11 @@ export function ConjugationOverviewModule() {
                   { label: "Kamus (辞書形)", val: vg.dict },
                   { label: "Lampau (た)", val: vg.ta },
                 ].map((col) => (
-                  <div key={col.label} className="px-3.5 py-2.5">
+                  <div key={col.label} className="min-w-0 px-3 py-2.5 sm:px-3.5">
                     <span className="block text-[10px] font-semibold uppercase tracking-wider text-nezumi">
                       {col.label}
                     </span>
-                    <span className="mt-0.5 block font-serif text-base font-bold text-sumi">
+                    <span className="mt-0.5 block break-words font-serif text-sm font-bold text-sumi sm:text-base">
                       <FuriganaText text={col.val} />
                     </span>
                   </div>
@@ -146,11 +146,11 @@ export function ConjugationOverviewModule() {
       </div>
 
       {/* Master Table 2: 4 Kuadran Kata Sifat */}
-      <div className="space-y-4 rounded-[6px] border border-hai bg-kinari p-6 shadow-paper">
-        <div className="flex items-center gap-2 border-b border-hai pb-3">
-          <Layers className="h-5 w-5 text-shu" />
-          <div>
-            <h2 className="font-serif text-xl font-bold text-sumi">
+      <div className="min-w-0 space-y-4 rounded-[6px] border border-hai bg-kinari p-4 shadow-paper sm:p-6">
+        <div className="flex items-start gap-2 border-b border-hai pb-3">
+          <Layers className="mt-0.5 h-5 w-5 shrink-0 text-shu" />
+          <div className="min-w-0">
+            <h2 className="font-serif text-lg font-bold text-sumi sm:text-xl">
               Tabel 4 Kuadran Kata Sifat (
               <span lang="ja">い形容詞</span> vs <span lang="ja">な形容詞</span>)
             </h2>
@@ -161,8 +161,62 @@ export function ConjugationOverviewModule() {
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-[6px] border border-hai bg-washi">
-          <table className="w-full border-collapse text-left text-xs">
+        {/* Mobile Stacked Cards (< sm) */}
+        <div className="space-y-3 sm:hidden">
+          {ADJECTIVE_QUADRANTS.map((row) => (
+            <div
+              key={row.kind}
+              className="overflow-hidden rounded-[6px] border border-hai bg-washi"
+            >
+              <div className="border-b border-hai bg-kinari/70 px-3.5 py-2.5">
+                <span className="block text-xs font-bold text-sumi">
+                  {row.kind}
+                </span>
+                <span className="font-serif text-xs text-nezumi">
+                  <FuriganaText text={row.sample} />
+                </span>
+              </div>
+              <div className="grid grid-cols-2 divide-x divide-y divide-hai">
+                <div className="min-w-0 px-3 py-2.5">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-nezumi">
+                    Sekarang (+)
+                  </span>
+                  <span className="mt-0.5 block break-words font-serif text-sm font-medium text-sumi">
+                    <FuriganaText text={row.presentPos} />
+                  </span>
+                </div>
+                <div className="min-w-0 px-3 py-2.5">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-nezumi">
+                    Sekarang (−)
+                  </span>
+                  <span className="mt-0.5 block break-words font-serif text-sm font-medium text-shu">
+                    <FuriganaText text={row.presentNeg} />
+                  </span>
+                </div>
+                <div className="min-w-0 px-3 py-2.5">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-nezumi">
+                    Lampau (+)
+                  </span>
+                  <span className="mt-0.5 block break-words font-serif text-sm font-medium text-matcha">
+                    <FuriganaText text={row.pastPos} />
+                  </span>
+                </div>
+                <div className="min-w-0 px-3 py-2.5">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-nezumi">
+                    Lampau (−)
+                  </span>
+                  <span className="mt-0.5 block break-words font-serif text-sm font-medium text-sumi">
+                    <FuriganaText text={row.pastNeg} />
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Tablet/Desktop Table (>= sm) */}
+        <div className="hidden overflow-x-auto rounded-[6px] border border-hai bg-washi sm:block">
+          <table className="w-full min-w-[560px] border-collapse text-left text-xs">
             <thead className="border-b border-hai bg-kinari text-[11px] uppercase tracking-wider text-nezumi">
               <tr>
                 <th className="px-3.5 py-2.5">Jenis &amp; Contoh</th>

@@ -2,14 +2,16 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import {
   BookOpen,
   CheckSquare,
-  FileText,
   Grid,
-  History,
   Home,
   Layers,
+  Moon,
   Repeat,
+  Sun,
   User,
 } from "lucide-react";
+
+import { usePreferenceStore } from "../../stores/preference.store";
 
 interface NavItem {
   label: string;
@@ -27,22 +29,10 @@ const DESKTOP_NAV_ITEMS: readonly NavItem[] = [
     matchPrefix: "/kana",
   },
   {
-    label: "Tes Membaca Kana",
-    to: "/tes/kana",
-    icon: CheckSquare,
-    matchPrefix: "/tes/kana",
-  },
-  {
     label: "Tata Bahasa N5",
     to: "/tata-bahasa",
     icon: BookOpen,
     matchPrefix: "/tata-bahasa",
-  },
-  {
-    label: "Tes Tata Bahasa",
-    to: "/tes/tata-bahasa",
-    icon: FileText,
-    matchPrefix: "/tes/tata-bahasa",
   },
   {
     label: "Kosakata & Tematik N5",
@@ -57,6 +47,12 @@ const DESKTOP_NAV_ITEMS: readonly NavItem[] = [
     matchPrefix: "/kanji",
   },
   {
+    label: "Tes & Latihan N5",
+    to: "/tes",
+    icon: CheckSquare,
+    matchPrefix: "/tes",
+  },
+  {
     label: "Hafalan SRS",
     to: "/hafalan",
     icon: Repeat,
@@ -68,12 +64,6 @@ const DESKTOP_NAV_ITEMS: readonly NavItem[] = [
     icon: User,
     matchPrefix: "/dasbor",
   },
-  {
-    label: "Riwayat Skor",
-    to: "/riwayat",
-    icon: History,
-    matchPrefix: "/riwayat",
-  },
 ];
 
 const MOBILE_BOTTOM_ITEMS: readonly NavItem[] = [
@@ -84,13 +74,7 @@ const MOBILE_BOTTOM_ITEMS: readonly NavItem[] = [
     matchPrefix: "/kana",
   },
   {
-    label: "Tes",
-    to: "/tes/kana",
-    icon: CheckSquare,
-    matchPrefix: "/tes",
-  },
-  {
-    label: "Tata Bahasa",
+    label: "Bahasa",
     to: "/tata-bahasa",
     icon: BookOpen,
     matchPrefix: "/tata-bahasa",
@@ -98,8 +82,20 @@ const MOBILE_BOTTOM_ITEMS: readonly NavItem[] = [
   {
     label: "Kanji",
     to: "/kanji",
-    icon: Layers,
+    icon: Grid,
     matchPrefix: "/kanji",
+  },
+  {
+    label: "Kosakata",
+    to: "/kosakata",
+    icon: Layers,
+    matchPrefix: "/kosakata",
+  },
+  {
+    label: "Hafalan",
+    to: "/hafalan",
+    icon: Repeat,
+    matchPrefix: "/hafalan",
   },
   {
     label: "Dasbor",
@@ -115,6 +111,15 @@ function getTopbarContext(pathname: string): { badge: string; title: string } {
   }
   if (pathname.startsWith("/tes/kana")) {
     return { badge: "試", title: "Tes Membaca Kata Gabungan Kana" };
+  }
+  if (pathname.startsWith("/tes/kosakata")) {
+    return { badge: "語試", title: "Tes Kosakata & Tematik N5" };
+  }
+  if (pathname.startsWith("/tes/tata-bahasa")) {
+    return { badge: "文試", title: "Tes Tata Bahasa Dasar N5" };
+  }
+  if (pathname.startsWith("/tes")) {
+    return { badge: "試験", title: "Pusat Tes & Latihan N5" };
   }
   const grammarMatch = /^\/tata-bahasa\/(\d+)/.exec(pathname);
   if (grammarMatch) {
@@ -166,6 +171,8 @@ function getTopbarContext(pathname: string): { badge: string; title: string } {
 export function AppLayout() {
   const location = useLocation();
   const topbarContext = getTopbarContext(location.pathname);
+  const theme = usePreferenceStore((s) => s.theme);
+  const toggleTheme = usePreferenceStore((s) => s.toggleTheme);
 
   const isItemActive = (item: NavItem): boolean => {
     if (item.to === "/") {
@@ -190,7 +197,7 @@ export function AppLayout() {
             className="flex h-16 items-center gap-2.5 border-b border-hai px-4 no-underline"
           >
             <span
-              className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] bg-shu font-serif text-sm font-bold text-washi shadow-[1px_1px_0px_#1F1B16]"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] bg-shu font-serif text-sm font-bold text-on-accent shadow-[1px_1px_0px_var(--shadow-ink)]"
               lang="ja"
             >
               紙
@@ -254,16 +261,16 @@ export function AppLayout() {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex min-h-screen flex-1 flex-col pb-16 md:pl-64 md:pb-0">
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col pb-16 md:pl-64 md:pb-0">
         {/* Topbar */}
         <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-hai bg-kinari/95 px-4 md:px-6">
-          <div className="flex items-center gap-2 text-xs text-nezumi md:text-sm">
+          <div className="flex min-w-0 items-center gap-2 text-xs text-nezumi md:text-sm">
             <Link
               to="/"
               className="flex items-center gap-1.5 font-serif text-base font-semibold text-sumi no-underline md:hidden"
             >
               <span
-                className="inline-flex h-6 w-6 items-center justify-center rounded-[2px] bg-shu text-xs font-bold text-washi"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-[2px] bg-shu text-xs font-bold text-on-accent"
                 lang="ja"
               >
                 紙
@@ -277,19 +284,36 @@ export function AppLayout() {
               {topbarContext.badge}
             </span>
             <span className="hidden text-hai md:inline">|</span>
-            <span className="hidden font-medium text-sumi md:inline">
+            <span className="hidden truncate font-medium text-sumi md:inline">
               {topbarContext.title}
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div
-              className="inline-flex items-center gap-1.5 rounded-[2px] border border-hai bg-washi px-2.5 py-1 text-xs font-medium text-sumi"
-              title="Seluruh progres belajar disimpan otomatis di browser ini (localStorage)"
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                theme === "dark"
+                  ? "Aktifkan mode terang"
+                  : "Aktifkan mode gelap"
+              }
+              title={
+                theme === "dark"
+                  ? "Beralih ke Mode Terang"
+                  : "Beralih ke Mode Gelap"
+              }
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[4px] border border-hai bg-washi px-2.5 py-1.5 text-xs font-medium text-sumi transition-colors hover:border-sumi"
             >
-              <span className="inline-block h-2 w-2 rounded-full bg-matcha" />
-              <span>Tersimpan Lokal</span>
-            </div>
+              {theme === "dark" ? (
+                <Sun className="h-3.5 w-3.5 text-kincha" aria-hidden="true" />
+              ) : (
+                <Moon className="h-3.5 w-3.5 text-sumi" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">
+                {theme === "dark" ? "Terang" : "Gelap"}
+              </span>
+            </button>
 
             <Link
               to="/dasbor"
@@ -307,7 +331,7 @@ export function AppLayout() {
         </div>
 
         {/* Route Content */}
-        <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
+        <main className="mx-auto w-full min-w-0 max-w-[1120px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
           <Outlet />
         </main>
 
@@ -334,7 +358,7 @@ export function AppLayout() {
 
       {/* Mobile Web Bottom Navigation Bar (< 768px) */}
       <nav
-        className="fixed right-0 bottom-0 left-0 z-50 grid h-15 grid-cols-5 border-t border-hai bg-kinari md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-50 grid h-15 grid-cols-6 border-t border-hai bg-kinari md:hidden"
         aria-label="Navigasi Utama Mobile Web"
       >
         {MOBILE_BOTTOM_ITEMS.map((item) => {
@@ -345,14 +369,14 @@ export function AppLayout() {
               key={item.to}
               to={item.to}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 border-t-2 text-[11px] no-underline ${
+              className={`flex min-w-0 flex-col items-center justify-center gap-0.5 border-t-2 px-0.5 text-[10px] leading-tight no-underline ${
                 active
                   ? "border-shu font-bold text-sumi"
                   : "border-transparent font-medium text-nezumi"
               }`}
             >
-              <Icon className="h-4 w-4" aria-hidden="true" />
-              <span>{item.label}</span>
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{item.label}</span>
             </Link>
           );
         })}

@@ -95,7 +95,11 @@ const ANSWER_TYPE_OPTIONS: Array<{
   },
 ];
 
-export default function KanaQuizSetupPage() {
+export default function KanaQuizSetupPage({
+  embedded = false,
+}: {
+  embedded?: boolean;
+} = {}) {
   const navigate = useNavigate();
   const createQuizMutation = useCreateQuiz();
 
@@ -136,33 +140,34 @@ export default function KanaQuizSetupPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
-      {/* Editorial Header */}
-      <header className="flex flex-col justify-between gap-4 border-b border-hai pb-6 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-shu">
-            Fitur 2 • 仮名読解テスト
-          </p>
-          <h1 className="mt-1 font-serif text-2xl font-bold text-sumi sm:text-3xl">
-            Tes Membaca Kata Gabungan Kana
-          </h1>
-          <p className="mt-1 text-sm text-nezumi">
-            Uji kecepatan dan ketepatan membaca kata utuh dalam Hiragana dan
-            Katakana. Mendukung penuh navigasi keyboard.
-          </p>
-        </div>
+    <div className={embedded ? "space-y-6" : "mx-auto max-w-4xl space-y-8"}>
+      {!embedded ? (
+        <header className="flex flex-col justify-between gap-4 border-b border-hai pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-shu">
+              Fitur 2 • 仮名読解テスト
+            </p>
+            <h1 className="mt-1 font-serif text-2xl font-bold text-sumi sm:text-3xl">
+              Tes Membaca Kata Gabungan Kana
+            </h1>
+            <p className="mt-1 text-sm text-nezumi">
+              Uji kecepatan dan ketepatan membaca kata utuh dalam Hiragana dan
+              Katakana. Mendukung penuh navigasi keyboard.
+            </p>
+          </div>
 
-        <div className="flex items-center gap-3">
-          <Link
-            to="/riwayat"
-            className="inline-flex items-center gap-1.5 rounded-[4px] border border-hai bg-kinari px-3 py-2 text-xs font-medium text-sumi transition-colors hover:border-shu hover:text-shu"
-          >
-            <BookCheck className="h-3.5 w-3.5 text-shu" />
-            <span>Riwayat Skor</span>
-          </Link>
-          <HankoStamp character="試" />
-        </div>
-      </header>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/dasbor#riwayat"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-hai bg-kinari px-3 py-2 text-xs font-medium text-sumi transition-colors hover:border-shu hover:text-shu"
+            >
+              <BookCheck className="h-3.5 w-3.5 text-shu" />
+              <span>Riwayat Skor</span>
+            </Link>
+            <HankoStamp character="試" />
+          </div>
+        </header>
+      ) : null}
 
       <form
         onSubmit={(e) => void handleSubmit(onSubmit)(e)}

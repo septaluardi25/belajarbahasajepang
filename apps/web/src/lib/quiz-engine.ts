@@ -8,6 +8,8 @@ import type {
   QuizTopicBreakdownDto,
   QuizWrongItemDto,
   StoredQuizQuestion,
+  ThematicLessonSeed,
+  VocabQuizConfigInput,
 } from "@samido/shared";
 
 import {
@@ -17,6 +19,7 @@ import {
 import type {
   StaticGrammarQuestionItem,
   StaticKanaWordItem,
+  StaticVocabularyItem,
 } from "./static-data";
 
 export interface LocalQuizAnswerRecord {
@@ -343,6 +346,108 @@ export function evaluateGrammarAnswer(
   );
 }
 
+export interface VocabQuizEntry {
+  sourceId: number;
+  jpDisplay: string;
+  kana: string;
+  romaji: string;
+  meaningId: string;
+  topic: string;
+  lessonChapter: number | null;
+}
+
+export function generateVocabularyQuizQuestions(
+  vocabItems: readonly StaticVocabularyItem[],
+  thematicLessons: readonly ThematicLessonSeed[],
+  config: VocabQuizConfigInput,
+  rng: () => number = Math.random,
+): StoredQuizQuestion[] {
+  const pool: VocabQuizEntry[] = [];
+  const allDistractorPool: VocabQuizEntry[] = [];
+
+  if (config.scope === "chapters") {
+    const selectedChapters = new Set(config.chapters ?? []);
+    for (const v of vocabItems) {
+      const entry: VocabQuizEntry = {
+        sourceId: v.id,
+        jpDisplay: v.kanji ? `${v.kanji} (${v.kana})` : v.kana,
+        kana: v.kana,
+        romaji: v.romaji,
+        meaningId: v.meaning_id,
+        topic: `Bab ${v.chapter}`,
+        lessonChapter: v.chapter,
+      };
+      allDistractorPool.push(entry);
+      if (selectedChapters.has(v.chapter)) {
+        pool.push(entry);
+      }
+    }
+  } else {
+    const selectedSlugs = new Set(config.thematicSlugs ?? []);
+    let seq = 1;
+    for (const lesson of thematicLessons) {
+      for (const item of lesson.items) {
+        const entry: VocabQuizEntry = {
+          sourceId: 100000 + seq++,
+          jpDisplay: item.kanji ? `${item.kanji} (${item.kana})` : item.kana,
+          kana: item.kana,
+          romaji: item.romaji,
+          meaningId: item.meaning_id,
+          topic: lesson.title,
+          lessonChapter: lesson.grammar_ref_chapter,
+        };
+        allDistractorPool.push(entry);
+        if (selectedSlugs.has(lesson.slug)) {
+          pool.push(entry);
+        }
+      }
+    }
+  }
+
+  if (pool.length < 4) {
+    throw new Error(
+      "Kosakata pada cakupan yang dipilih terlalu sedikit (minimal 4 kata).",
+    );
+  }
+
+  const picked = shuffleArray(pool, rng).slice(
+    0,
+    Math.min(config.count, pool.length),
+  );
+  const distractorSource = pool.length >= 12 ? pool : allDistractorPool;
+
+  return picked.map((entry, idx) => {
+    const isJpToId = config.direction === "jp_to_id";
+    const prompt = isJpToId ? entry.jpDisplay : entry.meaningId;
+    const correctAnswer = isJpToId ? entry.meaningId : entry.jpDisplay;
+
+    const distractors = Array.from(
+      new Set(
+        distractorSource
+          .map((d) => (isJpToId ? d.meaningId : d.jpDisplay))
+          .filter((val) => val.toLowerCase() !== correctAnswer.toLowerCase()),
+      ),
+    );
+    const options = shuffleArray(
+      [correctAnswer, ...shuffleArray(distractors, rng).slice(0, 3)],
+      rng,
+    );
+
+    return {
+      index: idx,
+      sourceId: entry.sourceId,
+      questionType: "mcq",
+      topic: entry.topic,
+      prompt,
+      options,
+      correctAnswer,
+      acceptedAnswers: [correctAnswer],
+      explanation: `${entry.jpDisplay} (${entry.romaji}) berarti "${entry.meaningId}" (${entry.topic}).`,
+      lessonChapter: entry.lessonChapter,
+    };
+  });
+}
+
 export function evaluateQuizAnswer(
   kind: QuizKind,
   question: StoredQuizQuestion,
@@ -350,6 +455,12 @@ export function evaluateQuizAnswer(
 ): boolean {
   if (kind === "kana") {
     return evaluateKanaAnswer(question, userAnswer);
+  }
+  if (kind === "vocabulary") {
+    return (
+      userAnswer.trim().toLowerCase() ===
+      question.correctAnswer.trim().toLowerCase()
+    );
   }
   return evaluateGrammarAnswer(question, userAnswer);
 }

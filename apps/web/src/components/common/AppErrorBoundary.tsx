@@ -69,7 +69,7 @@ export class AppErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-sumi bg-sumi px-5 py-2 text-xs font-medium text-washi transition-colors hover:bg-black"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-sumi bg-sumi px-5 py-2 text-xs font-medium text-washi transition-opacity hover:opacity-90"
             >
               Muat Ulang Halaman
             </button>

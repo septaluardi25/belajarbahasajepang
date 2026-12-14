@@ -100,7 +100,7 @@ export default function NotFoundPage() {
                 無
               </span>
               <div
-                className="absolute right-3 bottom-3 z-20 flex h-10 w-10 items-center justify-center rounded-[2px] bg-shu font-serif-jp text-lg font-bold text-washi shadow-[1px_1px_0px_#1F1B16]"
+                className="absolute right-3 bottom-3 z-20 flex h-10 w-10 items-center justify-center rounded-[2px] bg-shu font-serif-jp text-lg font-bold text-on-accent shadow-[1px_1px_0px_var(--shadow-ink)]"
                 lang="ja"
                 title="Stempel 未 (Belum Ada)"
               >

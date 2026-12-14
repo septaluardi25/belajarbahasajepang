@@ -150,6 +150,27 @@ export const grammarQuizConfigSchema = z
 
 export type GrammarQuizConfigInput = z.infer<typeof grammarQuizConfigSchema>;
 
+export const vocabQuizConfigSchema = z
+  .object({
+    scope: z.enum(["chapters", "thematic"]),
+    chapters: z.array(z.number().int().min(1).max(25)).optional(),
+    thematicSlugs: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
+    direction: z.enum(["jp_to_id", "id_to_jp"]),
+    count: z.union([z.literal(10), z.literal(15), z.literal(20)]),
+  })
+  .refine(
+    (val) =>
+      val.scope === "chapters"
+        ? Array.isArray(val.chapters) && val.chapters.length > 0
+        : Array.isArray(val.thematicSlugs) && val.thematicSlugs.length > 0,
+    {
+      message:
+        "Pilih minimal 1 bab kosakata atau minimal 1 modul pelajaran tematik",
+    },
+  );
+
+export type VocabQuizConfigInput = z.infer<typeof vocabQuizConfigSchema>;
+
 export const retryQuizConfigSchema = z.object({
   retryFromSessionId: z.number().int().positive(),
 });
@@ -164,6 +185,10 @@ export const createQuizSchema = z.union([
   z.object({
     kind: z.literal("grammar"),
     config: z.union([grammarQuizConfigSchema, retryQuizConfigSchema]),
+  }),
+  z.object({
+    kind: z.literal("vocabulary"),
+    config: z.union([vocabQuizConfigSchema, retryQuizConfigSchema]),
   }),
 ]);
 

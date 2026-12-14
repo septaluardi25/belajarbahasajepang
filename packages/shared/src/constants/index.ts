@@ -34,7 +34,7 @@ export const THEMATIC_GROUPS = [
 ] as const;
 export type ThematicGroup = (typeof THEMATIC_GROUPS)[number];
 
-export const QUIZ_KINDS = ["kana", "grammar"] as const;
+export const QUIZ_KINDS = ["kana", "grammar", "vocabulary"] as const;
 export type QuizKind = (typeof QUIZ_KINDS)[number];
 
 export const QUIZ_KANA_MODES = ["hiragana", "katakana", "mixed"] as const;

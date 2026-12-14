@@ -10,8 +10,8 @@ import GrammarDetailPage from "../features/grammar/pages/GrammarDetailPage";
 const KanaDetailPage = lazy(
   () => import("../features/kana/pages/KanaDetailPage"),
 );
-const KanaQuizSetupPage = lazy(
-  () => import("../features/kana-test/pages/KanaQuizSetupPage"),
+const QuizHubPage = lazy(
+  () => import("../features/quiz-hub/pages/QuizHubPage"),
 );
 const KanaQuizSessionPage = lazy(
   () => import("../features/kana-test/pages/KanaQuizSessionPage"),
@@ -22,14 +22,17 @@ const KanaQuizResultPage = lazy(
 const GrammarListPage = lazy(
   () => import("../features/grammar/pages/GrammarListPage"),
 );
-const GrammarQuizSetupPage = lazy(
-  () => import("../features/grammar-test/pages/GrammarQuizSetupPage"),
-);
 const GrammarQuizSessionPage = lazy(
   () => import("../features/grammar-test/pages/GrammarQuizSessionPage"),
 );
 const GrammarQuizResultPage = lazy(
   () => import("../features/grammar-test/pages/GrammarQuizResultPage"),
+);
+const VocabQuizSessionPage = lazy(
+  () => import("../features/vocab-test/pages/VocabQuizSessionPage"),
+);
+const VocabQuizResultPage = lazy(
+  () => import("../features/vocab-test/pages/VocabQuizResultPage"),
 );
 const VocabListPage = lazy(
   () => import("../features/vocabulary/pages/VocabListPage"),
@@ -100,10 +103,17 @@ export function AppRouter() {
               element={<OnyomiKunyomiPage />}
             />
             <Route path="kanji/:char" element={<KanjiDetailPage />} />
-            <Route path="tes/kana" element={<KanaQuizSetupPage />} />
+            <Route path="tes" element={<QuizHubPage />} />
+            <Route
+              path="tes/kana"
+              element={<QuizHubPage initialCategory="kana" />}
+            />
             <Route path="tes/kana/:id" element={<KanaQuizSessionPage />} />
             <Route path="tes/kana/:id/hasil" element={<KanaQuizResultPage />} />
-            <Route path="tes/tata-bahasa" element={<GrammarQuizSetupPage />} />
+            <Route
+              path="tes/tata-bahasa"
+              element={<QuizHubPage initialCategory="tata-bahasa" />}
+            />
             <Route
               path="tes/tata-bahasa/:id"
               element={<GrammarQuizSessionPage />}
@@ -111,6 +121,18 @@ export function AppRouter() {
             <Route
               path="tes/tata-bahasa/:id/hasil"
               element={<GrammarQuizResultPage />}
+            />
+            <Route
+              path="tes/kosakata"
+              element={<QuizHubPage initialCategory="kosakata" />}
+            />
+            <Route
+              path="tes/kosakata/:id"
+              element={<VocabQuizSessionPage />}
+            />
+            <Route
+              path="tes/kosakata/:id/hasil"
+              element={<VocabQuizResultPage />}
             />
             <Route path="hafalan" element={<SrsReviewPage />} />
             <Route path="dasbor" element={<DashboardPage />} />

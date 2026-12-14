@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { QuizKind } from "../constants/index";
 
 export const PROGRESS_AREAS = ["kana_row", "grammar_chapter"] as const;
 export type ProgressArea = (typeof PROGRESS_AREAS)[number];
@@ -41,7 +42,7 @@ export interface UpdateProgressData {
 
 export interface RecentQuizSummaryDto {
   sessionId: number;
-  kind: "kana" | "grammar";
+  kind: QuizKind;
   scorePercent: number;
   finishedAt: string;
 }

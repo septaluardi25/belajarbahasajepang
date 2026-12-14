@@ -17,15 +17,15 @@ Seluruh fitur dapat digunakan langsung **tanpa login** — progres belajar, jadw
 3. **Tata Bahasa Dasar N5 (`/tata-bahasa`, `/tata-bahasa/:bab`)**
    - 25 bab orisinal mengikuti cakupan Minna no Nihongo I (Bab 1–25).
    - **Diagram Kalimat S-O-P vs S-P-O**, modul fokus 6 partikel dasar (`は, が, を, に, で, へ`) beserta tabel perbandingan (`は vs が`, `に vs で`, `に vs へ`), tabel konjugasi verba & kata sifat (`i-keiyōshi` termasuk pengecualian `いい`, `na-keiyōshi`, *teineikei vs futsūkei*), tabel ringkas jam/menit & kata bantu bilangan, serta toggle **Furigana** & **Romaji**.
-4. **Tes Tata Bahasa (`/tes/tata-bahasa`)**
-   - ≥ 15 soal per bab (total 388 soal) dalam 4 tipe: **Pilih Partikel**, **Konjugasi Live Hiragana** (`wanakana`), **Susun Kalimat S-O-P**, dan **Pilihan Ganda** — seluruhnya dapat dioperasikan penuh dengan keyboard.
-   - Evaluasi skor per topik dan rekomendasi bab untuk akurasi `< 60%`.
+4. **Pusat Tes & Latihan Terpadu (`/tes`, `/tes?kategori=kana|kosakata|tata-bahasa`)**
+   - Menyatukan **Tes Membaca Kana**, **Tes Kosakata & Tematik N5** (Bab 1–25 atau 13 modul tematik, arah Jepang↔Indonesia), dan **Tes Tata Bahasa** (388 soal, 4 tipe: Pilih Partikel, Konjugasi Live Hiragana `wanakana`, Susun Kalimat S-O-P, dan Pilihan Ganda).
+   - Evaluasi skor per topik, rekomendasi bab untuk akurasi `< 60%`, dan tombol **Ulangi yang Salah**.
 5. **Kosakata, Pelajaran Tematik, 106 Kanji N5, Animasi KanjiVG & Hafalan SRS (`/kosakata`, `/kosakata?tab=tematik`, `/kanji`, `/hafalan`)**
    - 650 kosakata inti (Bab 1–25, ≥ 25 kata/bab, 0 duplikat murni) serta **Tab Pelajaran Tematik (5 kelompok, 13 modul, 253 entri)** mencakup nama hari, bulan, tanggal 1–31, jam & menit, matriks waktu relatif (*minggu lalu/minggu ini/minggu depan*, dll.), angka dasar, kata bantu bilangan, warna (KS-i vs kata benda), musim & cuaca, anggota keluarga (`うち` vs `そと`), bagian tubuh, arah & posisi, serta sapaan harian.
    - **106 kanji N5** dalam 7 kelompok bertahap lengkap dengan **Onyomi** (katakana), **Kunyomi** (hiragana bertitik okurigana), halaman konsep [Onyomi & Kunyomi](/kanji/onyomi-kunyomi), serta animasi urutan goresan SVG **KanjiVG** (Putar, Jeda, Maju 1 Goresan, Ulang, `prefers-reduced-motion`).
    - Hafalan **Spaced Repetition System (SM-2)** harian untuk kartu kosakata, modul tematik, dan kanji dengan kuota kartu baru zona WIB (`UTC+7`, dapat diatur `5..30` kartu/hari) dan shortcut keyboard (`Spasi` balik kartu, `1`–`4` nilai).
-6. **Dasbor Progres & Riwayat Skor (`/dasbor`, `/riwayat`)**
-   - Ringkasan progres real-time seluruh fitur, mesin rekomendasi langkah berikutnya (`nextAction`), dan tabel riwayat skor dengan sorting & pagination (`@tanstack/react-table`).
+6. **Dasbor Progres, Riwayat Skor Full-Width & Dark Mode (`/dasbor`)**
+   - Indikator progres **Silabus N5**, menu kategori Tes terpadu, antrean Hafalan SRS harian, tabel/kartu **Riwayat Skor** full-width dengan sorting & pagination (`@tanstack/react-table`), serta dukungan **Dark Mode (*Sumi & Washi Malam*)** di header.
 
 ---
 
@@ -58,7 +58,7 @@ samido/
 | `samido_progress_v1` | Baris Hiragana/Katakana selesai, Bab Tata Bahasa (1–25) selesai, & Modul Pelajaran Tematik selesai |
 | `samido_srs_v1` | Dek & jadwal SM-2 kartu kosakata, modul tematik, & kanji |
 | `samido_quiz_history_v1` | Riwayat hingga 200 sesi tes terakhir beserta soal & jawaban |
-| `samido_ui_preferences` | Preferensi Furigana, Romaji, dan batas kartu baru harian (`5..30`) |
+| `samido_ui_preferences` | Preferensi Furigana, Romaji, mode tema (`light`/`dark`), dan batas kartu baru harian (`5..30`) |
 
 ---
 

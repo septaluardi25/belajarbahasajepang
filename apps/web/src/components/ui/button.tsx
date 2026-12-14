@@ -8,7 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-sumi text-washi border border-sumi hover:bg-black active:translate-y-[1px]",
+          "bg-sumi text-washi border border-sumi hover:opacity-90 active:translate-y-[1px]",
         secondary:
           "bg-transparent text-sumi border border-sumi hover:bg-surface-container-high active:translate-y-[1px]",
         outline:

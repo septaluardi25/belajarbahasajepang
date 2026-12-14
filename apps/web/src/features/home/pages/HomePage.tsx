@@ -29,7 +29,7 @@ const LEARNING_STAGES: readonly LearningStage[] = [
     description:
       "Latihan membaca kata utuh berlevel 1–4 dalam sesi Hiragana, Katakana, atau Campuran keduanya sekaligus.",
     duration: "Evaluasi Bertahap",
-    href: "/tes/kana",
+    href: "/tes?kategori=kana",
   },
   {
     number: "03",
@@ -41,11 +41,11 @@ const LEARNING_STAGES: readonly LearningStage[] = [
   },
   {
     number: "04",
-    title: "Tes Tata Bahasa Terarah",
+    title: "Tes Tata Bahasa & Kosakata",
     description:
-      "Empat tipe soal (pilih partikel, ubah bentuk kata, susun kalimat S-O-P, dan pilihan ganda) beserta rekomendasi bab.",
+      "Empat tipe soal tata bahasa dan latihan kosakata per bab maupun modul tematik beserta evaluasi otomatis.",
     duration: "≥ 15 Soal / Bab",
-    href: "/tes/tata-bahasa",
+    href: "/tes?kategori=tata-bahasa",
   },
   {
     number: "05",
@@ -103,7 +103,7 @@ export default function HomePage() {
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link
                 to={hasProgress ? "/dasbor" : "/kana/hiragana"}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-sumi bg-sumi px-6 py-2.5 text-sm font-medium text-washi no-underline transition-transform hover:bg-black active:translate-y-[1px]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-sumi bg-sumi px-6 py-2.5 text-sm font-medium text-washi no-underline transition-opacity hover:opacity-90 active:translate-y-[1px]"
               >
                 {hasProgress ? (
                   "Lanjutkan di Dasbor Belajar"
@@ -121,33 +121,6 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-
-          <div className="mt-10 grid grid-cols-3 gap-4 rounded-[6px] border border-hai bg-surface-container p-4">
-            <div>
-              <span className="block font-serif-jp text-xl font-semibold text-sumi tabular-nums">
-                46 × 2
-              </span>
-              <span className="block text-xs text-nezumi">
-                Karakter Dasar Kana
-              </span>
-            </div>
-            <div>
-              <span className="block font-serif-jp text-xl font-semibold text-sumi tabular-nums">
-                14 Hari
-              </span>
-              <span className="block text-xs text-nezumi">
-                Target Penguasaan Kana
-              </span>
-            </div>
-            <div>
-              <span className="block font-serif-jp text-xl font-semibold text-shu tabular-nums">
-                0% Slop
-              </span>
-              <span className="block text-xs text-nezumi">
-                Fokus Murni Teks
-              </span>
-            </div>
-          </div>
         </div>
 
         <div className="flex flex-col items-center justify-center lg:col-span-5 lg:items-end">
@@ -156,102 +129,6 @@ export default function HomePage() {
             strokeCountLabel="Goresan: 3 Langkah"
             codepointLabel="U+3042 [A]"
           />
-        </div>
-      </section>
-
-      <div className="my-10 h-px w-full bg-hai" />
-
-      {/* Editorial Philosophy / S-O-P Diagram Breakdown */}
-      <section className="mb-10">
-        <div className="mb-6 flex flex-col justify-between gap-2 md:flex-row md:items-baseline">
-          <div>
-            <span className="block text-xs font-medium uppercase tracking-wider text-shu">
-              Metode Diagram Sintaksis
-            </span>
-            <h2 className="mt-1 font-serif-jp text-2xl font-semibold text-sumi">
-              Membaca Struktur S-O-P, Bukan Sekadar Menghafal
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm text-nezumi">
-            Setiap kalimat diurai secara anatomis berdasarkan fungsi gramatikal:
-            Subjek (S), Objek (O), dan Predikat (P).
-          </p>
-        </div>
-
-        <div className="rounded-[6px] border border-hai bg-kinari p-6">
-          <div className="mb-4 text-xs font-medium uppercase tracking-wider text-nezumi">
-            Contoh Konstruksi · Partikel <span lang="ja">は</span> (WA) &amp;{" "}
-            <span lang="ja">を</span> (WO)
-          </div>
-
-          <div className="flex flex-wrap items-end gap-6 pb-4">
-            <div className="flex flex-col items-center">
-              <span className="mb-1 text-xs font-bold tracking-widest text-shu">
-                SUBJEK [S]
-              </span>
-              <div className="border-b-2 border-shu bg-surface-container px-4 py-1.5 text-center">
-                <span
-                  className="block font-serif-jp text-2xl text-sumi"
-                  lang="ja"
-                >
-                  わたしは
-                </span>
-                <span className="block text-[11px] text-nezumi">
-                  watashi wa
-                </span>
-              </div>
-              <span className="mt-2 text-xs text-nezumi">Saya</span>
-            </div>
-
-            <span className="pb-6 text-2xl font-light text-hai">+</span>
-
-            <div className="flex flex-col items-center">
-              <span className="mb-1 text-xs font-bold tracking-widest text-matcha">
-                OBJEK [O]
-              </span>
-              <div className="border-b-2 border-matcha bg-surface-container px-4 py-1.5 text-center">
-                <span
-                  className="block font-serif-jp text-2xl text-sumi"
-                  lang="ja"
-                >
-                  にほんごを
-                </span>
-                <span className="block text-[11px] text-nezumi">
-                  nihongo wo
-                </span>
-              </div>
-              <span className="mt-2 text-xs text-nezumi">bahasa Jepang</span>
-            </div>
-
-            <span className="pb-6 text-2xl font-light text-hai">+</span>
-
-            <div className="flex flex-col items-center">
-              <span className="mb-1 rounded-[2px] border border-kincha bg-kincha/15 px-1.5 py-0.5 text-xs font-bold tracking-widest text-sumi">
-                PREDIKAT [P]
-              </span>
-              <div className="border-b-2 border-kincha bg-surface-container px-4 py-1.5 text-center">
-                <span
-                  className="block font-serif-jp text-2xl text-sumi"
-                  lang="ja"
-                >
-                  べんきょうします
-                </span>
-                <span className="block text-[11px] text-nezumi">
-                  benkyō shimasu
-                </span>
-              </div>
-              <span className="mt-2 text-xs text-nezumi">mempelajari.</span>
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-hai bg-washi p-3">
-            <p className="m-0 text-base italic text-sumi">
-              Terjemahan Indonesia (S-P-O): “Saya mempelajari bahasa Jepang.”
-            </p>
-            <span className="text-xs font-semibold text-matcha">
-              Gramatika Standar Jepang: S – O – P
-            </span>
-          </div>
         </div>
       </section>
 
@@ -321,7 +198,7 @@ export default function HomePage() {
 
         <Link
           to="/kana/hiragana"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-sumi bg-sumi px-6 py-2.5 text-sm font-medium text-washi no-underline hover:bg-black"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] border border-sumi bg-sumi px-6 py-2.5 text-sm font-medium text-washi no-underline transition-opacity hover:opacity-90"
         >
           Mulai Tahap 01
         </Link>

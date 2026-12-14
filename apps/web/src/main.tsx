@@ -2,7 +2,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { loadGrammarLessonsData, loadKanaData } from "./lib/static-data";
+import { initThemeFromStorage } from "./lib/theme";
 import "./styles/globals.css";
+
+// Terapkan tema tersimpan secara sinkron sebelum render awal (aman CSP script-src 'self')
+initThemeFromStorage();
 
 // Mulai fetch JSON statis sedini mungkin sesuai rute aktif (paralel dengan render awal React)
 const initialPath = window.location.pathname;

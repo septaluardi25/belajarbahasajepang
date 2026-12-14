@@ -7,6 +7,8 @@ import type {
   GrammarQuestionSeedItem,
   KanaWordSeedItem,
   StoredQuizQuestion,
+  ThematicLessonSeed,
+  VocabularySeedItem,
 } from "@samido/shared";
 
 import {
@@ -14,9 +16,11 @@ import {
   computeQuizSessionResult,
   evaluateGrammarAnswer,
   evaluateKanaAnswer,
+  evaluateQuizAnswer,
   generateGrammarQuizQuestions,
   generateKanaQuizQuestions,
   generateRetryQuizQuestions,
+  generateVocabularyQuizQuestions,
 } from "./quiz-engine";
 
 const dataDir = path.resolve(import.meta.dirname, "../../public/data");
@@ -32,6 +36,16 @@ const grammarQuestions = (
     fs.readFileSync(path.join(dataDir, "grammar_questions.json"), "utf8"),
   ) as GrammarQuestionSeedItem[]
 ).map((q, idx) => ({ ...q, id: idx + 1 }));
+
+const vocabItems = (
+  JSON.parse(
+    fs.readFileSync(path.join(dataDir, "vocabulary.json"), "utf8"),
+  ) as VocabularySeedItem[]
+).map((v, idx) => ({ ...v, id: typeof v.id === "number" ? v.id : idx + 1 }));
+
+const thematicLessons = JSON.parse(
+  fs.readFileSync(path.join(dataDir, "thematic_lessons.json"), "utf8"),
+) as ThematicLessonSeed[];
 
 describe("quiz-engine — Tes Kana", () => {
   it("mode mixed membagi 50% Hiragana dan 50% Katakana dengan 4 opsi MCQ unik", () => {
@@ -280,5 +294,44 @@ describe("quiz-engine — Tes Tata Bahasa (4 Tipe & Rekomendasi Bab)", () => {
     assert.equal(particleStat?.accuracyPercent, 100);
     assert.equal(verbStat?.accuracyPercent, 0);
     assert.equal(result.wrongItems.length, 2);
+  });
+});
+
+describe("quiz-engine — Tes Kosakata (Bab & Tematik)", () => {
+  it("menghasilkan soal MCQ kosakata per bab dan per modul tematik dengan 4 opsi unik", () => {
+    const byChapters = generateVocabularyQuizQuestions(
+      vocabItems,
+      thematicLessons,
+      {
+        scope: "chapters",
+        chapters: [1, 2],
+        direction: "jp_to_id",
+        count: 10,
+      },
+    );
+    assert.equal(byChapters.length, 10);
+    for (const q of byChapters) {
+      assert.equal(q.options?.length, 4);
+      assert.equal(new Set(q.options).size, 4);
+      assert.ok(q.options?.includes(q.correctAnswer));
+      assert.equal(evaluateQuizAnswer("vocabulary", q, q.correctAnswer), true);
+      assert.equal(evaluateQuizAnswer("vocabulary", q, "jawaban_salah"), false);
+    }
+
+    const byThematic = generateVocabularyQuizQuestions(
+      vocabItems,
+      thematicLessons,
+      {
+        scope: "thematic",
+        thematicSlugs: ["nama-hari", "warna"],
+        direction: "id_to_jp",
+        count: 10,
+      },
+    );
+    assert.equal(byThematic.length, 10);
+    for (const q of byThematic) {
+      assert.equal(q.options?.length, 4);
+      assert.ok(q.options?.includes(q.correctAnswer));
+    }
   });
 });

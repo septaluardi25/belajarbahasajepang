@@ -81,15 +81,15 @@ export default function GrammarListPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 rounded-[6px] border border-hai bg-kinari px-4 py-3">
-          <div>
+        <div className="flex w-full flex-wrap items-center justify-between gap-4 rounded-[6px] border border-hai bg-kinari px-4 py-3 lg:w-auto">
+          <div className="min-w-0 flex-1 sm:flex-none">
             <div className="flex items-center justify-between gap-4 text-xs">
               <span className="text-nezumi">Bab Diselesaikan</span>
               <span className="font-mono font-semibold text-sumi">
                 {completedCount} / {lessons.length} Bab ({progressPercent}%)
               </span>
             </div>
-            <div className="mt-1.5 h-1.5 w-48 overflow-hidden rounded-[2px] bg-washi">
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-[2px] bg-washi sm:w-48">
               <div
                 className="h-full bg-shu transition-all"
                 style={{ width: `${progressPercent}%` }}
@@ -101,11 +101,11 @@ export default function GrammarListPage() {
       </header>
 
       {/* Tabs & Reading Preference Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="Navigasi materi tata bahasa"
-          className="inline-flex flex-wrap rounded-[6px] border border-hai bg-kinari p-1"
+          className="flex w-full flex-wrap gap-1 rounded-[6px] border border-hai bg-kinari p-1 sm:inline-flex sm:w-auto"
         >
           <button
             type="button"
@@ -113,13 +113,13 @@ export default function GrammarListPage() {
             aria-selected={activeTab === "chapters"}
             onClick={() => setActiveTab("chapters")}
             className={cn(
-              "flex items-center gap-2 rounded-[4px] px-4 py-2 text-xs font-semibold transition-colors sm:text-sm",
+              "flex items-center gap-1.5 rounded-[4px] px-3 py-2 text-xs font-semibold transition-colors sm:gap-2 sm:px-4 sm:text-sm",
               activeTab === "chapters"
-                ? "bg-shu text-kinari"
+                ? "bg-shu text-on-accent"
                 : "text-sumi hover:bg-washi"
             )}
           >
-            <BookOpen className="h-4 w-4" />
+            <BookOpen className="h-4 w-4 shrink-0" />
             <span>Per Bab (1–25)</span>
           </button>
 
@@ -129,13 +129,13 @@ export default function GrammarListPage() {
             aria-selected={activeTab === "particles"}
             onClick={() => setActiveTab("particles")}
             className={cn(
-              "flex items-center gap-2 rounded-[4px] px-4 py-2 text-xs font-semibold transition-colors sm:text-sm",
+              "flex items-center gap-1.5 rounded-[4px] px-3 py-2 text-xs font-semibold transition-colors sm:gap-2 sm:px-4 sm:text-sm",
               activeTab === "particles"
-                ? "bg-shu text-kinari"
+                ? "bg-shu text-on-accent"
                 : "text-sumi hover:bg-washi"
             )}
           >
-            <Layers className="h-4 w-4" />
+            <Layers className="h-4 w-4 shrink-0" />
             <span>
               Fokus Partikel (<span lang="ja">は・が・を・に・で・へ</span>)
             </span>
@@ -147,14 +147,14 @@ export default function GrammarListPage() {
             aria-selected={activeTab === "verbs"}
             onClick={() => setActiveTab("verbs")}
             className={cn(
-              "flex items-center gap-2 rounded-[4px] px-4 py-2 text-xs font-semibold transition-colors sm:text-sm",
+              "flex items-center gap-1.5 rounded-[4px] px-3 py-2 text-xs font-semibold transition-colors sm:gap-2 sm:px-4 sm:text-sm",
               activeTab === "verbs"
-                ? "bg-shu text-kinari"
+                ? "bg-shu text-on-accent"
                 : "text-sumi hover:bg-washi"
             )}
           >
-            <Sparkles className="h-4 w-4" />
-            <span>Verba & Kata Sifat</span>
+            <Sparkles className="h-4 w-4 shrink-0" />
+            <span>Verba &amp; Kata Sifat</span>
           </button>
         </div>
 
@@ -212,7 +212,7 @@ export default function GrammarListPage() {
             (particlesQuery.data?.points ?? []).map((pt) => (
               <article
                 key={pt.id}
-                className="space-y-4 rounded-[6px] border border-hai bg-kinari p-6 shadow-paper"
+                className="min-w-0 space-y-4 rounded-[6px] border border-hai bg-kinari p-4 shadow-paper sm:p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hai pb-3">
                   <div>
@@ -261,7 +261,7 @@ export default function GrammarListPage() {
             verbAndAdjPoints.map((pt) => (
               <article
                 key={pt.id}
-                className="space-y-4 rounded-[6px] border border-hai bg-kinari p-6 shadow-paper"
+                className="min-w-0 space-y-4 rounded-[6px] border border-hai bg-kinari p-4 shadow-paper sm:p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hai pb-3">
                   <div>

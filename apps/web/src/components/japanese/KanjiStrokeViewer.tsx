@@ -204,7 +204,7 @@ export function KanjiStrokeViewer({
             y1="50%"
             x2="100%"
             y2="50%"
-            stroke="#D9D0C1"
+            stroke="var(--hai)"
             strokeDasharray="4 4"
             strokeWidth="1"
           />
@@ -213,7 +213,7 @@ export function KanjiStrokeViewer({
             y1="0"
             x2="50%"
             y2="100%"
-            stroke="#D9D0C1"
+            stroke="var(--hai)"
             strokeDasharray="4 4"
             strokeWidth="1"
           />
@@ -235,7 +235,7 @@ export function KanjiStrokeViewer({
             {/* Background faint guide paths */}
             <g
               fill="none"
-              stroke="#D9D0C1"
+              stroke="var(--hai)"
               strokeWidth="4.2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -264,7 +264,7 @@ export function KanjiStrokeViewer({
                       pathRefs.current[idx] = el;
                     }}
                     d={s.d}
-                    stroke={isCurrent ? "#B5432A" : "#1F1B16"}
+                    stroke={isCurrent ? "var(--shu)" : "var(--sumi)"}
                     strokeDasharray={len}
                     strokeDashoffset={isDrawn ? 0 : len}
                     style={{
@@ -285,7 +285,7 @@ export function KanjiStrokeViewer({
                 fontSize="7.5"
                 fontFamily="monospace"
                 fontWeight="700"
-                fill="#B5432A"
+                fill="var(--shu)"
               >
                 {numbers.map((n, idx) => {
                   const isVisible = idx < visibleCount || visibleCount === 0;
